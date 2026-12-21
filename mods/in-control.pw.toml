@@ -1,0 +1,13 @@
+name = "In Control!"
+filename = "incontrol-1.21-10.5.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5cbc7d4652965384277e171e319b2f5756719f86"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10471864
+project-id = 257356

@@ -1,0 +1,13 @@
+name = "Block Variants"
+filename = "block_variants-1.21.1-6.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b93fb9d28d67a5d07e5adfa94d4e9a8d08d39afe"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9779055
+project-id = 481119

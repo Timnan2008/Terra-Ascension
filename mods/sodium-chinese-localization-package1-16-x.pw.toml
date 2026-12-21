@@ -1,0 +1,13 @@
+name = "Sodium Chinese Localization Mod"
+filename = "sclp-neoforge-3.17.8.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "8cb8ee40055762a4532a887d61a9d6a513a63063"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8768681
+project-id = 1219958

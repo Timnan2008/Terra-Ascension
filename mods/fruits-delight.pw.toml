@@ -1,0 +1,13 @@
+name = "Fruits Delight"
+filename = "fruitsdelight-1.2.14-2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d0a84a80384f878fcd6d312f04219d66174ce3a8"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9787901
+project-id = 943774

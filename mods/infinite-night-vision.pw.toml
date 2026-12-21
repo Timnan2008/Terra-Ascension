@@ -1,0 +1,13 @@
+name = "Infinite Night Vision [NEO/FORGE/FABRIC]"
+filename = "InfiniteNightVision-1.21-NeoForge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f9e091a0bc1461706ecf94c2a5ca747f0df30fb6"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 5424479
+project-id = 892132

@@ -1,0 +1,13 @@
+name = "Droplets Of Thirst"
+filename = "droplets-of-thirst-1.21.1-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "cdd042134fb0adab3abcde0e86fb393d3e4973f8"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9411255
+project-id = 1773840

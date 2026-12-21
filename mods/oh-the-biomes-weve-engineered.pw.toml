@@ -1,0 +1,13 @@
+name = "Oh The Biomes We've Engineered"
+filename = "tmt_otbwe-NF-1.21.1-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "6ab772d92a6cf802957cc8f83a0390150bc45974"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8639550
+project-id = 1650306

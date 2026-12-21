@@ -1,0 +1,13 @@
+name = "Sodium Extra"
+filename = "sodium-extra-neoforge-0.9.7-mc1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "0aec371cd06c476d8983ef9111ef0ae6a35a2c71"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10140836
+project-id = 447673

@@ -1,0 +1,13 @@
+name = "Mysterious Mountain Lib"
+filename = "mysterious_mountain_lib-1.3.16-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b918b679ffb421de521def8597e4fd4ed97ccaf2"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9641628
+project-id = 368098

@@ -1,0 +1,13 @@
+name = "I18nUpdateMod"
+filename = "I18nUpdateMod-3.8.0-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "80ac47b656a422c4e0f0c411ef96f784e21aedc0"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9670319
+project-id = 297404

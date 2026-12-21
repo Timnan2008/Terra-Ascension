@@ -1,0 +1,13 @@
+name = "Mekanism Generators"
+filename = "MekanismGenerators-1.21.1-10.7.20.86.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9ebbbbee7cba304cb50ab6f249ad173fc3ba8921"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10477463
+project-id = 268566

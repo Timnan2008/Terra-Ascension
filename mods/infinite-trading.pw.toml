@@ -1,0 +1,13 @@
+name = "Infinite Trading"
+filename = "infinitetrading-1.21.1-6.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3c6023622a067934ce294fbbeaa85438d16bc682"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10452460
+project-id = 348964

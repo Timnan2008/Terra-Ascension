@@ -1,0 +1,13 @@
+name = "Zoomify++ (Neo)Forge"
+filename = "zoomify-neoforge-1.5.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "eac3bdc05dfc7854e8afb718c57f4c010846caa7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9305209
+project-id = 1685479
