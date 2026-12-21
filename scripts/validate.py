@@ -1,0 +1,166 @@
+"""Offline repository checks. Requires Python 3.11+ and Git; no third-party packages."""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import subprocess
+import sys
+import tomllib
+from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+PACK_ROOTS = {"config", "defaultconfigs", "kubejs", "resourcepacks", "mods"}
+TEXT_SUFFIXES = {".md", ".toml", ".py", ".yml", ".yaml", ".json", ".js"}
+TEXT_NAMES = {".gitignore", ".gitattributes", ".packwizignore", ".editorconfig"}
+EXCLUDED_DIRS = {"logs", ".cache", "exported", "probe"}
+ERRORS: list[str] = []
+
+
+def check(condition: bool, message: str) -> None:
+    if not condition:
+        ERRORS.append(message)
+
+
+def repository_files() -> list[str]:
+    result = subprocess.run(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    )
+    return sorted(set(result.stdout.decode("utf-8").strip("\0").split("\0")) - {""})
+
+
+def in_pack(name: str) -> bool:
+    """Project distribution policy; official packwiz refresh still owns the index."""
+    path = PurePosixPath(name)
+    return (
+        path.parts[0] in PACK_ROOTS
+        and path.name not in {"README.md", ".gitkeep", ".DS_Store", "Thumbs.db"}
+        and not EXCLUDED_DIRS.intersection(path.parts)
+        and not name.endswith((".log", ".tmp", ".jar", ".jar.disabled"))
+    )
+
+
+def check_markdown(path: Path, content: str) -> None:
+    fence: str | None = None
+    for number, line in enumerate(content.splitlines(), 1):
+        marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if marker:
+            current = marker.group(1)
+            if fence is None:
+                fence = current
+            elif current[0] == fence[0] and len(current) >= len(fence):
+                fence = None
+            continue
+        if fence is not None:
+            continue
+        for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", line):
+            target = target.strip().strip("<>")
+            parsed = urlsplit(target)
+            if parsed.scheme or parsed.netloc or not parsed.path:
+                continue
+            linked = (path.parent / unquote(parsed.path)).resolve()
+            check(linked.is_relative_to(ROOT), f"{path.relative_to(ROOT)}:{number}: link leaves repository")
+            check(linked.exists(), f"{path.relative_to(ROOT)}:{number}: missing link target {target}")
+    check(fence is None, f"{path.relative_to(ROOT)}: unclosed Markdown fence")
+
+
+def check_pack(toml_files: dict[str, dict], files: list[str]) -> None:
+    pack = toml_files.get("pack.toml")
+    index = toml_files.get("index.toml")
+    if pack is None or index is None:
+        ERRORS.append("pack.toml and index.toml must both parse successfully")
+        return
+    check(pack.get("name") == "Terra Ascension", "Unexpected pack name")
+    check(pack.get("pack-format") == "packwiz:1.1.0", "Unexpected pack format")
+    versions = pack.get("versions", {})
+    check(versions.get("minecraft") == "1.21.1", "Minecraft must remain 1.21.1")
+    check(bool(re.fullmatch(r"21\.1\.\d+", versions.get("neoforge", ""))), "Pin a verified NeoForge 21.1.x version")
+    check(not {"forge", "fabric", "quilt"}.intersection(versions), "Do not mix loaders")
+    reference = pack.get("index", {})
+    check(reference.get("file") == "index.toml", "Index must stay at repository root")
+    check(reference.get("hash-format") == "sha256", "Project index reference must use sha256")
+    check(reference.get("hash") == hashlib.sha256((ROOT / "index.toml").read_bytes()).hexdigest(), "Stale pack.toml index hash; run packwiz refresh")
+    check(index.get("hash-format") == "sha256", "Project index must use sha256")
+
+    entries = index.get("files", [])
+    if not isinstance(entries, list):
+        ERRORS.append("index.toml files must be an array")
+        return
+    seen: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("file"), str):
+            ERRORS.append("Invalid index entry")
+            continue
+        name = entry["file"]
+        relative = PurePosixPath(name)
+        safe = bool(name) and not relative.is_absolute() and ".." not in relative.parts and "\\" not in name and ":" not in name
+        check(safe, f"Unsafe index path: {name}")
+        if not safe:
+            continue
+        check(name not in seen, f"Duplicate index path: {name}")
+        seen.add(name)
+        check(in_pack(name), f"Non-distributable file in index: {name}")
+        check(name in files, f"Indexed file is not tracked or available for Git: {name}")
+        path = ROOT / name
+        if not path.is_file() or not path.resolve().is_relative_to(ROOT):
+            ERRORS.append(f"Missing or external indexed file: {name}")
+            continue
+        check(entry.get("hash-format", index["hash-format"]) == "sha256", f"Expected sha256 index entry: {name}")
+        check(entry.get("hash") == hashlib.sha256(path.read_bytes()).hexdigest(), f"Stale index hash: {name}")
+        check(bool(entry.get("metafile", False)) == name.endswith(".pw.toml"), f"Incorrect metafile flag: {name}")
+        if name.endswith(".pw.toml"):
+            metadata = toml_files.get(name, {})
+            check(metadata.get("side") in {"client", "server", "both"}, f"Record explicit side: {name}")
+            check(bool(metadata.get("name")) and bool(metadata.get("filename")), f"Missing metadata identity: {name}")
+            check(bool(metadata.get("download")), f"Missing download metadata: {name}")
+    expected = {name for name in files if in_pack(name)}
+    check(seen == expected, f"Index/content mismatch: missing={sorted(expected - seen)}, extra={sorted(seen - expected)}")
+
+
+def main() -> int:
+    files = repository_files()
+    parsed_toml: dict[str, dict] = {}
+    markdown_count = 0
+    for name in files:
+        path = ROOT / name
+        check(not name.endswith((".jar", ".jar.disabled", ".mrpack")), f"Binary mod/export must not be committed: {name}")
+        check(not {"saves", "logs", "crash-reports", "node_modules", ".gradle"}.intersection(path.relative_to(ROOT).parts), f"Runtime/build file tracked: {name}")
+        if not path.is_file():
+            ERRORS.append(f"Tracked file missing: {name}")
+            continue
+        if path.suffix not in TEXT_SUFFIXES and path.name not in TEXT_NAMES:
+            continue
+        try:
+            raw = path.read_bytes()
+            content = raw.decode("utf-8")
+            check(not raw.startswith(b"\xef\xbb\xbf"), f"UTF-8 BOM: {name}")
+            check(b"\r" not in raw, f"Use LF line endings: {name}")
+            check(not raw or raw.endswith(b"\n"), f"Missing final newline: {name}")
+            check(all(line == line.rstrip() for line in content.splitlines()), f"Trailing whitespace: {name}")
+            if path.suffix == ".md":
+                markdown_count += 1
+                check_markdown(path, content)
+            elif path.suffix == ".toml":
+                parsed_toml[name] = tomllib.loads(content)
+        except (UnicodeError, tomllib.TOMLDecodeError, ValueError) as exc:
+            ERRORS.append(f"{name}: {exc}")
+    check_pack(parsed_toml, files)
+    if ERRORS:
+        for error in ERRORS:
+            print(f"ERROR: {error}")
+        return 1
+    print(f"PASS: {len(files)} repository files, {markdown_count} Markdown files, {len(parsed_toml)} TOML files; Packwiz index is consistent.")
+    print("Scope: offline static checks only; no Packwiz CLI, YAML schema, external-link or Minecraft runtime validation.")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, subprocess.CalledProcessError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(1)

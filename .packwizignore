@@ -1,0 +1,21 @@
+# Distribution allowlist: repository documentation and tools stay out of packs.
+/*
+!/config/
+!/defaultconfigs/
+!/kubejs/
+!/resourcepacks/
+!/mods/
+
+# Keep documentation placeholders and runtime artifacts out of all allowed roots.
+**/README.md
+**/.gitkeep
+**/.DS_Store
+**/Thumbs.db
+**/*.log
+**/*.tmp
+**/logs/**
+**/.cache/**
+**/exported/**
+**/probe/**
+**/*.jar
+**/*.jar.disabled

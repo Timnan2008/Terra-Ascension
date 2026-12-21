@@ -1,0 +1,77 @@
+# Windows / macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.Spotlight-V100/
+.Trashes/
+
+# Editors, temporary files and local agent state
+.idea/
+.vscode/
+*.iml
+*.log
+*.tmp
+*.swp
+*~
+.codex/
+.agents/
+.env
+.env.*
+!.env.example
+
+# Minecraft instances and server state (never ignore distributable config)
+logs/
+crash-reports/
+saves/
+screenshots/
+run/
+local/
+debug/
+.cache/
+/world/
+/world_nether/
+/world_the_end/
+/libraries/
+/versions/
+/assets/
+/backups/
+/options.txt
+/optionsof.txt
+/servers.dat*
+/usercache.json
+/usernamecache.json
+/ops.json
+/whitelist.json
+/banned-*.json
+/eula.txt
+/server.properties
+/user_jvm_args.txt
+/launcher_*.json
+/session.lock
+
+# Build outputs and tool installations
+build/
+out/
+dist/
+.gradle/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+/tools/bin/
+/tools/cache/
+
+# Store mod download metadata, not third-party binaries
+*.jar
+*.jar.disabled
+*.mrpack
+/Terra-Ascension*.zip
+/packwiz.exe
+/packwiz-cli
+
+# Intentionally tracked: config/, defaultconfigs/, kubejs/, resourcepacks/,
+# mods/*.pw.toml, pack.toml, index.toml, docs/ and required resource-pack ZIPs.
