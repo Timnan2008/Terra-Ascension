@@ -1,0 +1,35 @@
+{
+  "texture": null,
+  "transformer": {
+    "type": "tconstruct:recolor_sprite",
+    "color_mapping": {
+      "type": "tconstruct:grey_to_color",
+      "palette": [
+        {
+          "grey": 63,
+          "color": "#FF383B3D"
+        },
+        {
+          "grey": 102,
+          "color": "#FF5A6063"
+        },
+        {
+          "grey": 140,
+          "color": "#FF7B8387"
+        },
+        {
+          "grey": 178,
+          "color": "#FF9DA7AC"
+        },
+        {
+          "grey": 216,
+          "color": "#FFBFCBD1"
+        },
+        {
+          "grey": 255,
+          "color": "#FFE1EFF6"
+        }
+      ]
+    }
+  }
+}

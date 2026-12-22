@@ -1,0 +1,6 @@
+{
+  "condition": { "type": "mantle:tag_filled", "tag": "c:ingots/compressed_iron" },
+  "craftable": true,
+  "tier": 2,
+  "sortOrder": 5
+}

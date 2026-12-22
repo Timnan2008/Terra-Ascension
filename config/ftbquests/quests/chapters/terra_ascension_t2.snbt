@@ -1,0 +1,174 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "terra_ascension_t2"
+	group: "A000000000000001"
+	icon: { id: "immersiveengineering:generator" }
+	id: "A000000000000004"
+	images: [ ]
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["A000000000000207"]
+			id: "A000000000000301"
+			rewards: [
+				{
+					id: "A000000000006001"
+					item: { count: 8, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 27L
+					id: "A000000000005001"
+					item: { count: 1, id: "immersiveengineering:cokebrick" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000301"]
+			id: "A000000000000302"
+			rewards: [
+				{
+					id: "A000000000006002"
+					item: { count: 4, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 27L
+					id: "A000000000005002"
+					item: { count: 1, id: "immersiveengineering:blastbrick" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000302"]
+			id: "A000000000000303"
+			rewards: [
+				{
+					id: "A000000000006003"
+					item: { count: 4, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 27L
+					id: "A000000000005003"
+					item: { count: 1, id: "immersiveengineering:alloybrick" }
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000303"]
+			id: "A000000000000304"
+			rewards: [
+				{
+					id: "A000000000006004"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000005004"
+					item: { count: 1, id: "immersiveengineering:generator" }
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000304"]
+			id: "A000000000000305"
+			rewards: [
+				{
+					id: "A000000000006005"
+					item: { count: 8, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000005005"
+					item: { count: 1, id: "immersiveengineering:metal_press" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000305"]
+			id: "A000000000000306"
+			rewards: [
+				{
+					id: "A000000000006006"
+					item: { count: 4, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000005006"
+					item: { count: 1, id: "immersiveengineering:crusher" }
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000306"]
+			id: "A000000000000307"
+			rewards: [
+				{
+					id: "A000000000006007"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "A000000000005007"
+					item: { count: 1, id: "immersiveengineering:ingot_steel" }
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 2L
+					id: "A000000000005008"
+					item: { count: 1, id: "immersiveengineering:component_steel" }
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 0.0d
+		}
+	]
+}

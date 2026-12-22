@@ -1,0 +1,185 @@
+{
+	chapter_group.A000000000000001.title: "Terra Ascension"
+	chapter.A000000000000002.title: "T0 · Primitive Survival"
+	chapter.A000000000000002.chapter_subtitle: "Start with five hearts and learn to build a safe loop around temperature, food and nightfall."
+	quest.A000000000000101.title: "01 · Find Timber"
+	quest.A000000000000101.quest_subtitle: "Reliable wood is the first shared input for tools, fire, shelter and storage."
+	quest.A000000000000101.quest_desc: [
+		"Collect 16 oak logs."
+		"This is more than a quantity check: logs become planks, sticks, a workbench, torches and your first storage space."
+		"Tip: bring the resource back toward the mild starting area instead of spending the first night in an uncomfortable biome."
+	]
+	task.A000000000001001.title: "Collect 16 oak logs"
+	quest.A000000000000102.title: "02 · Set Up a Workbench"
+	quest.A000000000000102.quest_subtitle: "Turn a temporary camp into a repeatable manufacturing point."
+	quest.A000000000000102.quest_desc: [
+		"Obtain a crafting table."
+		"The workbench marks the transition from hand survival to basic manufacturing; containers, farming tools and later metallurgy all build from this foundation."
+		"Tip: place it inside a lit base and leave room for chests, furnaces and the first production line."
+	]
+	task.A000000000001002.title: "Obtain a crafting table"
+	quest.A000000000000103.title: "03 · Prepare a Campfire"
+	quest.A000000000000103.quest_subtitle: "In a temperature-focused pack, a safe fire is both light and an anchor for the early base."
+	quest.A000000000000103.quest_desc: [
+		"Obtain a campfire and keep the base near the mild starting area."
+		"A campfire helps process food, light the first shelter and give the camp a clear center during the first night."
+		"Tip: the spawn script searches for a mild area only when the world initializes; once found, avoid moving the main base into obviously hot or cold terrain."
+	]
+	task.A000000000001003.title: "Obtain a campfire"
+	quest.A000000000000104.title: "04 · Start a Varied Diet"
+	quest.A000000000000104.quest_subtitle: "Food variety is the sustainable health-growth route in this pack."
+	quest.A000000000000104.quest_desc: [
+		"Confirm that you have eaten at least five different foods."
+		"Spice of Life: Carrot Edition records food types, not repeated servings; eating the same food again does not create another diversity milestone."
+		"Use /foodlist size to check the record, then complete the task manually. Each milestone permanently adds 1 heart to maximum health."
+		"Tip: begin with easy crops, meat and bread, and leave expensive industrial meals for later phases."
+	]
+	task.A000000000001004.title: "Eat five different foods"
+	quest.A000000000000105.title: "05 · Plant a Small Farm"
+	quest.A000000000000105.quest_subtitle: "A renewable food source is more reliable than one lucky chest or hunt."
+	quest.A000000000000105.quest_desc: [
+		"Prepare 8 wheat and 8 carrots."
+		"The goal is to turn found food into repeatable production: wheat supports bread and later processing, while carrots provide a second crop that is easy to expand."
+		"Tip: place farmland near water, fence it and keep it lit; its value is continued production after you log out, not just a one-time hand-in."
+	]
+	task.A000000000001005.title: "Prepare 8 wheat"
+	task.A000000000001006.title: "Prepare 8 carrots"
+	quest.A000000000000106.title: "06 · Find Copper"
+	quest.A000000000000106.quest_subtitle: "Copper is the first bridge from primitive survival to metallurgy."
+	quest.A000000000000106.quest_desc: [
+		"Obtain 4 copper ingots."
+		"Copper will support T1 smeltery equipment and basic materials; collecting it now prevents the next phase from starting with another trip back to zero."
+		"Tip: organize the metal stock and reserve space for a melter, casting equipment and later wire processing."
+	]
+	task.A000000000001007.title: "Obtain 4 copper ingots"
+	quest.A000000000000107.title: "07 · T0 Primitive Survival Complete"
+	quest.A000000000000107.quest_subtitle: "Base, food, light and basic resources now form the first survival loop."
+	quest.A000000000000107.quest_desc: [
+		"Confirm that the base has safe sleeping, lighting, food and storage."
+		"This is a phase check, not a request for a mansion: you should be able to survive several day-night cycles with five hearts and temperature pressure."
+		"Review the basics: a safe bed, no hostile spawn points, renewable crops, tracked food variety, and organized wood and copper."
+		"The next phase enters the fuller Tinkers metallurgy route; the reward does not replace the normal tool progression."
+	]
+	task.A000000000001008.title: "Confirm a sustainable base"
+	chapter.A000000000000003.title: "T1 · Metallurgical Age"
+	chapter.A000000000000003.chapter_subtitle: "Understand the order of heat, molten metal, casting and tool parts instead of placing isolated machine blocks."
+	chapter.A000000000000004.title: "T2 · Industrial Revolution"
+	chapter.A000000000000004.chapter_subtitle: "Upgrade hand production into scalable coke, blast-furnace, alloy and electrically powered lines."
+	quest.A000000000000201.title: "01 · Build the First Melter"
+	quest.A000000000000201.quest_subtitle: "Put heat and metal into one visible, testable production loop."
+	quest.A000000000000201.quest_desc: [
+		"Obtain a Seared Melter."
+		"The melter is the small T1 entry point: it handles limited batches and teaches the relationship between fuel, heat, molten metal and output."
+		"Tip: check the heater-to-melter connection and verify that molten metal actually appears before adding valuable materials."
+	]
+	task.A000000000003001.title: "Obtain a Seared Melter"
+	quest.A000000000000202.title: "02 · Prepare a Stable Heat Source"
+	quest.A000000000000202.quest_subtitle: "Without sustained heat, a melting device is only decoration."
+	quest.A000000000000202.quest_desc: [
+		"Obtain a Seared Heater."
+		"The heater converts fuel into the temperature needed for processing, making it the difference between a test setup and a working line."
+		"Tip: arrange fuel storage, heater and melter along one refill path; solve reliability before adding scale."
+	]
+	task.A000000000003002.title: "Obtain a Seared Heater"
+	quest.A000000000000203.title: "03 · Prepare Casting Equipment"
+	quest.A000000000000203.quest_subtitle: "Melting is only the middle step; production is complete when metal can leave the system safely."
+	quest.A000000000000203.quest_desc: [
+		"Obtain a Seared Faucet and Seared Casting Basin."
+		"The faucet controls the liquid outlet and the basin turns molten metal back into usable ingots or parts; either missing piece leaves the line stuck at its final step."
+		"Tip: test the order with a low-risk metal before committing rare materials, and watch the container capacity and casting target."
+	]
+	task.A000000000003003.title: "Obtain a Seared Faucet"
+	task.A000000000003004.title: "Obtain a Seared Casting Basin"
+	quest.A000000000000204.title: "04 · Build the Smeltery"
+	quest.A000000000000204.quest_subtitle: "Move from a small melter to stable multi-slot metallurgy and the real Tinkers flow."
+	quest.A000000000000204.quest_desc: [
+		"Obtain a Smeltery Controller."
+		"The smeltery is not just a larger tank: it lets several metals and parts be processed in one structure, reducing repeated setup and teardown."
+		"Tip: the controller is only one piece of the multiblock. Complete the structure, fuel and casting outlet from JEI/mod documentation, then confirm the structure forms."
+	]
+	task.A000000000003005.title: "Obtain a Smeltery Controller"
+	quest.A000000000000205.title: "05 · Make a Tinker Station"
+	quest.A000000000000205.quest_subtitle: "Move from melting metal to maintaining, modifying and repeatedly crafting tool parts."
+	quest.A000000000000205.quest_desc: [
+		"Obtain a Tinker Station for maintainable tool parts."
+		"The station connects material traits, tool parts and later upgrades; the important lesson is replaceable and repairable equipment, not an instant overpowered weapon."
+		"Tip: inspect part costs and material traits before spending rare metal on a head, handle or reinforcement."
+	]
+	task.A000000000003006.title: "Obtain a Tinker Station"
+	quest.A000000000000206.title: "06 · Stock Basic Metals"
+	quest.A000000000000206.quest_subtitle: "A stable metallurgy line needs buffer stock instead of stopping every time one ingot is missing."
+	quest.A000000000000206.quest_desc: [
+		"Prepare 16 copper ingots and 8 iron ingots."
+		"These metals support tool parts, smeltery equipment and the next industrial machines; a buffer means the line can run without returning to the mine for every craft."
+		"Tip: separate raw ore, ingots, molten liquids and finished parts in labeled storage. Clear inventory is a real production upgrade."
+	]
+	task.A000000000003007.title: "Prepare 16 copper ingots"
+	task.A000000000003008.title: "Prepare 8 iron ingots"
+	quest.A000000000000207.title: "07 · T1 Metallurgy Complete"
+	quest.A000000000000207.quest_subtitle: "Melting, casting and toolmaking now form a loop that can run repeatedly."
+	quest.A000000000000207.quest_desc: [
+		"Confirm that the smeltery can sustain tool-part and basic-metal production."
+		"The phase is about understanding the flow: take materials and fuel from storage, melt them, select the correct outlet, then send the result to the station."
+		"Run one complete rehearsal from stock to molten metal, casting, part crafting and tool repair without relying on quest rewards."
+		"The next phase expands this hand-operated line into coke, blast-furnace, alloy and power systems."
+	]
+	task.A000000000003009.title: "Confirm sustainable metallurgy"
+	quest.A000000000000301.title: "01 · Build a Coke Oven"
+	quest.A000000000000301.quest_subtitle: "Coke and creosote open the industrial revolution as the first managed by-products."
+	quest.A000000000000301.quest_desc: [
+		"Prepare 27 Coke Bricks."
+		"The coke oven turns coal into an industrial fuel and produces creosote; fuel becomes a managed production resource instead of a simple consumable."
+		"Tip: 27 bricks form a complete multiblock, not a single block. Plan input, output and liquid storage before the oven is finished."
+	]
+	task.A000000000005001.title: "Prepare 27 Coke Bricks"
+	quest.A000000000000302.title: "02 · Build a Blast Furnace"
+	quest.A000000000000302.quest_subtitle: "Higher-temperature processing moves steel beyond primitive melting."
+	quest.A000000000000302.quest_desc: [
+		"Prepare 27 Blast Bricks."
+		"The blast furnace handles the high-temperature step of the industrial era and is the key bridge from basic iron to steel."
+		"Tip: confirm coke supply and output room before assembling it; the controller interface appears only after the multiblock is valid."
+	]
+	task.A000000000005002.title: "Prepare 27 Blast Bricks"
+	quest.A000000000000303.title: "03 · Build an Alloy Kiln"
+	quest.A000000000000303.quest_subtitle: "Industrial materials often depend on a recipe relationship between several metals."
+	quest.A000000000000303.quest_desc: [
+		"Prepare 27 Alloy Bricks."
+		"The alloy kiln makes you track ratios, temperature, input order and output storage instead of treating every material as a one-ingredient recipe."
+		"Tip: check JEI for the exact recipe before building the line, then reserve room for chests, tanks and the power interface."
+	]
+	task.A000000000005003.title: "Prepare 27 Alloy Bricks"
+	quest.A000000000000304.title: "04 · Connect Basic Generation"
+	quest.A000000000000304.quest_subtitle: "Move from hand-fed heat to repeatable electricity for industrial machines."
+	quest.A000000000000304.quest_desc: [
+		"Obtain an Immersive Engineering Generator."
+		"A generator starts a power network; owning the block is not the same as having fuel input, wires, storage or a working load."
+		"Tip: build a small test circuit first and verify generation, wire direction and the machine input face before expanding the factory."
+	]
+	task.A000000000005004.title: "Obtain an Immersive Engineering Generator"
+	quest.A000000000000305.title: "05 · Build a Metal Press"
+	quest.A000000000000305.quest_subtitle: "Move plates and wires into batch processing instead of relying on manual crafting."
+	quest.A000000000000305.quest_desc: [
+		"Obtain a Metal Press multiblock controller item."
+		"The press gives ingots repeatable industrial forms such as plates and wires, forming the backbone of scalable power equipment."
+		"Tip: the controller is not the whole machine. Build the Immersive Engineering multiblock, connect power and install the correct mold; test the output direction with a small batch."
+	]
+	task.A000000000005005.title: "Obtain a Metal Press controller"
+	quest.A000000000000306.title: "06 · Build a Crusher"
+	quest.A000000000000306.quest_subtitle: "Prepare mineral processing for buffered, industrial input instead of one-off hand recipes."
+	quest.A000000000000306.quest_desc: [
+		"Obtain a Crusher multiblock controller item."
+		"The crusher makes the material line depend on power, input buffering and output sorting, which is the first real test of factory layout."
+		"Tip: check voltage/power input, input and output faces after construction, and leave buffer space so a full output inventory cannot stop the entire line."
+	]
+	task.A000000000005006.title: "Obtain a Crusher controller"
+	quest.A000000000000307.title: "07 · T2 Industrial Revolution Complete"
+	quest.A000000000000307.quest_subtitle: "Steel, mechanical components and basic power now support the next scale of construction."
+	quest.A000000000000307.quest_desc: [
+		"Prepare 8 steel ingots and 2 steel components."
+		"This is not only a material list: steel represents the high-temperature line, while mechanical components represent pressing and industrial processing. Together they show that T2 production is connected."
+		"Review the system: can the coke oven supply fuel, can the blast furnace run continuously, does the alloy kiln have known recipes, and can the power network carry the machine load?"
+		"You now have an expandable industrial foundation rather than a few isolated machine blocks."
+	]
+	task.A000000000005007.title: "Prepare 8 steel ingots"
+	task.A000000000005008.title: "Prepare 2 steel components"
+}

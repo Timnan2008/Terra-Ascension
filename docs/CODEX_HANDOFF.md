@@ -15,12 +15,17 @@
 
 - 项目：Terra Ascension；口号：From Five Hearts to Infinity.
 - 固定平台：Minecraft 1.21.1、NeoForge、Java 21。
-- 已准备：文档、目录说明、协作模板、仓库检查和 Packwiz 空元数据。
-- 未实现：所有游戏机制、任务、配方、模组安装和自定义 NeoForge 模组。
+- 已准备：文档、目录说明、协作模板、仓库检查、Packwiz 元数据和 T0–T2 第一版实现。
+- T0 已加入：`defaultconfigs/solcarrot-server.toml`、主世界重生点/怪物基线 KubeJS 脚本，以及 `config/ftbquests/quests/` 的原始生存任务章节。T0 脚本包含一次性的旧玩家 10 HP 基线迁移；迁移后由 SOL Carrot 接管食物生命成长。
+- T1 已加入：Neo Tinkers 熔炼/矿石熔炼/浇铸计时脚本与 `terra_ascension_t1` 任务章节。
+- T1 金属兼容已扩展：`terra_ascension_equipment.js` 移除原版与模组工具/武器/护甲配方（木石也改走 Tinkers 模板/部件，Avaritia/Re:Avaritia 除外），补充自定义材料的护甲板/盾牌/弓臂属性并提供宝石镶嵌；行星前缀传统金属矿保留原物品，特殊星空资源保留独立宝石物品。
+- T2 已加入：Immersive Engineering 官方机器倍率模板、焦炉/高炉/合金炉计时脚本与 `terra_ascension_t2` 任务章节。
+- 未实现：动态怪物成长、T3 及后续时代配方、外星事件和自定义 NeoForge 模组。
 - 未完成核验：全部候选模组文件及依赖；客户端、独立服务端与两人联机。
-- NeoForge 21.1.172 只是有官方证据的起点，不是完整模组集的兼容性结论。
-- Packwiz CLI 未安装/未运行，暂无真实导出产物；具体记录见 [VALIDATION](VALIDATION.md)。
-- 许可证、太空模组、外星实现、终局实现、食物奖励阶梯与怪物曲线未决定。
+- 装备脚本已完成静态编写，但配方匹配范围、Neo Tinkers 部件注册名、原模组装备属性和实际 JEI/游戏内路径仍待验证。
+- NeoForge 21.1.268 是项目固定基线；它有官方元数据，但不是完整模组集的兼容性结论。
+- Packwiz CLI 未安装/未运行，暂无真实导出产物；`index.toml` 已由脚本按当前分发文件重建，具体记录见 [VALIDATION](VALIDATION.md)。
+- 许可证、太空模组、外星实现和终局实现未决定；T0 食物奖励阶梯与怪物曲线已有第一版基线，但仍待游戏平衡测试。
 - 初始化分支为 `chore/project-initialization`；发布状态见 [VALIDATION](VALIDATION.md)。初始化 PR 合并后才从 `main` 建立 `dev`。
 
 ## 复制给朋友的 Codex

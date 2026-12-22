@@ -1,0 +1,43 @@
+# Terra Ascension T2 Industrial Revolution baseline.
+# These are official Immersive Engineering server-config sections. A new world
+# copies this file into its serverconfig directory. Existing worlds must be
+# migrated deliberately; this template does not overwrite their settings.
+#
+# Time is halved for electric multiblocks. Energy per tick is doubled so the
+# total energy per recipe remains approximately unchanged.
+
+[machines.metal_press]
+energyModifier = 2.0
+timeModifier = 0.5
+
+[machines.crusher]
+energyModifier = 2.0
+timeModifier = 0.5
+
+[machines.squeezer]
+energyModifier = 2.0
+timeModifier = 0.5
+
+[machines.fermenter]
+energyModifier = 2.0
+timeModifier = 0.5
+
+[machines.auto_workbench]
+energyModifier = 2.0
+timeModifier = 0.5
+
+[machines.bottling_machine]
+energyModifier = 2.0
+timeModifier = 0.5
+
+[machines.mixer]
+energyModifier = 2.0
+timeModifier = 0.5
+
+[machines.sawmill]
+energyModifier = 2.0
+timeModifier = 0.5
+
+[machines.arc_furnace]
+energyModifier = 2.0
+timeModifier = 0.5

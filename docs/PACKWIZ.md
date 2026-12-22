@@ -4,7 +4,7 @@
 
 根目录 `pack.toml` 是唯一入口，`index.toml` 与其同级。`mods/` 存放模组 `.pw.toml`，配置和脚本使用实际游戏相对路径。这样不必把整个工程复制到一个独立 `packwiz/` 子目录，也避免 `../config` 越出分发根目录。
 
-初始版本字段 `0.1.0-dev` 只是开发元数据标识，不是已发布版本。Minecraft 固定 1.21.1；NeoForge 初始固定 21.1.172，证据见 [COMPATIBILITY.md](COMPATIBILITY.md)。当前索引为空，因为所有目录只有说明文件。
+初始版本字段 `0.1.0-dev` 只是开发元数据标识，不是已发布版本。Minecraft 固定 1.21.1；NeoForge 固定 21.1.268，证据见 [COMPATIBILITY.md](COMPATIBILITY.md)。当前 Packwiz 元数据应始终与该 loader 基线对齐。
 
 ## 安装工具
 

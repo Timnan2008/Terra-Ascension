@@ -1,0 +1,6 @@
+{
+  "condition": { "type": "mantle:tag_filled", "tag": "c:ingots/dark_steel" },
+  "craftable": true,
+  "tier": 3,
+  "sortOrder": 5
+}

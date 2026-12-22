@@ -1,0 +1,178 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "terra_ascension_t1"
+	group: "A000000000000001"
+	icon: { id: "tconstruct:smeltery_controller" }
+	id: "A000000000000003"
+	images: [ ]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["A000000000000107"]
+			id: "A000000000000201"
+			rewards: [
+				{
+					id: "A000000000004001"
+					item: { count: 8, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000003001"
+					item: { count: 1, id: "tconstruct:seared_melter" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000201"]
+			id: "A000000000000202"
+			rewards: [
+				{
+					id: "A000000000004002"
+					item: { count: 8, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000003002"
+					item: { count: 1, id: "tconstruct:seared_heater" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000202"]
+			id: "A000000000000203"
+			rewards: [
+				{
+					id: "A000000000004003"
+					item: { count: 4, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000003003"
+					item: { count: 1, id: "tconstruct:seared_faucet" }
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000003004"
+					item: { count: 1, id: "tconstruct:seared_basin" }
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000203"]
+			id: "A000000000000204"
+			rewards: [
+				{
+					id: "A000000000004004"
+					item: { count: 2, id: "minecraft:gold_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000003005"
+					item: { count: 1, id: "tconstruct:smeltery_controller" }
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000204"]
+			id: "A000000000000205"
+			rewards: [
+				{
+					id: "A000000000004005"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000003006"
+					item: { count: 1, id: "tconstruct:tinker_station" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000205"]
+			id: "A000000000000206"
+			rewards: [
+				{
+					id: "A000000000004006"
+					item: { count: 4, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 16L
+					id: "A000000000003007"
+					item: { count: 1, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 8L
+					id: "A000000000003008"
+					item: { count: 1, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000206"]
+			id: "A000000000000207"
+			rewards: [
+				{
+					id: "A000000000004007"
+					item: { count: 4, id: "minecraft:gold_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "A000000000003009"
+					type: "checkmark"
+				}
+			]
+			x: 15.0d
+			y: 0.0d
+		}
+	]
+}

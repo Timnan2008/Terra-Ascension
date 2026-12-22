@@ -8,14 +8,14 @@
 
 从五颗心的原始求生，到能够制造整套无尽护甲的工业文明。Terra Ascension 是一个以长期生存、冶金、工业自动化和外星科技为主线的 Minecraft 整合包项目，由两位开发者使用 GitHub 与 OpenAI Codex 协作开发。
 
-**当前处于仓库初始化阶段。仓库包含设计文档与开发基础设施，尚不是可游玩的整合包，没有正式发行版或下载包。**
+**当前已加入 T0 生存基础、T1 冶金和 T2 工业第一版的配置、服务端脚本和 FTB Quests 任务章节，但仍不是经过客户端/独立服务端验证的正式发行版，也没有正式下载包。**
 
 ## 玩法目标
 
 - 五颗心开局，通过食物多样性永久提升生命上限。
 - 以 Tinkers' Construct 为主要工具和冶金系统，禁用大部分原版工具与武器，但不主动降低原版挖掘速度。
 - 早期怪物相对温和；世界时间带来有上限的属性成长，科技里程碑解锁新威胁。
-- 从 Immersive Engineering 走向 Mekanism、数字仓储与自动化，让工业改善生存体验。
+- 从 Neo Tinkers 的冶金走向 Immersive Engineering，再进入 Mekanism、数字仓储与自动化，让工业改善生存体验。
 - 自动化时代进入太空；发现外星科技后才触发全服首次接触与入侵。
 - 以制作 Avaritia 或兼容实现的完整 Infinity Armor 为最终通关目标。
 
@@ -41,14 +41,14 @@
 | 项目 | 当前约定 |
 | --- | --- |
 | Minecraft | 1.21.1 |
-| Mod loader | NeoForge；元数据起点为 21.1.172，待核心模组依赖审查后调整 |
+| Mod loader | NeoForge 21.1.268；Minecraft 1.21.1 的固定项目基线 |
 | Java | 21 |
 | 脚本与任务 | 计划采用 KubeJS、FTB Quests；具体版本与运行兼容性待验证 |
 | 模组管理 | 根目录 Packwiz 元数据；不提交第三方模组 JAR |
 | 开发环境 | Windows / macOS；文档检查使用 Python 3.11+ |
 | 多人支持 | 独立服务端为必测目标，目前尚未运行测试 |
 
-NeoForge 起点来自[官方 21.1.172 元数据](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.172/neoforge-21.1.172-moddev-config.json)，其中明确列出 Minecraft 1.21.1；这不代表候选模组都支持该 loader 版本。[依赖核验记录](docs/COMPATIBILITY.md) 区分版本存在、平台兼容与运行测试。
+NeoForge 基线来自[官方 21.1.268 元数据](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-moddev-config.json)，其中明确列出 Minecraft 1.21.1；这不代表候选模组都支持该 loader 版本。[依赖核验记录](docs/COMPATIBILITY.md) 区分版本存在、平台兼容与运行测试。
 
 ## 开始协作
 

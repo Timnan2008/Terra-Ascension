@@ -17,7 +17,7 @@
 
 | 项目 | 证据与结论 | 边界 |
 | --- | --- | --- |
-| NeoForge 21.1.172 | [官方制品目录](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.172/)存在；[moddev 元数据](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.172/neoforge-21.1.172-moddev-config.json)同时指定 21.1.172 与 Minecraft 1.21.1 | 仅选为初始化起点，不宣称最新或适配所有候选；未下载运行 |
+| NeoForge 21.1.268 | [官方制品目录](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/)存在；[moddev 元数据](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-moddev-config.json)同时指定 21.1.268 与 Minecraft 1.21.1 | 项目固定基线；仍需逐个模组和客户端/独立服务端验证 |
 | Java 21 | [NeoForge 用户指南](https://docs.neoforged.net/user/docs/)列出 1.20.5 及之后版本使用 Java 21 的要求 | 仍需各开发者确认实际游戏进程使用的 Java |
 | Packwiz NeoForge 入口 | [init 命令](https://packwiz.infra.link/reference/commands/packwiz/init/)提供 `--modloader` 和 `--neoforge-version` | 证明支持配置 NeoForge，不证明所有导出/启动器路径已测试 |
 | Packwiz 元数据 | [pack.toml](https://packwiz.infra.link/reference/pack-format/pack-toml/)与[index.toml](https://packwiz.infra.link/reference/pack-format/index-toml/)说明清单、版本、文件索引和哈希字段 | 当前空索引只代表没有分发内容 |
@@ -32,6 +32,31 @@
 - 食物成长实现能否支持五颗心起点、永久奖励及多人隔离。
 - 太空模组是否覆盖出发、返航、维度与多人恢复；外星事件是否能受服务端控制。
 - Avaritia 实现是否完整提供四件 Infinity Armor、中子素/奇点等目标内容。
-- 全部核心模组的最低 loader 要求；若高于 21.1.172，应在同一 1.21.1 系列中核验并提升基线。
+- 全部核心模组的最低 loader 要求；若高于 21.1.268，必须先记录阻塞，不能擅自改变项目基线。
+
+## T0 实现依赖记录
+
+本阶段实际使用的 Packwiz 元数据已固定以下文件：
+
+| 模组 | 固定文件 | 用途 | 当前证据状态 |
+| --- | --- | --- | --- |
+| KubeJS | `kubejs-neoforge-2101.7.2-build.381.jar` | 主世界重生点、怪物属性、苦力怕生成阻断 | 文件元数据已加入；脚本运行未执行 |
+| FTB Quests | `ftb-quests-neoforge-2101.1.42.jar` | T0 引导任务 | 文件元数据已加入；SNBT 加载未执行 |
+| FTB Library / Teams | `2101.1.41` / `2101.1.12` | FTB Quests 运行依赖和队伍存储 | 文件元数据已加入；多人未执行 |
+| Spice of Life: Carrot Edition | `solcarrot-1.21.1-1.16.6.jar` | 五颗心起点、食物多样性永久增血 | 文件元数据已加入；服务端配置未执行 |
+| Cold Sweat | `ColdSweat-2.4.5.jar` | 温度系统 | 文件元数据已加入；重生点温度实测未执行 |
+
+KubeJS 1.21.1 文档支持 `EntityEvents.checkSpawn`、`EntityEvents.spawned`、`setMaxHealth`、`setAttributeBaseValue`、`LevelEvents.loaded` 和 `setDefaultSpawnPos`；这些 API 已按当前脚本版本写入，但没有在本地 Minecraft 实例中运行，因此仍不能标记为已验证。
+
+## T1/T2 实现依赖记录
+
+| 模组/技术 | 本轮用途 | 证据与边界 |
+| --- | --- | --- |
+| Neo Tinkers' | T1 熔炼、矿石熔炼和浇铸时间调整 | 当前 `.pw.toml` 固定 1.21.1 NeoForge 文件；配方字段参考 Tinkers 官方 JSON 文档和 KubeJS 1.21.1 配方 API；脚本未运行 |
+| Neo Tinkers' 装备数据 | 金属部件、护甲板、盾牌、弓臂和宝石镶嵌 | 使用 Neo Tinkers 的 Tinkers 3 数据格式；`plating_boots` 等注册名、配方输出匹配和原模组装备属性仍需游戏内验证 |
+| LootJS | 奖励箱装备替换 | 1.21.1 KubeJS 没有原生箱子战利品事件，使用 LootJS 3.7.0 的 `LootJS.modifiers`；必须与 KubeJS 一起加载，箱子转换和 Lootr 兼容性仍需游戏内验证 |
+| Immersive Engineering | T2 焦炉、高炉、合金炉和电力多方块 | 1.21.1 分支源码确认 `immersiveengineering:coke_oven`、`blast_furnace`、`alloy` 配方类型及 `machines.*` 服务端倍率键；脚本/配置未运行 |
+| Immersive Petroleum | T2 石油路线的模组元数据前置 | 当前 `.pw.toml` 固定 1.21.1 文件；本轮未修改其配方，石油加工仍待后续阶段验证 |
+| KubeJS Immersive Engineering addon | T2 配方事件注册 | KubeJS 1.21.1 文档列出 `coke_oven`、`blast_furnace`、`alloy` 等 schema；本地未启动游戏确认 NeoForge 组合行为 |
 
 模组细目见 [MOD_LIST.md](MOD_LIST.md)。未完成以上核验前，不开始编写依赖这些模组的实际配方或属性脚本。

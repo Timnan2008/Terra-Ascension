@@ -1,0 +1,167 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "terra_ascension_t0"
+	group: "A000000000000001"
+	icon: { id: "minecraft:campfire" }
+	id: "A000000000000002"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "A000000000000101"
+			rewards: [
+				{
+					id: "A000000000002001"
+					item: { count: 8, id: "minecraft:torch" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 16L
+					id: "A000000000001001"
+					item: { count: 1, id: "minecraft:oak_log" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000101"]
+			id: "A000000000000102"
+			rewards: [
+				{
+					id: "A000000000002002"
+					item: { count: 4, id: "minecraft:bread" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000001002"
+					item: { count: 1, id: "minecraft:crafting_table" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000102"]
+			id: "A000000000000103"
+			rewards: [
+				{
+					id: "A000000000002003"
+					item: { count: 8, id: "minecraft:wheat_seeds" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "A000000000001003"
+					item: { count: 1, id: "minecraft:campfire" }
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000103"]
+			id: "A000000000000104"
+			rewards: [
+				{
+					id: "A000000000002004"
+					item: { count: 8, id: "minecraft:carrot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "A000000000001004"
+					type: "checkmark"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000104"]
+			id: "A000000000000105"
+			rewards: [
+				{
+					id: "A000000000002005"
+					item: { count: 4, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "A000000000001005"
+					item: { count: 1, id: "minecraft:wheat" }
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 8L
+					id: "A000000000001006"
+					item: { count: 1, id: "minecraft:carrot" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000105"]
+			id: "A000000000000106"
+			rewards: [
+				{
+					id: "A000000000002006"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "A000000000001007"
+					item: { count: 1, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A000000000000106"]
+			id: "A000000000000107"
+			rewards: [
+				{
+					id: "A000000000002007"
+					item: { count: 4, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "A000000000001008"
+					type: "checkmark"
+				}
+			]
+			x: 15.0d
+			y: 0.0d
+		}
+	]
+}

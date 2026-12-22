@@ -1,21 +1,22 @@
 # 模组清单
 
-当前没有添加任何 `.pw.toml` 模组记录。下表是用户设计指定的候选范围，不是已验证可用的下载清单。**所有候选的具体版本、依赖、来源文件和客户端/服务端兼容性均待核验。** 禁止据此批量安装。
+仓库当前已有一批 `.pw.toml` 下载元数据；下表只更新本阶段直接使用的模组，不能把元数据存在等同于整包已运行验证。**所有客户端/独立服务端/多人结论仍需按测试计划执行。**
 
 ## 候选矩阵
 
 | 候选 | 计划职责 | Minecraft / loader / 版本 | 依赖与潜在冲突 | 文件来源 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| KubeJS | 配方、事件与项目逻辑 | 1.21.1 NeoForge 待核验；版本待定 | 所需脚本运行库及 API 代际待查 | 待记录官方文件页 | 候选 |
-| FTB Quests | 任务与引导 | 同上 | FTB 相关依赖、队伍语义与服务端存储待查 | 待记录官方文件页 | 候选 |
-| Tinkers' Construct | Era 0–1 工具和冶金 | 同上 | 基础依赖、矿物/材料与配方兼容待查 | 待记录官方文件页 | **核心阻塞，优先核验** |
+| KubeJS | 配方、事件与项目逻辑 | 1.21.1 NeoForge；`kubejs-neoforge-2101.7.2-build.381.jar` | Rhino/脚本 API；当前 T0 脚本尚未运行验证 | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/kubejs/files/9396059) | 已加入元数据；T0 实现待测 |
+| LootJS: KubeJS Addon | 1.21.1 奖励箱战利品替换 | 1.21.1 NeoForge；`lootjs-neoforge-1.21.1-3.7.0.jar` | KubeJS 服务端附属；用于把箱子中的原始装备转换为 Neo Tinkers 装备 | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/lootjs/files/8009262) | 已加入元数据；运行待测 |
+| FTB Quests | 任务与引导 | 1.21.1 NeoForge；`ftb-quests-neoforge-2101.1.42.jar` | FTB Library、Teams；任务进度由世界保存 | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge/files/10412788) | 已加入元数据；T0 SNBT 待测 |
+| Neo Tinkers' | Era 0–1 工具和冶金 | 1.21.1 NeoForge；`NeoTinkers-1.21.1-3.12.1-v41-exp.jar` | 材料/配方需按真实注册表继续核验 | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/neo-tinkers/files/10422696) | 已加入元数据；金属脚本待测 |
 | Immersive Engineering | Era 2 钢铁与基础电力 | 同上 | 矿物统一、配方与能量接口待查 | 待记录官方文件页 | 候选 |
 | Mekanism | Era 3/6 化工与物质工程 | 同上 | 化学品、矿物处理与跨模组材料待查 | 待记录官方文件页 | 候选 |
 | Mekanism Generators | 发电 | 同上 | 与 Mekanism 核心版本对应关系待查 | 待记录官方文件页 | 候选 |
 | Applied Energistics 2 | Era 4 数字存储与自动合成 | 同上 | 附属、配方与自动合成事件兼容待查 | 待记录官方文件页 | 候选 |
 | Industrial Foregoing | Era 4 资源自动化 | 同上 | 必需库、世界资源与实体农场平衡待查 | 待记录官方文件页 | 候选 |
-| Spice of Life: Carrot Edition 或兼容替代 | 食物多样性生命奖励 | 同上 | 初始生命与永久奖励、其他属性修饰符待查 | 待记录官方文件页 | **核心阻塞，优先核验** |
-| Farmer's Delight | 农业与料理 | 同上 | 食物标签与多样性去重规则待查 | 待记录官方文件页 | 候选 |
+| Spice of Life: Carrot Edition | 食物多样性生命奖励 | 1.21.1 NeoForge；`solcarrot-1.21.1-1.16.6.jar` | 服务端 `solcarrot-server.toml`；默认配置已写入 | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/spice-of-life-carrot-edition/files/7374098) | 已加入元数据；T0 配置待测 |
+| Farmer's Delight | 农业与料理 | 1.21.1 NeoForge；`FarmersDelight-1.21.1-1.3.4.jar` | 食物标签与多样性去重规则待测 | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/8765184) | 已加入元数据；待测 |
 | Farmer's Delight 附属 | 食谱扩展 | 每个附属独立核验；尚未选择 | 不继承主模组兼容性结论 | 尚未选择 | 待选型 |
 | 太空探索模组 | Era 4–5 出发与返航 | 尚未选择 | 维度、世界生成、生命支持、多人同步待查 | 尚未选择 | **核心阻塞** |
 | 外星敌人与防御模组/自定义实现 | 首次接触与基地防御 | 尚未选择 | 刷怪控制、领地保护、实体性能待查 | 尚未选择 | 待选型 |

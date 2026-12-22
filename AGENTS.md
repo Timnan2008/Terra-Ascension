@@ -15,10 +15,24 @@
 - 不加入 Create 或任何 Create 附属，不让 Modern Industrialization 成为必经路线。
 - 不主动降低原版挖掘速度；避免重复劳动成为早期主要难度。
 - Tinkers' Construct 为计划中的核心工具体系；若不兼容，应记录阻塞，不擅自用另一体系替换。
-- 五颗心开局、食物多样性成长、技术发现触发外星入侵、完整 Infinity Armor 通关是设计约束，尚非已实现功能。
+- 五颗心开局与食物多样性成长已进入 T0 实现：`defaultconfigs/solcarrot-server.toml` 负责新世界默认值；运行验证和已有存档迁移仍未完成。技术发现触发外星入侵、完整 Infinity Armor 通关仍是未实现的设计约束。
 - 支持独立服务端和多人联机。服务端逻辑不可依赖客户端类；世界事件由服务端持久化。
 - 文档主要写简体中文；文件名、代码、API、模组名与技术标识保持英文。
 - 只做当前任务相关改动。优先可维护、可回滚的小改动。
+
+## T0 实现边界
+
+- 玩家初始生命由 Spice of Life: Carrot Edition 的服务端配置控制，KubeJS 不得再次写入玩家最大生命值，避免永久奖励被覆盖或重复叠加。
+- `kubejs/server_scripts/terra_ascension_t0_survival.js` 只处理主世界的 T0 重生点选择、固定怪物基线和主世界苦力怕生成阻断；动态世界年龄成长属于后续阶段。
+- 怪物属性修改必须使用实体持久化标记，区块重载、重启和多人场景不得重复应用。
+- FTB Quests 定义放在 `config/ftbquests/quests/`，只提交任务定义，不提交世界中的玩家任务进度。
+
+## T1/T2 实现边界
+
+- T1 的 Neo Tinkers 配方脚本只调整已注册配方的时间字段，不改变材料量、温度、产出或工具路线；无法读取时间字段时必须保留原配方并在日志中说明。
+- T2 的 Immersive Engineering 机器倍率优先使用模组 1.21.1 服务端配置的真实键；焦炉、高炉和合金炉没有同类官方全局倍率时，才由独立脚本按真实配方类型调整时间。
+- `defaultconfigs/immersiveengineering-server.toml` 只作为新世界模板，不覆盖已有世界的 `serverconfig`；迁移必须备份并手动复核。
+- T1/T2 FTB Quests 章节必须从前一时代任务链进入，奖励不直接提供下一时代的核心机器或终局材料。
 
 ## 模组、API 与配置核验
 

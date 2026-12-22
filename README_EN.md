@@ -36,7 +36,7 @@ All mod choices are candidates until dependency and runtime checks are recorded.
 ## Baseline
 
 - Minecraft **1.21.1**, **NeoForge**, **Java 21**.
-- NeoForge **21.1.172** is an initial metadata pin, verified against [official metadata](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.172/neoforge-21.1.172-moddev-config.json). Core mods may require a newer version; runtime compatibility remains untested.
+- NeoForge **21.1.268** is the fixed project baseline, verified against [official metadata](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-moddev-config.json). Core mod runtime compatibility remains subject to testing.
 - KubeJS and FTB Quests are planned; versions are unresolved.
 - Packwiz metadata lives at the repository root. Third-party mod JARs are not committed.
 - Windows and macOS contributors share Git-based workflows; dedicated-server testing is required before gameplay claims.

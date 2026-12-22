@@ -16,8 +16,17 @@
 | [AGENTS.md](../AGENTS.md) | Markdown 文档/模板 |
 | [CHANGELOG.md](../CHANGELOG.md) | Markdown 文档/模板 |
 | [config/README.md](../config/README.md) | Markdown 文档/模板 |
+| [config/ftbquests/quests/data.snbt](../config/ftbquests/quests/data.snbt) | FTB Quests 数据 |
+| [config/ftbquests/quests/chapter_groups.snbt](../config/ftbquests/quests/chapter_groups.snbt) | FTB Quests 章节组 |
+| [config/ftbquests/quests/chapters/terra_ascension_t0.snbt](../config/ftbquests/quests/chapters/terra_ascension_t0.snbt) | T0 任务章节 |
+| [config/ftbquests/quests/chapters/terra_ascension_t1.snbt](../config/ftbquests/quests/chapters/terra_ascension_t1.snbt) | T1 任务章节 |
+| [config/ftbquests/quests/chapters/terra_ascension_t2.snbt](../config/ftbquests/quests/chapters/terra_ascension_t2.snbt) | T2 任务章节 |
+| [config/ftbquests/quests/lang/zh_cn.snbt](../config/ftbquests/quests/lang/zh_cn.snbt) | FTB Quests 中文语言 |
+| [config/ftbquests/quests/lang/en_us.snbt](../config/ftbquests/quests/lang/en_us.snbt) | FTB Quests 英文语言 |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Markdown 文档/模板 |
 | [defaultconfigs/README.md](../defaultconfigs/README.md) | Markdown 文档/模板 |
+| [defaultconfigs/solcarrot-server.toml](../defaultconfigs/solcarrot-server.toml) | T0 食物生命配置 |
+| [defaultconfigs/immersiveengineering-server.toml](../defaultconfigs/immersiveengineering-server.toml) | T2 工业机器倍率配置 |
 | [docs/ALIEN_INVASION.md](../docs/ALIEN_INVASION.md) | Markdown 文档/模板 |
 | [docs/AVARITIA_ENDGAME.md](../docs/AVARITIA_ENDGAME.md) | Markdown 文档/模板 |
 | [docs/CODEX_HANDOFF.md](../docs/CODEX_HANDOFF.md) | Markdown 文档/模板 |
@@ -39,6 +48,11 @@
 | [kubejs/data/README.md](../kubejs/data/README.md) | Markdown 文档/模板 |
 | [kubejs/README.md](../kubejs/README.md) | Markdown 文档/模板 |
 | [kubejs/server_scripts/README.md](../kubejs/server_scripts/README.md) | Markdown 文档/模板 |
+| [kubejs/server_scripts/terra_ascension_metals.js](../kubejs/server_scripts/terra_ascension_metals.js) | Neo Tinkers 金属兼容 |
+| [kubejs/server_scripts/terra_ascension_equipment.js](../kubejs/server_scripts/terra_ascension_equipment.js) | Tinkers 装备路线与宝石镶嵌 |
+| [kubejs/server_scripts/terra_ascension_t0_survival.js](../kubejs/server_scripts/terra_ascension_t0_survival.js) | T0 生存逻辑 |
+| [kubejs/server_scripts/terra_ascension_t1_metallurgy.js](../kubejs/server_scripts/terra_ascension_t1_metallurgy.js) | T1 冶金计时 |
+| [kubejs/server_scripts/terra_ascension_t2_ie_furnaces.js](../kubejs/server_scripts/terra_ascension_t2_ie_furnaces.js) | T2 沉浸工程炉窑计时 |
 | [kubejs/startup_scripts/README.md](../kubejs/startup_scripts/README.md) | Markdown 文档/模板 |
 | [mods/README.md](../mods/README.md) | Markdown 文档/模板 |
 | [pack.toml](../pack.toml) | Packwiz 元数据 |

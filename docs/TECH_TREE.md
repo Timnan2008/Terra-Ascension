@@ -1,6 +1,6 @@
 # 科技树与依赖
 
-状态：逻辑设计，不是已注册配方或任务依赖。编号是文档概念标识，不是 mod ID / registry ID。
+状态：主科技树仍是逻辑设计，不是已注册配方依赖；T0 已有独立的 FTB Quests 引导任务，不作为后续配方锁定。编号是文档概念标识，不是 mod ID / registry ID。
 
 ```mermaid
 flowchart TD

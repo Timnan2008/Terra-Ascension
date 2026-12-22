@@ -1,0 +1,29 @@
+# Terra Ascension T0 food progression.
+# This file is copied into a new world's serverconfig by NeoForge.
+# Existing worlds need an explicit serverconfig migration; this file does not
+# overwrite a world that already has solcarrot-server.toml.
+
+[milestones]
+
+# Spice of Life uses hearts here, not raw health points. Five hearts = 10 HP.
+baseHearts = 5
+
+# One heart per unique-food milestone. The last milestone caps the food bonus
+# at +10 hearts, for 15 hearts total in T0.
+heartsPerMilestone = 1
+milestones = [5, 10, 15, 20, 30, 40, 50, 60, 75, 90]
+
+[filtering]
+
+# Harmful foods should not be a progression shortcut.
+blacklist = ["minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:pufferfish", "minecraft:poisonous_potato"]
+whitelist = []
+minimumFoodValue = 1
+
+[miscellaneous]
+
+# Food progress is permanent across death, matching the design brief.
+resetOnDeath = false
+
+# Creative/adventure testing must not grant permanent health.
+limitProgressionToSurvival = true
