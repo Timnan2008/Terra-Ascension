@@ -1,0 +1,86 @@
+[general]
+	#Whether water has a purity at all. When false no purity is stored or shown, drinking never gives purity effects
+	#and the purification recipes are not loaded (after /reload or a restart)
+	enabled = true
+	#Purity of water that has none stored (0 contaminated, 1 dirty, 2 murky, 3 acceptable, 4 clean, 5 pure)
+	# Default: 3
+	# Range: 0 ~ 5
+	defaultPurity = 3
+	#Whether drinking still restores thirst when a purity effect blocks hydration
+	quenchWhenDebuffed = true
+
+#Pure water (purity 5) hydrates more than other water: these points are added to what the container gives.
+#Bottles, buckets, bowls, the Traveler's Backpack hose, Cold Sweat waterskins and other purity containers count; a sip by hand does not.
+#Other drinks with a purity do not get it. 2 points = 1 droplet on the HUD
+[pureWater]
+	#Thirst added when drinking pure water
+	# Default: 2
+	# Range: 0 ~ 20
+	thirstBonus = 2
+	#Hydration added when drinking pure water
+	# Default: 3
+	# Range: 0 ~ 20
+	hydrationBonus = 3
+
+[world]
+	#Purity added to water by height: ["minY,maxY,delta", ...], both ends included; the first band that matches is used.
+	#Default, from sea level: +1 from 30 blocks above it, +2 from 60, +3 from 100 (mountains); +1 from 16 blocks below it, +2 from 48, +3 from 80 (caves)
+	altitudeBands = ["30,59,1", "60,99,2", "100,4096,3", "-47,-16,1", "-79,-48,2", "-4096,-80,3"]
+	#Whether altitudeBands are measured from the dimension's sea level (true) or are absolute Y levels (false)
+	altitudeRelativeToSeaLevel = true
+	#Base purity of water in the world when neither its biome (droplets_of_thirst:water_purity/N tags, droplets_of_thirst:biome_water data map)
+	#nor its dimension type (droplets_of_thirst:dimension_water data map) sets one
+	# Default: 1
+	# Range: 0 ~ 5
+	worldWaterBasePurity = 1
+	#Fixed purity of water in biomes tagged droplets_of_thirst:salt_water (oceans by default); -1 treats it like any other water
+	# Default: 0
+	# Range: -1 ~ 5
+	saltWaterPurity = 0
+	#Purity added to flowing water
+	# Default: 1
+	# Range: 0 ~ 5
+	runningWaterPurificationAmount = 1
+	#Purity added to still (source) water; negative values make it dirtier
+	# Default: 0
+	# Range: -5 ~ 5
+	stillWaterPurificationAmount = 0
+
+#Effects of drinking water (or a drink with a purity) of each purity: ["effect_id,durationTicks,amplifier,chancePercent[,blocksHydration]", ...].
+#One roll per drink is shared by all entries of a list: an entry applies when the roll is below its chance, so a 30% entry
+#always comes together with the 100% ones. blocksHydration (default false): the drink restores no thirst unless quenchWhenDebuffed
+[effects]
+	contaminated = ["minecraft:nausea,200,0,100", "minecraft:hunger,600,0,100", "minecraft:poison,200,0,40,true"]
+	dirty = ["minecraft:nausea,200,0,60", "minecraft:hunger,600,0,60", "minecraft:poison,200,0,15,true"]
+	murky = ["minecraft:nausea,200,0,25", "minecraft:hunger,600,0,25"]
+	acceptable = ["minecraft:nausea,200,0,5", "minecraft:hunger,600,0,5"]
+	clean = []
+	pure = []
+
+#Drinking water of low purity in a hot climate also gives Dehydration (added to the effects above, so PurityEffectEvent sees it).
+#Hot: an ultra-warm dimension (Nether), a biome temperature at or above minBiomeTemperature (desert, savanna, badlands: 2.0; jungle: 0.95),
+#or, with Cold Sweat, a body temperature above coldSweatMinBodyTemp
+[hotDirtyWater]
+	enabled = true
+	#Highest purity that counts (0 contaminated, 1 dirty, 2 murky, 3 acceptable, 4 clean, 5 pure)
+	# Default: 2
+	# Range: 0 ~ 5
+	maxPurity = 2
+	#Duration of the Dehydration effect, in ticks
+	# Default: 600
+	# Range: 1 ~ 1000000
+	durationTicks = 600
+	#Amplifier of the Dehydration effect (0 is level I)
+	# Default: 0
+	# Range: 0 ~ 255
+	amplifier = 0
+	#Biome base temperature from which the climate is hot
+	# Default: 1.0
+	# Range: -2.0 ~ 5.0
+	minBiomeTemperature = 1.0
+	#Whether Cold Sweat's body temperature also counts as hot (when Cold Sweat is installed)
+	useColdSweat = true
+	#Cold Sweat body temperature (its own units: 0 neutral, 100 burning, -100 freezing) above which the player counts as hot
+	# Default: 50.0
+	# Range: -150.0 ~ 150.0
+	coldSweatMinBodyTemp = 50.0

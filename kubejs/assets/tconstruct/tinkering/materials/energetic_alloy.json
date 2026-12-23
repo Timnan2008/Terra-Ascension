@@ -1,5 +1,5 @@
 {
-  "texture": null,
+  "color": "FFE46C31",
   "transformer": {
     "type": "tconstruct:recolor_sprite",
     "color_mapping": {
@@ -7,27 +7,27 @@
       "palette": [
         {
           "grey": 63,
-          "color": "#FF512611"
+          "color": "FF512611"
         },
         {
           "grey": 102,
-          "color": "#FF833E1C"
+          "color": "FF833E1C"
         },
         {
           "grey": 140,
-          "color": "#FFB35527"
+          "color": "FFB35527"
         },
         {
           "grey": 178,
-          "color": "#FFE46C31"
+          "color": "FFE46C31"
         },
         {
           "grey": 216,
-          "color": "#FFFF833B"
+          "color": "FFFF833B"
         },
         {
           "grey": 255,
-          "color": "#FFFF9B46"
+          "color": "FFFF9B46"
         }
       ]
     }

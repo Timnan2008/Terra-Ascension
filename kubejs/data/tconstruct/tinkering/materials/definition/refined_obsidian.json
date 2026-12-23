@@ -1,6 +1,6 @@
 {
   "condition": { "type": "mantle:tag_filled", "tag": "c:ingots/refined_obsidian" },
   "craftable": true,
-  "tier": 3,
+  "tier": 4,
   "sortOrder": 5
 }

@@ -7,7 +7,7 @@
 - `server_scripts/terra_ascension_metals.js` 从所有常见 `c:`/`forge:` 金属矿辞和物品命名中自动发现金属项目，不依赖每个可选模组一定存在；显式名单只负责给常见金属更合适的温度、时间和属性。
 - 统一矿石、原材料、锭、粒、存储块、粉末、板材和齿轮的材料标签；同一材料的不同模组物品会进入同一矿辞。
 - 为普通金属和合金生成 Neo Tinkers 熔炼配方。矿石使用 `tconstruct:ore_melting`，锭和加工件使用 `tconstruct:melting`。
-- `data/tconstruct/tinkering/materials/stats/` 为 Neo Tinkers 已有材料覆盖基于现实合金强度、密度和加工难度的工具耐久、速度、攻击和手柄倍率；`data/terra_ascension/tinkering/materials/` 为 EIO 常见合金等没有原生材料的金属补充材料定义、属性和词条。
+- 材料定义、属性和词条统一存放于 `data/tconstruct/tinkering/materials/`，使用 `tconstruct:` 材料标识，避免重复的工匠书条目。
 - `conductive_alloy` 使用 `tconstruct:conductive`，`energetic_alloy` 使用 `tconstruct:conducting`；这里不重复制造铁铜合金配方，只让 EIO 已产出的合金锭能进入匠魂材料体系。
 - 月球、火星、金星和水星前缀的传统金属矿保留原模组物品，只把物品加入对应基础金属矿辞并熔成对应的统一金属；不会把 `venus_iron_ore` 之类替换成原版铁矿。Eternal Starlight 的星核、星辉钻石、玛拉石和冰晶等特殊资源则保留独立物品，加入宝石矿辞并走 Tinkers 镶嵌属性。
 - 钢、青铜、黄铜、电银、康铜、因瓦、暗钢等二级材料的原矿不会作为正常生存资源：JEI/EMI/REI 中隐藏，生存尝试挖掘时替换为对应石材。已生成的旧区块不会自动重写，管理员仍可在创造模式处理。

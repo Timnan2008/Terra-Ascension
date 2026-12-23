@@ -1,0 +1,9 @@
+#Maximum number of entries stored on the cell item for tooltip and JEI previews.
+#Higher values make the item stack heavier to sync.
+# Default: 63
+# Range: 1 ~ 4096
+previewEntries = 63
+#AE/t consumed by an infinity cell while mounted in a drive.
+# Default: 0.5
+# Range: 0.0 ~ 1024.0
+idleDrain = 0.5

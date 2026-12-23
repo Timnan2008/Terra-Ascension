@@ -1,0 +1,92 @@
+#These entries win over the droplets_of_thirst:drinks data map (datapacks) and over values registered by other mods.
+#Format: [["namespace:item" or "#namespace:tag", thirst, hydration], ...]; thirst -20 to 20 and hydration -20 or more (negative values remove them)
+[overrides]
+	#Items that restore thirst when drunk
+	drinks = []
+	#Items that restore thirst when eaten
+	foods = []
+	#Items that never restore thirst, whatever datapacks or other mods say: ["namespace:item", "#namespace:tag"]
+	blacklist = []
+
+[containers]
+	#Drinks that carry a water purity (added to the item tag droplets_of_thirst:purity_containers, where the defaults live)
+	#Format: ["examplemod:example_item_1", "#examplemod:example_tag"]
+	containers = []
+
+#Items in the item tag droplets_of_thirst:salty (empty by default) with no values from overrides, datapacks or other mods get these
+[salty]
+	#Thirst they give (negative: they make the player thirstier)
+	# Default: -2
+	# Range: -20 ~ 20
+	thirstPenalty = -2
+	# Default: -2
+	# Range: -20 ~ 20
+	hydrationPenalty = -2
+
+#Gives thirst values to items whose translation key matches a regular expression. Items with values from any other source are skipped
+[keywords]
+	#Whether keywords are used
+	enabled = false
+	# Default: 10
+	# Range: 0 ~ 20
+	drinkThirst = 10
+	# Default: 14
+	# Range: 0 ~ 20
+	drinkHydration = 14
+	# Default: 4
+	# Range: 0 ~ 20
+	soupThirst = 4
+	# Default: 5
+	# Range: 0 ~ 20
+	soupHydration = 5
+	# Default: 2
+	# Range: 0 ~ 20
+	fruitThirst = 2
+	# Default: 3
+	# Range: 0 ~ 20
+	fruitHydration = 3
+	#Items matching this are never selected
+	blacklist = "(?:\\b|[^a-zA-Z])(dried|candied|leaf|leaves|gummy|crate|jam|sauce|bucket|seed|cookie|pie|bush|sapling|bean|curry|cake|candy)(?:\\b|[^a-zA-Z])"
+	drink = "(?:\\b|[^a-zA-Z])(drink|juice|tea|soda|coffee|wine|beer|cider|yogurt|milkshake|smoothie)(?:\\b|[^a-zA-Z])"
+	soup = "(?:\\b|[^a-zA-Z])(soup|stew|porridge)(?:\\b|[^a-zA-Z])"
+	fruit = "(?:\\b|[^a-zA-Z])(fruit|berry|berries|grape|orange|peach|pear|coconut|lemon|melon|cherry|apple)(?:\\b|[^a-zA-Z])"
+
+#Estimates thirst values from recipe ingredients for items that have none from any other source (shown as "est.").
+#Computed when the world loads, on /reload and when this file changes; /droplets infer <item> explains a result
+[inference]
+	#Whether values are estimated
+	enabled = false
+	#Only items that are eaten or drunk get an estimate; other items still pass their value on to recipes that use them
+	onlyConsumables = true
+	#How many recipe steps are followed down from an item
+	# Default: 4
+	# Range: 1 ~ 16
+	maxDepth = 4
+	#Multiplier of crafting table recipes
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	craftingMultiplier = 1.0
+	#Multiplier of furnace, blast furnace, smoker and campfire recipes
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	cookingMultiplier = 1.0
+	#Multiplier of every other recipe type (other mods' machines and pots)
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	otherMultiplier = 1.0
+	#Highest estimated thirst
+	# Default: 8
+	# Range: 0 ~ 20
+	maxThirst = 8
+	#Highest estimated hydration
+	# Default: 10
+	# Range: 0 ~ 40
+	maxHydration = 10
+	#Estimates below this thirst are dropped
+	# Default: 1
+	# Range: 1 ~ 20
+	minThirst = 1
+	#Items never estimated nor passed on: ["namespace:item", "#namespace:tag", "@namespace"]
+	blacklist = []
+	#Recipe types that are not used: ["namespace:type"]
+	ignoredRecipeTypes = ["minecraft:stonecutting", "minecraft:smithing"]

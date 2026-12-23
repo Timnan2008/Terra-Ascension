@@ -1,0 +1,14 @@
+{
+    "net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen": {
+        "buttonHints": {
+            "SHOW_EDITOR": {
+                "horizontalOffset": 117,
+                "top": 57
+            },
+            "SETTINGS": {
+                "horizontalOffset": 117,
+                "top": 56
+            }
+        }
+    }
+}

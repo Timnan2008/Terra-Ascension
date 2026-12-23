@@ -66,13 +66,13 @@ function taT0IsOverworld(level) {
 }
 
 function taT0IsMildBiome(level, surface) {
-  const biomeId = String(level.getBlock(surface).biomeId).toLowerCase()
+  var biomeId = String(level.getBlock(surface).biomeId).toLowerCase()
 
-  for (const part of TA_T0_EXTREME_BIOME_PARTS) {
+  for (var part of TA_T0_EXTREME_BIOME_PARTS) {
     if (biomeId.indexOf(part) !== -1) return false
   }
 
-  for (const part of TA_T0_MILD_BIOME_PARTS) {
+  for (var part of TA_T0_MILD_BIOME_PARTS) {
     if (biomeId.indexOf(part) !== -1) return true
   }
 
@@ -80,8 +80,8 @@ function taT0IsMildBiome(level, surface) {
 }
 
 function taT0CanStand(level, surface) {
-  const feet = new BlockPos(surface.x, surface.y + 1, surface.z)
-  const head = new BlockPos(surface.x, surface.y + 2, surface.z)
+  var feet = new BlockPos(surface.x, surface.y + 1, surface.z)
+  var head = new BlockPos(surface.x, surface.y + 2, surface.z)
 
   return !level.isWaterAt(surface) &&
     !level.isWaterAt(feet) &&
@@ -90,12 +90,12 @@ function taT0CanStand(level, surface) {
 }
 
 function taT0FindMildSpawn(level) {
-  const origin = level.sharedSpawnPos
-  const offsets = [[0, 0]]
+  var origin = level.sharedSpawnPos
+  var offsets = [[0, 0]]
 
   // Search close to the vanilla spawn first so that spawn relocation remains
   // local and does not turn world creation into a long-distance teleport.
-  for (let radius = 16; radius <= 256; radius += 16) {
+  for (var radius = 16; radius <= 256; radius += 16) {
     offsets.push([radius, 0])
     offsets.push([-radius, 0])
     offsets.push([0, radius])
@@ -106,10 +106,10 @@ function taT0FindMildSpawn(level) {
     offsets.push([-radius, -radius])
   }
 
-  for (const offset of offsets) {
+  for (var offset of offsets) {
     try {
-      const probe = new BlockPos(origin.x + offset[0], 0, origin.z + offset[1])
-      const surface = level.getHeightmapPos(TA_T0_HEIGHTMAP.Types.MOTION_BLOCKING_NO_LEAVES, probe)
+      var probe = new BlockPos(origin.x + offset[0], 0, origin.z + offset[1])
+      var surface = level.getHeightmapPos(TA_T0_HEIGHTMAP.Types.MOTION_BLOCKING_NO_LEAVES, probe)
 
       if (taT0CanStand(level, surface) && taT0IsMildBiome(level, surface)) {
         return new BlockPos(surface.x, surface.y + 1, surface.z)

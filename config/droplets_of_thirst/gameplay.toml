@@ -1,0 +1,302 @@
+[depletion]
+	#MIRROR_FOOD: thirst follows the exhaustion vanilla adds to hunger (as before; includes other mods' exhaustion).
+	#OWN: Droplets of Thirst counts the activities in [depletion.activity] itself, with vanilla's numbers by default; hunger is not read
+	#Allowed Values: MIRROR_FOOD, OWN
+	mode = "MIRROR_FOOD"
+	#Exhaustion added every tick even when doing nothing (4.0 = one hydration or thirst point); scaled by the multipliers
+	# Default: 0.0
+	# Range: 0.0 ~ 1.0
+	basalPerTick = 0.0
+	#Exhaustion that removes one hydration point, or one thirst point when hydration is 0 (hunger: 4.0)
+	# Default: 4.0
+	# Range: 0.1 ~ 100.0
+	exhaustionPerPoint = 4.0
+	#Exhaustion per tick while nauseous (with nauseaDepletes)
+	# Default: 0.06
+	# Range: 0.0 ~ 1.0
+	nauseaPerTick = 0.06
+	#How much faster thirst goes down than hunger (1 = same speed). Was thirstDepletionModifier
+	# Default: 1.2
+	# Range: 0.0 ~ 10.0
+	multiplier = 1.2
+	#Whether thirst goes down in Peaceful
+	inPeaceful = false
+	#Replaces the climate multiplier in ultra-warm dimensions (the Nether)
+	# Default: 3.0
+	# Range: 1.0 ~ 5.0
+	netherMultiplier = 3.0
+	#Thirst loss with Fire Resistance, in percent (0 = none, 100 = normal)
+	# Default: 0
+	# Range: 0 ~ 100
+	fireResistancePercent = 0
+	#Whether Nausea makes thirst go down
+	nauseaDepletes = true
+	#Thirst loss removed per level of Fire Protection on armor (0.046875 = 4.7%)
+	# Default: 0.046875
+	# Range: 0.0 ~ 1.0
+	fireProtectionPerLevel = 0.046875
+	#Fire Protection levels counted at most
+	# Default: 12
+	# Range: 0 ~ 100
+	fireProtectionMaxLevels = 12
+
+	#Multipliers from the player's surroundings, recomputed every second. 1.0 = no change
+	[depletion.climate]
+		#The climate multiplier is 'multiplier' x temperatureCurve(biome temperature) x humidityCurve(biome downfall);
+		#with Cold Sweat and compat.toml coldsweat.useBodyTemperature, coldsweat.bodyTemperatureCurve replaces both
+		#["temperature,multiplier", ...] in ascending temperature; straight lines between points, flat beyond the ends
+		temperatureCurve = ["-0.5,0.7", "0.8,1.0", "2.0,1.5"]
+		#["downfall,multiplier", ...] in ascending downfall (0 dry to 1 wet)
+		humidityCurve = ["0.0,1.2", "0.4,1.0", "1.0,0.8"]
+		#When rain falls on the player
+		# Default: 1.0
+		# Range: 0.0 ~ 10.0
+		rain = 1.0
+		#When rain falls on the player during a thunderstorm (replaces rain)
+		# Default: 1.0
+		# Range: 0.0 ~ 10.0
+		thunder = 1.0
+		#During the day, in dimensions with a day cycle
+		# Default: 1.0
+		# Range: 0.0 ~ 10.0
+		day = 1.0
+		#At night, in dimensions with a day cycle
+		# Default: 1.0
+		# Range: 0.0 ~ 10.0
+		night = 1.0
+		#In direct sunlight: day, no rain and the sky visible
+		# Default: 1.0
+		# Range: 0.0 ~ 10.0
+		sun = 1.0
+		#While in water with the head out
+		# Default: 1.0
+		# Range: 0.0 ~ 10.0
+		inWater = 1.0
+		#While fully underwater
+		# Default: 1.0
+		# Range: 0.0 ~ 10.0
+		underwater = 1.0
+		#["minY,maxY,multiplier", ...] measured from the dimension's sea level; the first band containing the player applies
+		altitude = []
+
+	#Exhaustion per activity. In OWN mode these are the sources (defaults = vanilla hunger exhaustion);
+	#in MIRROR_FOOD mode only ridingMultiplier and sleepingMultiplier apply
+	[depletion.activity]
+		#OWN: per meter sprinted on the ground
+		# Default: 0.1
+		# Range: 0.0 ~ 10.0
+		sprintPerMeter = 0.1
+		#OWN: per meter swum or walked in water
+		# Default: 0.01
+		# Range: 0.0 ~ 10.0
+		swimPerMeter = 0.01
+		#OWN: per jump
+		# Default: 0.05
+		# Range: 0.0 ~ 10.0
+		jump = 0.05
+		#OWN: per sprinting jump
+		# Default: 0.2
+		# Range: 0.0 ~ 10.0
+		sprintJump = 0.2
+		#OWN: per attack
+		# Default: 0.1
+		# Range: 0.0 ~ 10.0
+		attack = 0.1
+		#OWN: per block broken
+		# Default: 0.005
+		# Range: 0.0 ~ 10.0
+		blockBreak = 0.005
+		#OWN: times the exhaustion of the damage type taken (vanilla: 0.1 for most damage)
+		# Default: 1.0
+		# Range: 0.0 ~ 10.0
+		damageMultiplier = 1.0
+		#OWN: per health point regenerated from food
+		# Default: 6.0
+		# Range: 0.0 ~ 100.0
+		healPerHealth = 6.0
+		#While riding (0 = no thirst loss from activity, as before)
+		# Default: 0.0
+		# Range: 0.0 ~ 10.0
+		ridingMultiplier = 0.0
+		#While sleeping
+		# Default: 1.0
+		# Range: 0.0 ~ 10.0
+		sleepingMultiplier = 1.0
+
+[regeneration]
+	#Whether health regenerates slower (or not at all) when thirst is not full, like hunger
+	haltedWhenThirsty = true
+	#Whether regenerating health makes thirst go down, like hunger
+	depletesThirst = true
+	#Whether thirst lost by regenerating health is scaled by the climate multiplier
+	climateDependent = true
+	#With haltedWhenThirsty: thirst needed for fast (saturation) regeneration
+	# Default: 20
+	# Range: 0 ~ 20
+	fullRegenMinThirst = 20
+	#With haltedWhenThirsty: below fullRegenMinThirst, saturation still heals every slowRegenIntervalTicks with this much thirst
+	# Default: 16
+	# Range: 0 ~ 20
+	slowRegenMinThirst = 16
+	#Counted in vanilla healing attempts, one every 10 ticks: 8 heals every 80 ticks
+	# Default: 8
+	# Range: 1 ~ 1200
+	slowRegenIntervalTicks = 8
+	#With haltedWhenThirsty: thirst needed for normal (food level) regeneration
+	# Default: 16
+	# Range: 0 ~ 20
+	hungerRegenMinThirst = 16
+	#Peaceful without inPeaceful: thirst restored every peacefulRegenIntervalTicks
+	# Default: 1
+	# Range: 0 ~ 20
+	peacefulRegenAmount = 1
+	# Default: 11
+	# Range: 1 ~ 1200
+	peacefulRegenIntervalTicks = 11
+
+[damage]
+	#Damage taken with no thirst left
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	amount = 1.0
+	# Default: 40
+	# Range: 1 ~ 12000
+	intervalTicks = 40
+	#Dehydration only hurts above this health (Easy and Peaceful)
+	# Default: 10.0
+	# Range: 0.0 ~ 1024.0
+	minHealthEasy = 10.0
+	#Same on Normal (like vanilla starvation)
+	# Default: 1.0
+	# Range: 0.0 ~ 1024.0
+	minHealthNormal = 1.0
+	#Same on Hard
+	# Default: 0.0
+	# Range: 0.0 ~ 1024.0
+	minHealthHard = 0.0
+	#Whether a hit that would kill is dealt; false stops dehydration at the last hit that leaves the player alive
+	canKill = true
+
+[sprint]
+	#Whether players can't sprint with minThirst or less
+	blockedWhenThirsty = true
+	#Sprinting needs more thirst than this (6 = 3 droplets)
+	# Default: 6
+	# Range: 0 ~ 20
+	minThirst = 6
+
+[drinking]
+	#Whether thirst restored above full turns into hydration
+	extraThirstToHydration = true
+	#Stack size of water bottles
+	# Default: 16
+	# Range: 1 ~ 99
+	waterBottleStackSize = 16
+	#Whether glass bottles and terracotta bowls can be filled from flowing water; if false only source blocks work, as in vanilla. Buckets always need a source
+	canFillFromFlowingWater = true
+	#Whether players drink rain by looking up
+	rain = true
+	#How far up players must look to drink rain (-90 = straight up)
+	# Default: -80.0
+	# Range: -90.0 ~ 90.0
+	rainMaxPitch = -80.0
+	#Ticks between two sips of rain
+	# Default: 11
+	# Range: 1 ~ 1200
+	rainIntervalTicks = 11
+	# Default: 1
+	# Range: 0 ~ 20
+	rainThirst = 1
+	# Default: 1
+	# Range: 0 ~ 20
+	rainHydration = 1
+
+[hand]
+	#Whether players can drink water in the world by sneaking and right-clicking with an empty hand
+	enabled = true
+	#Whether both hands must be empty
+	bothHandsEmpty = true
+	#Thirst restored per sip
+	# Default: 1
+	# Range: 0 ~ 20
+	thirst = 1
+	#Hydration restored per sip
+	# Default: 1
+	# Range: 0 ~ 20
+	hydration = 1
+	#Minimum ticks between two sips (20 ticks = 1 second)
+	# Default: 10
+	# Range: 0 ~ 1200
+	cooldownTicks = 10
+	#Swing the arm and splash water particles when drinking by hand (visual only)
+	effects = true
+
+[death]
+	#Thirst after respawning; -1 keeps the thirst the player died with
+	# Default: 20
+	# Range: -1 ~ 20
+	respawnThirst = 20
+	#Hydration after respawning (at most the thirst); -1 keeps it
+	# Default: 5
+	# Range: -1 ~ 20
+	respawnHydration = 5
+
+[effects]
+	#Multiplier of the thirst exhaustion the Dehydration effect adds every tick (0.005 per level)
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	dehydrationMultiplier = 1.0
+	#Quenchness restores (level) thirst and hydration every this many ticks
+	# Default: 40
+	# Range: 1 ~ 1200
+	quenchnessIntervalTicks = 40
+	#Brewing recipes for the Quenchness potions (awkward potion + prismarine crystals). Keep the same value on the server and the clients
+	quenchnessPotion = true
+	#Thirst loss with the Hydrated effect, once per level (0.5: level I halves it, level II quarters it)
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	hydratedMultiplier = 0.5
+	#Whether Water Breathing or Conduit Power multiplies thirst loss by underwaterBreathingMultiplier while fully underwater
+	waterBreathingReducesThirst = false
+	#With waterBreathingReducesThirst: on top of climate.underwater
+	# Default: 0.5
+	# Range: 0.0 ~ 10.0
+	underwaterBreathingMultiplier = 0.5
+
+[hydration]
+	#Staying fully hydrated (thirst 20 and at least minHydration) for fullBonusSeconds gives Hydrated I, refreshed while it lasts
+	fullBonus = false
+	# Default: 10
+	# Range: 0 ~ 20
+	minHydration = 10
+	# Default: 30
+	# Range: 1 ~ 3600
+	fullBonusSeconds = 30
+	#Duration of the Hydrated effect it gives; it keeps going this long after the player is no longer fully hydrated
+	# Default: 200
+	# Range: 40 ~ 12000
+	fullBonusDurationTicks = 200
+
+#Drinking past full: thirst and hydration that no longer fit add up as overflow, which drains over time.
+#At the threshold the player gets Overhydrated (slowness), one level more per half threshold past it or while it lasts (at most III)
+[overhydration]
+	#Whether drinking past full can cause Overhydrated
+	enabled = true
+	#Overflow (points drunk past full) that causes Overhydrated
+	# Default: 20
+	# Range: 1 ~ 1000
+	threshold = 20
+	#Overflow lost per second
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	decayPerSecond = 1.0
+	#Duration of Overhydrated
+	# Default: 400
+	# Range: 20 ~ 12000
+	durationTicks = 400
+	#Whether Overhydrated comes with a few seconds of Nausea
+	nausea = true
+
+[loot]
+	#Whether drinks are added to vanilla chest loot. Checked when datapacks load: a change applies after /reload or on the next world load
+	enabled = true

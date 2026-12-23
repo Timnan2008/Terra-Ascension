@@ -1,0 +1,11 @@
+[particles]
+	#Master switch of the particles that mods ask JDLib for (JDParticles). False draws none.
+	enabled = true
+	#Most particles JDLib adds to this client per second, over all mods; the rest of a burst is dropped.
+	# Default: 1500
+	# Range: 0 ~ 100000
+	maxPerSecond = 1500
+
+[bodyLayers]
+	#Whether the armor of a player is hidden while a body layer that asks for it (a mod's animal suit, say) is on them. False shows the armor as always, with the layer drawn over it.
+	hideArmorOnBodyLayers = true

@@ -1,0 +1,46 @@
+["Purity tooltip"]
+	#If the purity tooltip should be shown only when the player is pressing the shift key
+	onlyShowPurityWhenShifting = false
+	#Tint the water in bottles and terracotta bowls by its purity (brown when contaminated, blue when acceptable, near white when pure); off draws them as in vanilla
+	tintWaterByPurity = true
+
+[Tooltip]
+	#Show the thirst and hydration an item gives as icons in its tooltip; when off, only estimated values are shown, as text
+	showTooltipIcons = true
+	#With AppleSkin installed, also hide the hydration outline, drink preview, exhaustion underlay and tooltip icons when its food counterpart is turned off in AppleSkin's config (tooltip icons then also follow its hold-Shift option)
+	followAppleSkin = true
+
+["Thirst Bar"]
+	#How many pixels should the thirst bar be shifted vertically from its original position
+	thirstBarYOffset = 0
+	#How many pixels should the thirst bar be shifted horizontally from its original position
+	thirstBarXOffset = 0
+	#Hide the thirst bar while thirst is full (20) and the player holds nothing that restores thirst. The other bars above it move down
+	hideBarWhenFull = false
+	#Ticks the bar stays visible after thirst becomes full before it is hidden (20 ticks = 1 second)
+	# Default: 60
+	# Range: 0 ~ 1200
+	hideBarDelayTicks = 60
+	#Outline the droplets by the current hydration (like AppleSkin's saturation outline)
+	showHydrationOverlay = true
+	#While holding something that restores thirst, flash the thirst and hydration it would give
+	showDrinkPreview = true
+	#Show thirst exhaustion as a bar under the droplets (fills up until the next hydration or thirst point is lost)
+	showExhaustionUnderlay = false
+	#Droplets bounce one at a time, like hearts under Regeneration, while a positive thirst effect (Quenchness, Hydrated) is active
+	buffWave = true
+
+#Colours (#RRGGBB) of the thirst bar while a status applies; when several apply, the first in this list wins
+["Bar Colors"]
+	#Vampires (Vampirism, Supernatural)
+	vampire = "#B3121B"
+	#Dehydration effect
+	dehydration = "#8B5A2B"
+	#Overhydrated effect
+	overhydrated = "#9DB0C0"
+	#Poison effect
+	poison = "#7DAA3C"
+	#Quenchness effect
+	quenchness = "#5FE3FF"
+	#Hydrated effect
+	hydrated = "#7FE0C0"

@@ -4,9 +4,7 @@
 // recipes, chest loot and mob starting equipment are converted, except for
 // equipment from Avaritia/Re:Avaritia.
 
-const TA_EQUIPMENT_RECIPE_OUTPUT = /^(?!tconstruct:|terra_ascension:|avaritia:|reavaritia:|ultimate_avaritia:|ultimateavaritia:)(?!minecraft:armor_stand)[^:]+:.*(?:sword|axe|pickaxe|shovel|hoe|dagger|knife|mace|hammer|spear|javelin|staff|wand|bow|crossbow|trident|scythe|katana|rapier|cleaver|chakram|glaive|halberd|flail|morning_star|gun|blaster|rifle|laser|drill|chainsaw|excavator|paxel|multitool|saw|tool|fishing_rod|flint_and_steel|shears|helmet|chestplate|leggings|boots|greaves|cuirass|spacesuit|space_suit|jet_suit|shield|armor|armour)(?:$|_)/i
-
-const TA_GEM_FALLBACKS = [
+var TA_GEM_FALLBACKS = [
   'minecraft:diamond',
   'minecraft:emerald',
   'minecraft:amethyst_shard',
@@ -23,10 +21,10 @@ const TA_GEM_FALLBACKS = [
   'biomesoplenty:amber'
 ]
 
-const TA_EQUIPMENT_SLOTS = ['mainhand', 'offhand', 'head', 'chest', 'legs', 'feet']
+var TA_EQUIPMENT_SLOTS = ['mainhand', 'offhand', 'head', 'chest', 'legs', 'feet']
 
 // Longest names must be checked first so conductive_iron does not become iron.
-const TA_MATERIAL_ALIASES = [
+var TA_MATERIAL_ALIASES = [
   ['conductive_iron', 'conductive_alloy'],
   ['conductive_alloy', 'conductive_alloy'],
   ['energetic_alloy', 'energetic_alloy'],
@@ -87,16 +85,19 @@ const TA_MATERIAL_ALIASES = [
   ['solerium', 'solerium']
 ]
 
-let TA_TINKERS_API = undefined
+var TA_TINKERS_API = undefined
+var TA_TAGGED_EQUIPMENT = Object.create(null)
+var TA_DISABLED_EQUIPMENT = Object.create(null)
+;(global.taDisabledEquipmentIds || []).forEach(id => { TA_DISABLED_EQUIPMENT[id] = true })
 
 function taIsAvaritiaId(itemId) {
-  return /^(?:avaritia|reavaritia|ultimate_avaritia|ultimateavaritia):/i.test(itemId)
+  return /^(?:avaritia|reavaritia|ultimate_avaritia|ultimateavaritia|ultimateavaritiaadditions):/i.test(itemId)
 }
 
 function taIsOriginalEquipmentId(itemId) {
   if (typeof itemId !== 'string' || itemId.indexOf(':') === -1 || taIsAvaritiaId(itemId)) return false
   if (/^(?:tconstruct|terra_ascension):/i.test(itemId)) return false
-  return TA_EQUIPMENT_RECIPE_OUTPUT.test(itemId)
+  return TA_TAGGED_EQUIPMENT[itemId] === true || TA_DISABLED_EQUIPMENT[itemId] === true
 }
 
 function taTinkersApi() {
@@ -118,21 +119,21 @@ function taTinkersApi() {
 }
 
 function taMaterialToken(itemId) {
-  const path = itemId.substring(itemId.indexOf(':') + 1).toLowerCase()
-  for (let i = 0; i < TA_MATERIAL_ALIASES.length; i++) {
+  var path = itemId.substring(itemId.indexOf(':') + 1).toLowerCase()
+  for (var i = 0; i < TA_MATERIAL_ALIASES.length; i++) {
     if (path.indexOf(TA_MATERIAL_ALIASES[i][0]) !== -1) return TA_MATERIAL_ALIASES[i][1]
   }
   return 'iron'
 }
 
 function taMaterial(api, token) {
-  const candidates = [`tconstruct:${token}`]
-  for (let i = 0; i < candidates.length; i++) {
+  var candidates = [`tconstruct:${token}`]
+  for (var i = 0; i < candidates.length; i++) {
     try {
-      const id = api.MaterialId.tryParse(candidates[i])
+      var id = api.MaterialId.tryParse(candidates[i])
       if (id === null) continue
-      const material = api.MaterialRegistry.getMaterial(id)
-      if (material !== null && material.isCraftable() && String(material.getIdentifier()) !== 'tconstruct:unknown') return material
+      var taResolvedMaterial = api.MaterialRegistry.getMaterial(id)
+      if (taResolvedMaterial !== null && String(taResolvedMaterial.getIdentifier()) !== 'tconstruct:unknown') return taResolvedMaterial
     } catch (error) {
       // Try the next namespace; a material can be supplied by either one.
     }
@@ -141,18 +142,20 @@ function taMaterial(api, token) {
 }
 
 function taMaterialNBT(api, material, count) {
-  if (count === 2) return api.MaterialNBT.of(material, material)
-  if (count === 4) return api.MaterialNBT.of(material, material, material, material)
-  return api.MaterialNBT.of(material, material, material)
+  var materials = []
+  for (var i = 0; i < count; i++) materials.push(material)
+  // Neo Tinkers has two array overloads. Select the IMaterial overload
+  // explicitly so Rhino does not have to choose between them.
+  return api.MaterialNBT['of(slimeknights.tconstruct.library.materials.definition.IMaterial[])'](materials)
 }
 
 function taToolSpec(itemId) {
-  const path = itemId.substring(itemId.indexOf(':') + 1).toLowerCase()
+  var path = itemId.substring(itemId.indexOf(':') + 1).toLowerCase()
   if (/(helmet|headgear|mask)$/.test(path) || path.indexOf('_helmet') !== -1) return ['plate_helmet', 'PLATE_HELMET', 2]
   if (/(chestplate|cuirass|chest_armor|chest_armour)$/.test(path) || path.indexOf('_chestplate') !== -1) return ['plate_chestplate', 'PLATE_CHESTPLATE', 2]
   if (/(leggings|greaves)$/.test(path) || path.indexOf('_leggings') !== -1) return ['plate_leggings', 'PLATE_LEGGINGS', 2]
   if (/(boots|shoes)$/.test(path) || path.indexOf('_boots') !== -1) return ['plate_boots', 'PLATE_BOOTS', 2]
-  if (path.indexOf('shield') !== -1) return ['plate_shield', 'PLATE_SHIELD', 2]
+  if (path.indexOf('shield') !== -1) return ['plate_shield', 'PLATE_SHIELD', 1]
   if (path.indexOf('crossbow') !== -1) return ['crossbow', 'CROSSBOW', 3]
   if (/(bow|longbow)/.test(path)) return ['longbow', 'LONGBOW', 4]
   if (/(javelin|spear|trident|lance|pike)/.test(path)) return ['javelin', 'JAVELIN', 4]
@@ -168,22 +171,25 @@ function taToolSpec(itemId) {
 }
 
 function taCreateTinkerEquipment(itemId) {
-  const api = taTinkersApi()
+  var api = taTinkersApi()
   if (api === null) return null
 
-  const spec = taToolSpec(itemId)
-  const toolId = `tconstruct:${spec[0]}`
+  var spec = taToolSpec(itemId)
+  var toolId = `tconstruct:${spec[0]}`
   if (!Item.exists(toolId)) return null
 
   try {
-    const material = taMaterial(api, taMaterialToken(itemId)) || taMaterial(api, 'iron')
+    var material = taMaterial(api, taMaterialToken(itemId)) || taMaterial(api, 'iron')
     if (material === null) return null
-    const tool = api.ToolStack.createTool(Item.getItem(toolId), api.ToolDefinitions[spec[1]], taMaterialNBT(api, material, spec[2]))
+    var toolItem = Item.getItem(toolId)
+    // Armor definitions live separately from ordinary tool definitions.
+    // The item supplies the correct definition for both.
+    var tool = api.ToolStack.createTool(toolItem, toolItem.getToolDefinition(), taMaterialNBT(api, material, spec[2]))
 
-    const lower = itemId.toLowerCase()
+    var lower = itemId.toLowerCase()
     if (/(starcore|starlit_diamond|malarite|ice_shard|diamond|emerald|amethyst|ruby|sapphire|topaz|peridot|tanzanite|malachite)/.test(lower)) {
       try {
-        const modifierId = api.ModifierId.tryParse('tconstruct:diamond')
+        var modifierId = api.ModifierId.tryParse('tconstruct:diamond')
         if (modifierId !== null) tool.addModifier(modifierId, 1)
       } catch (error) {
         // Some tool definitions do not expose the diamond modifier slot. Keep
@@ -200,11 +206,11 @@ function taCreateTinkerEquipment(itemId) {
 
 function taEquipmentItemIds(matcher) {
   try {
-    const javaIds = Ingredient.of(matcher).getItemIds().toArray()
-    const ids = []
-    for (let i = 0; i < javaIds.length; i++) {
-      const id = String(javaIds[i])
-      if (ids.indexOf(id) === -1 && Item.exists(id)) ids.push(id)
+    var javaIds = Ingredient.of(matcher).getItemIds().toArray()
+    var ids = []
+    for (var i = 0; i < javaIds.length; i++) {
+      var id = String(javaIds[i])
+      if (id !== 'minecraft:barrier' && id !== 'minecraft:air' && ids.indexOf(id) === -1 && Item.exists(id)) ids.push(id)
     }
     return ids
   } catch (error) {
@@ -219,7 +225,7 @@ function taAddEquipmentUnique(target, values) {
 }
 
 function taGemInlayItems() {
-  const ids = []
+  var ids = []
   taAddEquipmentUnique(ids, taEquipmentItemIds('#c:gems'))
   taAddEquipmentUnique(ids, taEquipmentItemIds('#forge:gems'))
   TA_GEM_FALLBACKS.forEach(id => {
@@ -232,6 +238,44 @@ function taEquipmentRecipeId(prefix, itemId) {
   return `terra_ascension:${prefix}/${itemId.replace(':', '_').replace(/[^a-z0-9_\-/]/g, '_')}`
 }
 
+// Read the raw output fields. Asking unknown recipes for their resolved
+// result can invoke Mantle's tag preference before the server config loads.
+function taRecipeOutputMatches(value, predicate) {
+  if (value === null || value === undefined) return false
+  if (typeof value === 'string') return predicate(value.indexOf(':') === -1 ? 'minecraft:' + value : value)
+  if (Array.isArray(value)) return value.some(entry => taRecipeOutputMatches(entry, predicate))
+  if (typeof value !== 'object') return false
+  return ['id', 'item', 'stack', 'result', 'output', 'value', 'resource', 'item_output'].some(key =>
+    taRecipeOutputMatches(value[key], predicate))
+}
+
+function taRecipeJsonMatches(json, predicate) {
+  if (json === null || json === undefined) return false
+  return ['result', 'results', 'output', 'outputs', 'product', 'products'].some(key =>
+    taRecipeOutputMatches(json[key], predicate)) ||
+    taRecipeJsonMatches(json.recipe, predicate)
+}
+
+function taRemoveRecipesByResult(event, predicate) {
+  var removed = 0
+  event.forEachRecipe('*', recipe => {
+    var rawJson = recipe.json || recipe.originalJson
+    if (rawJson === null || rawJson === undefined) return
+    var json
+    try {
+      json = JSON.parse(String(rawJson))
+    } catch (error) {
+      console.warn('[Terra Ascension] Could not inspect recipe ' + recipe.getId() + ': ' + error)
+      return
+    }
+    if (taRecipeJsonMatches(json, predicate)) {
+      recipe.remove()
+      removed++
+    }
+  })
+  return removed
+}
+
 ServerEvents.recipes(event => {
   // Do not remove a player's only tool route if Neo Tinkers is absent.
   if (!Item.exists('tconstruct:smeltery_controller')) {
@@ -239,26 +283,32 @@ ServerEvents.recipes(event => {
     return
   }
 
-  let removed = 0
-  try {
-    removed = event.findRecipeIds({ output: TA_EQUIPMENT_RECIPE_OUTPUT }).length
-  } catch (error) {
-    console.warn(`[Terra Ascension] Could not count equipment recipes before removal: ${error}`)
-  }
-  event.remove({ output: TA_EQUIPMENT_RECIPE_OUTPUT })
+  TA_TAGGED_EQUIPMENT = Object.create(null)
+  ;['#minecraft:swords', '#minecraft:axes', '#minecraft:pickaxes', '#minecraft:shovels',
+    '#minecraft:hoes', '#c:tools', '#c:weapons', '#c:armors', '#c:shields'].forEach(tag => {
+    taEquipmentItemIds(tag).forEach(id => {
+      if (/^(?:tconstruct|terra_ascension):/.test(id) || taIsAvaritiaId(id) ||
+          id === 'minecraft:armor_stand') return
+      TA_TAGGED_EQUIPMENT[id] = true
+    })
+  })
+  var removed = taRemoveRecipesByResult(event, taIsOriginalEquipmentId)
   console.info(`[Terra Ascension] Removed ${removed} original non-Avaritia equipment recipes; use Neo Tinkers templates, parts and casting.`)
 
   // Every registered gem is an inlay ingredient. The existing Tinkers diamond
   // modifier is used as the common, visible inlay effect so no custom modifier
   // implementation is needed and all gem types behave consistently.
-  let inlays = 0
+  var inlays = 0
   taGemInlayItems().forEach(gemId => {
+    if (gemId === 'minecraft:diamond') return
     event.custom({
       type: 'tconstruct:modifier',
       inputs: [{ item: gemId }],
-      tools: { tag: 'tconstruct:modifiable' },
-      result: { name: 'tconstruct:diamond', level: 1 },
-      max_level: 1
+      tools: { tag: 'tconstruct:modifiable/durability' },
+      result: 'tconstruct:diamond',
+      level: 1,
+      slots: { upgrades: 1 },
+      allow_crystal: true
     }).id(taEquipmentRecipeId('gem_inlay', gemId))
     inlays++
   })
@@ -273,27 +323,96 @@ function taStackId(stack) {
     return null
   }
   try {
-    return String(stack.id)
+    var id = String(stack.id)
+    if (id.indexOf(':') !== -1) return id
   } catch (error) {
-    try {
-      return String(Item.getId(stack))
-    } catch (ignored) {
-      return null
-    }
+    // Native NeoForge events can supply a raw ItemStack.
+  }
+  try {
+    return String(Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').ITEM.getKey(stack.getItem()))
+  } catch (ignored) {
+    return null
   }
 }
+
+// Recipes alone cannot prevent old items, command-created items or loot
+// from being used. Keep the original stacks intact and cancel their use.
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.AttackEntityEvent', event => {
+  var player = event.getEntity()
+  var stack = player.getMainHandItem()
+  if (!taIsOriginalEquipmentId(taStackId(stack))) return
+  event.setCanceled(true)
+  // Perform the same player action with an empty hand. The original stack
+  // is restored even if another mod aborts the action.
+  player.setItemInHand(TA_MAIN_HAND, TA_EMPTY_EQUIPMENT_STACK)
+  try {
+    player.attack(event.getTarget())
+  } finally {
+    player.setItemInHand(TA_MAIN_HAND, stack)
+  }
+})
+
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerEvent$HarvestCheck', event => {
+  if (!taIsOriginalEquipmentId(taStackId(event.getEntity().getMainHandItem()))) return
+  event.setCanHarvest(!event.getTargetBlock().requiresCorrectToolForDrops())
+})
+
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerEvent$BreakSpeed', event => {
+  if (!taIsOriginalEquipmentId(taStackId(event.getEntity().getMainHandItem()))) return
+  event.setNewSpeed(Math.min(1, event.getNewSpeed()))
+})
+
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent$Start', event => {
+  if (String(event.getEntity().type) === 'minecraft:player' && taIsOriginalEquipmentId(taStackId(event.getItem()))) event.setCanceled(true)
+})
+
+ItemEvents.rightClicked(event => {
+  if (taIsOriginalEquipmentId(taStackId(event.item))) event.cancel()
+})
+
+ItemEvents.entityInteracted(event => {
+  if (taIsOriginalEquipmentId(taStackId(event.item))) event.cancel()
+})
+
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock', event => {
+  if (taIsOriginalEquipmentId(taStackId(event.getItemStack()))) event.setUseItem(TA_DENY_ITEM_USE)
+})
+
+var TA_ARMOR_SLOTS = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
+var TA_MAIN_HAND = Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND
+var TA_EMPTY_EQUIPMENT_STACK = Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY
+var TA_DENY_ITEM_USE = Java.loadClass('net.neoforged.neoforge.common.util.TriState').FALSE
+
+// Prevent equipped legacy armor from supplying passive effects, even when
+// obtained through commands. Return it to inventory, or drop it if full.
+PlayerEvents.tick(event => {
+  var player = event.player
+  var inventory = player.getInventory()
+  ;[TA_ARMOR_SLOTS.HEAD, TA_ARMOR_SLOTS.CHEST, TA_ARMOR_SLOTS.LEGS, TA_ARMOR_SLOTS.FEET].forEach(slot => {
+    var stack = player.getItemBySlot(slot)
+    if (!taIsOriginalEquipmentId(taStackId(stack))) return
+    var emptySlot = inventory.getFreeSlot()
+    if (emptySlot < 0) {
+      if (player.drop(stack.copy(), false) === null) return
+    } else {
+      inventory.setItem(emptySlot, stack)
+    }
+    player.setItemSlot(slot, TA_EMPTY_EQUIPMENT_STACK)
+    inventory.setChanged()
+  })
+})
 
 function taReplaceEntityEquipment(entity) {
   if (entity === null || entity === undefined || typeof entity.getItemBySlot !== 'function') return 0
   if (String(entity.type) === 'minecraft:player') return 0
 
-  let replaced = 0
+  var replaced = 0
   TA_EQUIPMENT_SLOTS.forEach(slot => {
-    const stack = entity.getItemBySlot(slot)
-    const itemId = taStackId(stack)
+    var stack = entity.getItemBySlot(slot)
+    var itemId = taStackId(stack)
     if (!taIsOriginalEquipmentId(itemId)) return
 
-    const replacement = taCreateTinkerEquipment(itemId)
+    var replacement = taCreateTinkerEquipment(itemId)
     if (replacement === null) return
     entity.setItemSlot(slot, replacement)
     replaced++
@@ -305,7 +424,7 @@ function taReplaceEntityEquipment(entity) {
 // list. It also runs when old entities are loaded from chunks; Tinkers items
 // are excluded by taIsOriginalEquipmentId, so the operation is idempotent.
 EntityEvents.spawned(event => {
-  const replaced = taReplaceEntityEquipment(event.entity)
+  var replaced = taReplaceEntityEquipment(event.entity)
   if (replaced > 0) console.info(`[Terra Ascension] Replaced ${replaced} original equipment slot(s) on ${event.entity.type}.`)
 })
 
@@ -315,10 +434,10 @@ EntityEvents.spawned(event => {
 if (typeof LootJS !== 'undefined') {
   LootJS.modifiers(event => {
     event.addTableModifier(LootType.CHEST).modifyLoot(ItemFilter.ANY, item => {
-      const itemId = taStackId(item)
+      var itemId = taStackId(item)
       if (!taIsOriginalEquipmentId(itemId)) return item
 
-      const replacement = taCreateTinkerEquipment(itemId)
+      var replacement = taCreateTinkerEquipment(itemId)
       if (replacement === null) return item
       replacement.setCount(item.getCount())
       return replacement

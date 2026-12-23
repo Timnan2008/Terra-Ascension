@@ -42,7 +42,7 @@ function taFluidItemIds(matcher) {
     const ids = []
     for (let i = 0; i < javaIds.length; i++) {
       const id = String(javaIds[i])
-      if (ids.indexOf(id) === -1 && Item.exists(id)) ids.push(id)
+      if (id !== 'minecraft:barrier' && id !== 'minecraft:air' && ids.indexOf(id) === -1 && Item.exists(id)) ids.push(id)
     }
     return ids
   } catch (error) {
@@ -75,6 +75,7 @@ function taFluidCanonicalToken(token) {
 }
 
 function taFluidTokenFromItemId(itemId) {
+  if (itemId === 'minecraft:barrier' || itemId === 'minecraft:air') return null
   let name = itemId.substring(itemId.indexOf(':') + 1).toLowerCase()
   for (let i = 0; i < 3; i++) {
     name = name.replace(/^(deepslate_|nether_|end_stone_|grimstone_|voidstone_|nightfall_mud_|packed_nightfall_mud_|haze_ice_|eternal_ice_|moon_|mars_|venus_|mercury_|storage_block_|block_of_|raw_|ore_|ingot_|nugget_|dust_|plate_|sheet_|gear_|rod_|wire_|grain_|piece_)/, '')

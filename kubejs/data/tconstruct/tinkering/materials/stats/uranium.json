@@ -11,6 +11,31 @@
       "mining_speed": 0.03,
       "melee_damage": 0.08,
       "melee_speed": -0.02
+    },
+    "tconstruct:maille": {},
+    "tconstruct:plating_helmet": {
+      "armor": 2,
+      "durability": 476,
+      "toughness": 2
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 7,
+      "durability": 693,
+      "toughness": 2
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 5,
+      "durability": 651,
+      "toughness": 2
+    },
+    "tconstruct:plating_boots": {
+      "armor": 3,
+      "durability": 560,
+      "toughness": 2
+    },
+    "tconstruct:plating_shield": {
+      "durability": 770,
+      "toughness": 2
     }
   }
 }
