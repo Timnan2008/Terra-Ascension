@@ -8,9 +8,9 @@
     },
     "tconstruct:handle": {
       "durability": -0.08,
-      "mining_speed": 0.1,
-      "melee_damage": -0.04,
-      "melee_speed": 0.1
+      "mining_speed": 0.15,
+      "melee_damage": 0.0,
+      "melee_speed": 0.15
     },
     "tconstruct:maille": {},
     "tconstruct:plating_helmet": {

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    { "item": "minecraft:clay_ball" },
+    { "item": "minecraft:leather" }
+  ],
+  "level": { "max": 3 },
+  "result": "terra_ascension:heat_insulation",
+  "slots": { "upgrades": 1 },
+  "tools": { "tag": "tconstruct:modifiable/armor/worn" }
+}

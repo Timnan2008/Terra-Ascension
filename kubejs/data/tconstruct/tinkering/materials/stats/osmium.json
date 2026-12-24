@@ -1,41 +1,46 @@
 {
   "stats": {
     "tconstruct:head": {
-      "durability": 600,
+      "durability": 1024,
       "mining_speed": 7,
-      "melee_attack": 3.5,
+      "melee_attack": 4.0,
       "mining_tier": "minecraft:diamond"
     },
     "tconstruct:handle": {
-      "durability": 0.1,
+      "durability": 0.2,
       "mining_speed": 0.04,
       "melee_damage": 0.08,
       "melee_speed": -0.03
     },
     "tconstruct:maille": {},
     "tconstruct:plating_helmet": {
-      "armor": 2,
+      "armor": 4,
       "durability": 408,
-      "toughness": 2
+      "toughness": 3.0,
+      "knockback_resistance": 0.10000000149011612
     },
     "tconstruct:plating_chestplate": {
-      "armor": 7,
+      "armor": 8,
       "durability": 594,
-      "toughness": 2
+      "toughness": 3.0,
+      "knockback_resistance": 0.10000000149011612
     },
     "tconstruct:plating_leggings": {
-      "armor": 5,
+      "armor": 6,
       "durability": 558,
-      "toughness": 2
+      "toughness": 3.0,
+      "knockback_resistance": 0.10000000149011612
     },
     "tconstruct:plating_boots": {
       "armor": 3,
       "durability": 480,
-      "toughness": 2
+      "toughness": 3.0,
+      "knockback_resistance": 0.10000000149011612
     },
     "tconstruct:plating_shield": {
-      "durability": 660,
-      "toughness": 2
+      "durability": 672,
+      "toughness": 2,
+      "knockback_resistance": 0.05
     }
   }
 }

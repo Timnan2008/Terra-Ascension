@@ -54,7 +54,9 @@ KubeJS 1.21.1 文档支持 `EntityEvents.checkSpawn`、`EntityEvents.spawned`、
 | --- | --- | --- |
 | Neo Tinkers' | T1 熔炼、矿石熔炼和浇铸时间调整 | 当前 `.pw.toml` 固定 1.21.1 NeoForge 文件；配方字段参考 Tinkers 官方 JSON 文档和 KubeJS 1.21.1 配方 API；脚本未运行 |
 | Neo Tinkers' 装备数据 | 金属部件、护甲板、盾牌、弓臂和宝石镶嵌 | 使用 Neo Tinkers 的 Tinkers 3 数据格式；`plating_boots` 等注册名、配方输出匹配和原模组装备属性仍需游戏内验证 |
-| LootJS | 奖励箱装备替换 | 1.21.1 KubeJS 没有原生箱子战利品事件，使用 LootJS 3.7.0 的 `LootJS.modifiers`；必须与 KubeJS 一起加载，箱子转换和 Lootr 兼容性仍需游戏内验证 |
+| Neo Tinkers' 材料平衡 | 被覆盖的原生材料及 Mekanism 青铜、锇、钢、强化黑曜石，Ender IO 暗钢，Eternal Starlight 深银和 Unrealium | `scripts/rebalance_tinkers_materials.py` 对照本地 Neo Tinkers JAR、Mekanism 生成配置及其余两模组 JAR 的装备数值，保持耐久、速度、攻击、护甲、韧性等不低于原值；强化黑曜石工具头按整合包目标固定 2500；流明、信素、灵魂金属、末影锭、日辉金属使用已注册的主题词条；游戏内最终成品数值待测 |
+| Neo Tinkers' + Cold Sweat | T1 保暖与降温护甲升级 | `terra_ascension:cold_insulation`、`terra_ascension:heat_insulation` 各占 1 个升级槽，可同件共存并升到 3 级；KubeJS 监听 Cold Sweat 2.4.5 `temperatureChanged`，直接改写最终 BODY 温度：所有已计入 BODY 的热源和冷源都会处理，抗热和抗冷分别作用于高于/低于 20°C 的温度，等级 1/2/3 分别消除 75%/93.75%/98.44% 温差；待重启后实测等级读取与显示温度 |
+| LootJS | 奖励箱装备替换 | 若 LootJS 3.7.0 已加载，使用 `LootJS.modifiers`；若实例只有 packwiz 元数据而没有 jar，则使用玩家开箱后的低频 Container 后备转换，不依赖 LootJS |
 | Immersive Engineering | T2 焦炉、高炉、合金炉和电力多方块 | 1.21.1 分支源码确认 `immersiveengineering:coke_oven`、`blast_furnace`、`alloy` 配方类型及 `machines.*` 服务端倍率键；脚本/配置未运行 |
 | Immersive Petroleum | T2 石油路线的模组元数据前置 | 当前 `.pw.toml` 固定 1.21.1 文件；本轮未修改其配方，石油加工仍待后续阶段验证 |
 | KubeJS Immersive Engineering addon | T2 配方事件注册 | KubeJS 1.21.1 文档列出 `coke_oven`、`blast_furnace`、`alloy` 等 schema；本地未启动游戏确认 NeoForge 组合行为 |

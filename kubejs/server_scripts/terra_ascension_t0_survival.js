@@ -9,19 +9,6 @@ const TA_T0_PLAYER_BASE_HEALTH = 10.0
 
 const TA_T0_HEIGHTMAP = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap')
 
-const TA_T0_MILD_BIOME_PARTS = [
-  'plains',
-  'forest',
-  'grove',
-  'meadow',
-  'temperate',
-  'prairie',
-  'woodland',
-  'orchard',
-  'garden',
-  'valley'
-]
-
 const TA_T0_EXTREME_BIOME_PARTS = [
   'desert',
   'badlands',
@@ -40,7 +27,10 @@ const TA_T0_EXTREME_BIOME_PARTS = [
   'glacier',
   'volcano',
   'nether',
-  'end'
+  'end',
+  'marsh',
+  'bog',
+  'bayou'
 ]
 
 // Fixed T0 values are deliberately modest. Equipment modifiers are preserved,
@@ -62,21 +52,27 @@ const TA_T0_MOB_PROFILES = {
 }
 
 function taT0IsOverworld(level) {
-  return level && level.dimension == 'minecraft:overworld'
+  // In NeoForge 1.21.1 dimension is a ResourceKey, not a string.  Comparing
+  // it with == invokes Rhino's special ResourceKey equality and can throw an
+  // NPE while the level is being created.
+  return level && String(level.dimension) === 'minecraft:overworld'
 }
 
-function taT0IsMildBiome(level, surface) {
-  var biomeId = String(level.getBlock(surface).biomeId).toLowerCase()
+function taT0IsMildBiome(holder) {
+  if (holder === null || holder === undefined) return false
+  var biome = holder.value()
+  var climate = biome.getModifiedClimateSettings()
+  var temperature = climate.temperature()
+  if (temperature < 0.5 || temperature > 0.95 ||
+      !biome.hasPrecipitation() || climate.downfall() < 0.25) return false
 
+  var biomeKey = holder.unwrapKey().orElse(null)
+  if (biomeKey === null) return false
+  var biomeWords = String(biomeKey).toLowerCase().split(/[^a-z0-9]+/)
   for (var part of TA_T0_EXTREME_BIOME_PARTS) {
-    if (biomeId.indexOf(part) !== -1) return false
+    if (biomeWords.indexOf(part) !== -1) return false
   }
-
-  for (var part of TA_T0_MILD_BIOME_PARTS) {
-    if (biomeId.indexOf(part) !== -1) return true
-  }
-
-  return false
+  return true
 }
 
 function taT0CanStand(level, surface) {
@@ -91,34 +87,70 @@ function taT0CanStand(level, surface) {
 
 function taT0FindMildSpawn(level) {
   var origin = level.sharedSpawnPos
-  var offsets = [[0, 0]]
-
-  // Search close to the vanilla spawn first so that spawn relocation remains
-  // local and does not turn world creation into a long-distance teleport.
-  for (var radius = 16; radius <= 256; radius += 16) {
-    offsets.push([radius, 0])
-    offsets.push([-radius, 0])
-    offsets.push([0, radius])
-    offsets.push([0, -radius])
-    offsets.push([radius, radius])
-    offsets.push([-radius, radius])
-    offsets.push([radius, -radius])
-    offsets.push([-radius, -radius])
+  var started = Date.now()
+  var biomeSource
+  var sampler
+  try {
+    var chunkSource = level.getChunkSource()
+    biomeSource = chunkSource.getGenerator().getBiomeSource()
+    sampler = chunkSource.randomState().sampler()
+  } catch (error) {
+    console.warn('[Terra Ascension] Could not sample seed biomes for spawn: ' + error)
+    return null
   }
 
+  // Biome-source samples do not request terrain chunks. The seed controls which
+  // temperate biome appears at each position; other biomes stay in place.
+  var offsets = [[0, 0]]
+  for (var radius = 64; radius <= 1024; radius += 64) {
+    var half = radius / 2
+    offsets.push([radius, 0], [-radius, 0], [0, radius], [0, -radius],
+      [radius, radius], [-radius, radius], [radius, -radius], [-radius, -radius],
+      [radius, half], [radius, -half], [-radius, half], [-radius, -half],
+      [half, radius], [-half, radius], [half, -radius], [-half, -radius])
+  }
+
+  var candidates = []
+  var seenBiomes = Object.create(null)
   for (var offset of offsets) {
     try {
-      var probe = new BlockPos(origin.x + offset[0], 0, origin.z + offset[1])
-      var surface = level.getHeightmapPos(TA_T0_HEIGHTMAP.Types.MOTION_BLOCKING_NO_LEAVES, probe)
-
-      if (taT0CanStand(level, surface) && taT0IsMildBiome(level, surface)) {
-        return new BlockPos(surface.x, surface.y + 1, surface.z)
+      var x = origin.x + offset[0]
+      var z = origin.z + offset[1]
+      var biome = biomeSource.getNoiseBiome(Math.floor(x / 4), 20, Math.floor(z / 4), sampler)
+      if (taT0IsMildBiome(biome)) {
+        var biomeId = String(biome.unwrapKey().orElse(null))
+        if (seenBiomes[biomeId] !== true) {
+          seenBiomes[biomeId] = true
+          candidates.push({ pos: new BlockPos(x, 0, z), biomeId: biomeId })
+        }
       }
+      if (candidates.length === 8) break
     } catch (error) {
-      console.warn(`[Terra Ascension] T0 spawn probe failed at ${offset[0]},${offset[1]}: ${error}`)
+      console.warn('[Terra Ascension] Spawn biome sample failed: ' + error)
+      break
     }
   }
 
+  // Pick among distinct nearby temperate biomes using the world seed, then
+  // generate surface terrain for at most three candidates.
+  var seed = String(level.getSeed())
+  var choice = 0
+  for (var i = 0; i < seed.length; i++) choice = (choice * 31 + seed.charCodeAt(i)) >>> 0
+  for (var attempt = 0; attempt < Math.min(3, candidates.length); attempt++) {
+    var candidate = candidates[(choice + attempt) % candidates.length]
+    var probe = candidate.pos
+    try {
+      var surface = level.getHeightmapPos(TA_T0_HEIGHTMAP.Types.MOTION_BLOCKING_NO_LEAVES, probe)
+      if (taT0CanStand(level, surface) && taT0IsMildBiome(level.getBiome(surface))) {
+        console.info(`[Terra Ascension] T0 temperate spawn selected from ${candidate.biomeId} in ${Date.now() - started} ms.`)
+        return new BlockPos(surface.x, surface.y + 1, surface.z)
+      }
+    } catch (error) {
+      console.warn(`[Terra Ascension] T0 spawn surface probe failed at ${probe.x},${probe.z}: ${error}`)
+    }
+  }
+
+  console.info(`[Terra Ascension] T0 seed biome search found ${candidates.length} biome types in ${Date.now() - started} ms.`)
   return null
 }
 

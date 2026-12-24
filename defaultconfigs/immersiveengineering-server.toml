@@ -3,40 +3,42 @@
 # copies this file into its serverconfig directory. Existing worlds must be
 # migrated deliberately; this template does not overwrite their settings.
 #
-# Time is halved for electric multiblocks. Energy per tick is doubled so the
-# total energy per recipe remains approximately unchanged.
+# The common early electric machines run at one quarter of their normal time.
+# Energy per tick is multiplied by four so the total energy per recipe remains
+# approximately unchanged. The arc furnace stays at half time because it is
+# the T2 end-of-stage machine rather than an early throughput bottleneck.
 
 [machines.metal_press]
-energyModifier = 2.0
-timeModifier = 0.5
+energyModifier = 4.0
+timeModifier = 0.25
 
 [machines.crusher]
-energyModifier = 2.0
-timeModifier = 0.5
+energyModifier = 4.0
+timeModifier = 0.25
 
 [machines.squeezer]
-energyModifier = 2.0
-timeModifier = 0.5
+energyModifier = 4.0
+timeModifier = 0.25
 
 [machines.fermenter]
-energyModifier = 2.0
-timeModifier = 0.5
+energyModifier = 4.0
+timeModifier = 0.25
 
 [machines.auto_workbench]
-energyModifier = 2.0
-timeModifier = 0.5
+energyModifier = 4.0
+timeModifier = 0.25
 
 [machines.bottling_machine]
-energyModifier = 2.0
-timeModifier = 0.5
+energyModifier = 4.0
+timeModifier = 0.25
 
 [machines.mixer]
-energyModifier = 2.0
-timeModifier = 0.5
+energyModifier = 4.0
+timeModifier = 0.25
 
 [machines.sawmill]
-energyModifier = 2.0
-timeModifier = 0.5
+energyModifier = 4.0
+timeModifier = 0.25
 
 [machines.arc_furnace]
 energyModifier = 2.0

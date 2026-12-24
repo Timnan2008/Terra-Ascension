@@ -1,6 +1,0 @@
-{
-  "condition": { "type": "mantle:tag_filled", "tag": "c:ingots/desh" },
-  "craftable": false,
-  "tier": 3,
-  "sortOrder": 5
-}

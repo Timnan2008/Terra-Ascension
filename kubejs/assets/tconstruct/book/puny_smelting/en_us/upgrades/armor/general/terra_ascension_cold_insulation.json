@@ -1,0 +1,9 @@
+{
+  "modifier_id": "terra_ascension:cold_insulation",
+  "text": [{ "text": "A wool and leather lining keeps the cold away." }],
+  "effects": [
+    "Pulls body temperature toward 20 C; higher levels are stronger",
+    "Can coexist with Cool Lining on the same armor piece",
+    "Up to 3 levels, each level requires 1 upgrade slot"
+  ]
+}

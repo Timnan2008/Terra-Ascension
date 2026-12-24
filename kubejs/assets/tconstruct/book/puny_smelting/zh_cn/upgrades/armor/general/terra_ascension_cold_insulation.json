@@ -1,0 +1,9 @@
+{
+  "modifier_id": "terra_ascension:cold_insulation",
+  "text": [{ "text": "羊毛与皮革衬层能阻挡寒冷。" }],
+  "effects": [
+    "把体温往 20°C 拉回，等级越高效果越强",
+    "可与降温衬层同时装在同一件护甲上",
+    "最高 3 级，每级需要 1 个升级槽"
+  ]
+}

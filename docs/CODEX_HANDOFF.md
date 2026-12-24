@@ -17,10 +17,17 @@
 - 固定平台：Minecraft 1.21.1、NeoForge、Java 21。
 - 已准备：文档、目录说明、协作模板、仓库检查、Packwiz 元数据和 T0–T2 第一版实现。
 - T0 已加入：`defaultconfigs/solcarrot-server.toml`、主世界重生点/怪物基线 KubeJS 脚本，以及 `config/ftbquests/quests/` 的原始生存任务章节。T0 脚本包含一次性的旧玩家 10 HP 基线迁移；迁移后由 SOL Carrot 接管食物生命成长。
+- 2026-12-23 性能排查：旧装备脚本的 `ItemStack.is(TagKey)` Rhino 重载歧义导致 JEI/创造背包持续报错和超大日志；已改为启动期生成的装备 ID 查询。T0 出生搜索改为先从种子的群系生成器采样温和陆地候选，最多对三个候选求地表；运行效果仍需新世界实测。配方输出扫描已加入耗时日志。
+- 材料命名空间清理：仓库中旧的 `kubejs/data/terra_ascension/tinkering/materials/` 与 `kubejs/data/tconstruct/tinkering/materials/` 有 53 个同名 JSON；已保留完整且数值更新的 `tconstruct:` 材料，删除旧材料数据。原 `terra_ascension` 语言文件改用于新温度升级。已有工具若保存了 `terra_ascension:` 材料 ID，需要单独验证旧存档迁移。
+- 2026-12-23 装备数值与温度升级：13 种被覆盖材料按当前 Neo Tinkers JAR、Mekanism 配置、Ender IO 暗钢及 Eternal Starlight 深银/Unrealium 原装备数值补齐下限，强化黑曜石工具头固定 2500。新增两条可共存、可升到 3 级的 T1 护甲升级，附中英文工匠书页和图标。
+- 2026-12-23 启动错误修复：日志确认 `ColdSweatEvents.registerModifiers` 不能从 `startup_scripts` 注册；已移入 `server_scripts/terra_ascension_temperature_modifier.js`，并删除实例中的旧 startup 脚本。
+- 2026-12-24 交互与温度日志排查：`latest.log` 反复报告装备脚本调用不存在的 `ServerLevel.dimension()`，右键事件异常中断，导致容器和方块交互/放置失败；已改为读取 `level.dimension` 属性，并将转换限定到容器方块且加安全异常处理。日志还记录服务器最多落后 368617 ms（7372 ticks），错误刷屏是可能的加重因素。
+- 2026-12-24 温度效果重写：新日志确认旧 `gatherDefaultModifiers` 回调在调用不可用的 `getUUID()` 后报错。已移除 TempModifier 注册/挂载实现，改为监听 Cold Sweat `temperatureChanged` 并直接改写 BODY 温度；三级升级把与 20°C 的差值压至 25%、6.25%、1.56%。脚本已写入仓库，游戏内效果待本次重启确认。
 - T1 已加入：Neo Tinkers 熔炼/矿石熔炼/浇铸计时脚本与 `terra_ascension_t1` 任务章节。
 - T1 金属兼容已扩展：`terra_ascension_equipment.js` 移除原版与模组工具/武器/护甲配方（木石也改走 Tinkers 模板/部件，Avaritia/Re:Avaritia 除外），补充自定义材料的护甲板/盾牌/弓臂属性并提供宝石镶嵌；行星前缀传统金属矿保留原物品，特殊星空资源保留独立宝石物品。
 - T2 已加入：Immersive Engineering 官方机器倍率模板、焦炉/高炉/合金炉计时脚本与 `terra_ascension_t2` 任务章节。
-- 未实现：动态怪物成长、T3 及后续时代配方、外星事件和自定义 NeoForge 模组。
+- 2026-12-24 IE→Mekanism 阶段门槛：IE 早期电气机器模板改为四分之一处理时间/四倍每刻能耗；新增 `terra_ascension_t3_mekanism_gate.js`，按实际 IE 12.4.2-194 与 Mekanism 10.7.20.86 的物品注册名，将 Mekanism 基础机器和发电机配方锁到 IE 钢制工程组件，钢制外壳配方额外锁到重型工程组件。脚本和现有世界配置仍待游戏内验证。
+- 未实现：动态怪物成长、T3 的完整化工/自动化内容及后续时代配方、外星事件和自定义 NeoForge 模组；当前只加入了 IE→Mekanism 的配方门槛与 IE 早期机器速度调整。
 - 未完成核验：全部候选模组文件及依赖；客户端、独立服务端与两人联机。
 - 装备脚本已完成静态编写，但配方匹配范围、Neo Tinkers 部件注册名、原模组装备属性和实际 JEI/游戏内路径仍待验证。
 - NeoForge 21.1.268 是项目固定基线；它有官方元数据，但不是完整模组集的兼容性结论。

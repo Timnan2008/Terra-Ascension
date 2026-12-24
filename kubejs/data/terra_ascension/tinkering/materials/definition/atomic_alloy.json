@@ -1,6 +1,0 @@
-{
-  "condition": { "type": "mantle:tag_filled", "tag": "c:ingots/atomic_alloy" },
-  "craftable": false,
-  "tier": 4,
-  "sortOrder": 5
-}

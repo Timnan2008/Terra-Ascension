@@ -9,12 +9,6 @@ var taEquipmentBaseTypes = [
 var taEquipmentBlockItem = Java.loadClass('net.minecraft.world.item.BlockItem')
 var taEquipmentName = /(?:^|_)(?:sword|axe|pickaxe|shovel|hoe|dagger|knife|mace|hammer|spear|javelin|staff|wand|bow|crossbow|trident|scythe|katana|rapier|cleaver|chakram|glaive|halberd|flail|gun|blaster|rifle|drill|chainsaw|excavator|paxel|multitool|saw|helmet|chestplate|leggings|boots|greaves|cuirass|spacesuit|shield|armor|armour)(?:$|_)/
 var taEquipmentExempt = /^(?:tconstruct|terra_ascension|avaritia|reavaritia|ultimate_avaritia|ultimateavaritia|ultimateavaritiaadditions):/
-var taEquipmentTagKey = Java.loadClass('net.minecraft.tags.TagKey')
-var taEquipmentRegistries = Java.loadClass('net.minecraft.core.registries.Registries')
-var taEquipmentResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
-var taEquipmentTags = ['minecraft:swords', 'minecraft:axes', 'minecraft:pickaxes',
-  'minecraft:shovels', 'minecraft:hoes', 'c:tools', 'c:weapons', 'c:armors', 'c:shields']
-  .map(id => taEquipmentTagKey.create(taEquipmentRegistries.ITEM, taEquipmentResourceLocation.parse(id)))
 var taEquipmentDisabledLookup = Object.create(null)
 
 global.taDisabledEquipmentIds = []
@@ -22,9 +16,9 @@ global.taIsDisabledEquipmentStack = stack => {
   if (stack === null || stack === undefined || stack.isEmpty()) return false
   var id = String(taEquipmentRegistry.getKey(stack.getItem()))
   if (taEquipmentExempt.test(id) || id === 'minecraft:barrier' || id === 'minecraft:armor_stand') return false
-  // ItemStack.hasTag is a KubeJS extension that expects an ID, not a Java TagKey.
-  // Minecraft's ItemStack.is(TagKey<Item>) accepts the TagKey directly.
-  return taEquipmentDisabledLookup[id] === true || taEquipmentTags.some(tag => stack.is(tag))
+  // This runs during JEI's item scan. Avoid Java overload resolution and tag
+  // lookups for every stack; the registry scan below builds the lookup once.
+  return taEquipmentDisabledLookup[id] === true
 }
 
 ItemEvents.modification(event => {

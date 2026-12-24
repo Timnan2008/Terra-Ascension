@@ -257,6 +257,7 @@ function taRecipeJsonMatches(json, predicate) {
 }
 
 function taRemoveRecipesByResult(event, predicate) {
+  var started = Date.now()
   var removed = 0
   event.forEachRecipe('*', recipe => {
     var rawJson = recipe.json || recipe.originalJson
@@ -273,6 +274,7 @@ function taRemoveRecipesByResult(event, predicate) {
       removed++
     }
   })
+  console.info(`[Terra Ascension] Checked recipe outputs in ${Date.now() - started} ms; removed ${removed}.`)
   return removed
 }
 
@@ -424,8 +426,7 @@ function taReplaceEntityEquipment(entity) {
 // list. It also runs when old entities are loaded from chunks; Tinkers items
 // are excluded by taIsOriginalEquipmentId, so the operation is idempotent.
 EntityEvents.spawned(event => {
-  var replaced = taReplaceEntityEquipment(event.entity)
-  if (replaced > 0) console.info(`[Terra Ascension] Replaced ${replaced} original equipment slot(s) on ${event.entity.type}.`)
+  taReplaceEntityEquipment(event.entity)
 })
 
 // Minecraft 1.21.1 removed KubeJS's native chest loot events. LootJS is a
@@ -444,5 +445,78 @@ if (typeof LootJS !== 'undefined') {
     })
   })
 } else {
-  console.warn('[Terra Ascension] LootJS is missing; chest equipment conversion is disabled.')
+  console.warn('[Terra Ascension] LootJS is missing; using the click-time container fallback for chest equipment conversion.')
 }
+
+// The current instance does not contain the LootJS jar even though its
+// packwiz metadata exists.  Keep chest conversion functional without making
+// world generation depend on an optional addon: after a player opens any
+// container, inspect its generated contents once and replace legacy equipment
+// with the corresponding Neo Tinkers stack.  This is event-driven, not a
+// per-tick scan, and also covers Lootr containers that expose a Container.
+var TA_CONTAINER_FALLBACK_SCHEDULED = Object.create(null)
+var TA_CONTAINER_FALLBACK_WARNED = false
+var TA_CONTAINER_FALLBACK_LOGGED = false
+
+function taIsContainer(container) {
+  return container !== null && container !== undefined &&
+    typeof container.getContainerSize === 'function' &&
+    typeof container.getItem === 'function' &&
+    typeof container.setItem === 'function'
+}
+
+function taConvertContainer(container) {
+  if (!taIsContainer(container)) return 0
+  var changed = 0
+  for (var i = 0; i < container.getContainerSize(); i++) {
+    var stack = container.getItem(i)
+    var itemId = taStackId(stack)
+    if (!taIsOriginalEquipmentId(itemId)) continue
+    var replacement = taCreateTinkerEquipment(itemId)
+    if (replacement === null) continue
+    replacement.setCount(stack.getCount())
+    container.setItem(i, replacement)
+    changed++
+  }
+  if (changed > 0) {
+    container.setChanged()
+    if (!TA_CONTAINER_FALLBACK_LOGGED) {
+      TA_CONTAINER_FALLBACK_LOGGED = true
+      console.info('[Terra Ascension] Replaced ' + changed + ' original equipment stack(s) in an opened container with Neo Tinkers equipment.')
+    }
+  }
+  return changed
+}
+
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock', event => {
+  try {
+    var level = event.getLevel()
+    if (level === null || level.isClientSide()) return
+    var pos = event.getPos()
+    var blockEntity = level.getBlockEntity(pos)
+    if (!taIsContainer(blockEntity)) return
+
+    // ServerLevel.dimension is a ResourceKey property in NeoForge 1.21.1.
+    var key = String(level.dimension) + ':' + String(pos)
+    if (TA_CONTAINER_FALLBACK_SCHEDULED[key] === true) return
+    TA_CONTAINER_FALLBACK_SCHEDULED[key] = true
+    event.getEntity().getServer().scheduleInTicks(2, () => {
+      try {
+        taConvertContainer(level.getBlockEntity(pos))
+      } catch (error) {
+        if (!TA_CONTAINER_FALLBACK_WARNED) {
+          TA_CONTAINER_FALLBACK_WARNED = true
+          console.warn('[Terra Ascension] Container equipment conversion failed safely: ' + error)
+        }
+      } finally {
+        delete TA_CONTAINER_FALLBACK_SCHEDULED[key]
+      }
+    })
+  } catch (error) {
+    // Never let this optional conversion interrupt normal block interaction.
+    if (!TA_CONTAINER_FALLBACK_WARNED) {
+      TA_CONTAINER_FALLBACK_WARNED = true
+      console.warn('[Terra Ascension] Container fallback could not be scheduled safely: ' + error)
+    }
+  }
+})
