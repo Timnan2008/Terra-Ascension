@@ -454,19 +454,12 @@ if (typeof LootJS !== 'undefined') {
 // container, inspect its generated contents once and replace legacy equipment
 // with the corresponding Neo Tinkers stack.  This is event-driven, not a
 // per-tick scan, and also covers Lootr containers that expose a Container.
+var TA_CONTAINER_CLASS = Java.loadClass('net.minecraft.world.Container')
 var TA_CONTAINER_FALLBACK_SCHEDULED = Object.create(null)
 var TA_CONTAINER_FALLBACK_WARNED = false
-var TA_CONTAINER_FALLBACK_LOGGED = false
-
-function taIsContainer(container) {
-  return container !== null && container !== undefined &&
-    typeof container.getContainerSize === 'function' &&
-    typeof container.getItem === 'function' &&
-    typeof container.setItem === 'function'
-}
 
 function taConvertContainer(container) {
-  if (!taIsContainer(container)) return 0
+  if (container === null || container === undefined || !TA_CONTAINER_CLASS.isInstance(container)) return 0
   var changed = 0
   for (var i = 0; i < container.getContainerSize(); i++) {
     var stack = container.getItem(i)
@@ -478,13 +471,7 @@ function taConvertContainer(container) {
     container.setItem(i, replacement)
     changed++
   }
-  if (changed > 0) {
-    container.setChanged()
-    if (!TA_CONTAINER_FALLBACK_LOGGED) {
-      TA_CONTAINER_FALLBACK_LOGGED = true
-      console.info('[Terra Ascension] Replaced ' + changed + ' original equipment stack(s) in an opened container with Neo Tinkers equipment.')
-    }
-  }
+  if (changed > 0) container.setChanged()
   return changed
 }
 
@@ -494,7 +481,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractE
     if (level === null || level.isClientSide()) return
     var pos = event.getPos()
     var blockEntity = level.getBlockEntity(pos)
-    if (!taIsContainer(blockEntity)) return
+    if (blockEntity === null || !TA_CONTAINER_CLASS.isInstance(blockEntity)) return
 
     // ServerLevel.dimension is a ResourceKey property in NeoForge 1.21.1.
     var key = String(level.dimension) + ':' + String(pos)

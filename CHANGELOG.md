@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- 重写 Cold Sweat 温度升级效果：移除 TempModifier 注册与玩家挂载流程，改为监听 `temperatureChanged` 并直接修正最终 BODY 温度；冷热分别作用于对应方向，三级分别消除 75%、93.75%、98.44% 的温差。
+- 修复 Cold Sweat 温度升级未生效：运行日志显示 Rhino 不支持 `Java.loadClass(...).isInstance()`，导致 `temperatureChanged` 回调每次都报错；现用 KubeJS 的玩家类型 ID 判断，并继续在事件里直接修正最终 BODY 温度。冷热分别作用于对应方向，三级分别消除 75%、93.75%、98.44% 的温差。
 
 - 按已安装 Neo Tinkers 原生材料、Mekanism 配置、Ender IO 暗钢和 Eternal Starlight 深银/Unrealium 原装备数值补齐被覆盖后降低的耐久、速度、攻击、护甲和韧性；强化黑曜石工具头保持 2500，并提高其攻击、盾牌与弓臂数值。流明、信素、灵魂金属、末影锭、日辉金属增加与材料主题对应的现有匠魂词条。
 
