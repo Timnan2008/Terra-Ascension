@@ -2378,7 +2378,7 @@ hash = "dae099ae3be7f033c0c190ee8c3b023b42f6b235d9d0591be5926e8435dbd67f"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_equipment.js"
-hash = "20fb1627e18b3437471bef716d2a30fcb9758df7c081adfacb19d2f418b4ccc4"
+hash = "bf331be38c8fb0091fd073a5c00a307ee60f3fdf73c06e09b8a31b2f9568f92d"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_metals.js"
@@ -2711,8 +2711,18 @@ hash = "1598c4eaca8666404c4d1dbf117c7afff4aaa384cd3d4dc131a8a11b7dfc1616"
 metafile = true
 
 [[files]]
-file = "mods/enhanced-celestials.pw.toml"
-hash = "f113b102932b3c13497a59652d61a2baa5d004313f2c4a2e44f37fd44398e957"
+file = "mods/enhanced-celestials-2-core.pw.toml"
+hash = "df66e4f0cdd5b90fba300daec3a20d6a0e91bbe639f1a338ef8c0bfd22fff024"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-celestials-2-default-lunar-events.pw.toml"
+hash = "cc0734b7cd2baea860c68dff1efed50b4d509e24f84d0760b0a7932775e7b9ac"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-celestials-2-shader-support.pw.toml"
+hash = "745f61dfd0791eee26a32315c4cf06629ff0c1c0f2ad9ad171345366f4d6d9bf"
 metafile = true
 
 [[files]]
@@ -3198,6 +3208,21 @@ metafile = true
 [[files]]
 file = "mods/regions-unexplored.pw.toml"
 hash = "c0cbef163bb6f2183f6db52e30a6284679e37a517d8deeeb5b18a2fdd622750c"
+metafile = true
+
+[[files]]
+file = "mods/repurposed-structures-farmers-delight-compat.pw.toml"
+hash = "9d7a0b7ea7ccd8fdd4a0aab6958ff533702986edcf84a1ea67ff95cbd55bf9a7"
+metafile = true
+
+[[files]]
+file = "mods/repurposed-structures-pneumaticcraft-compat.pw.toml"
+hash = "7ec6af570d37c83070662af4a4441cee654c716cad96ea12b6e5c5cfd3ad6053"
+metafile = true
+
+[[files]]
+file = "mods/repurposed-structures.pw.toml"
+hash = "609818c717c3e0fb8106d8ab7a3a6ac951a480de85f33b2e6e03557ded33fb35"
 metafile = true
 
 [[files]]

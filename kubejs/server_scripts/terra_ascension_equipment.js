@@ -474,30 +474,26 @@ if (typeof LootJS !== 'undefined') {
 // is checked again on the next server tick in case loot is rolled after the
 // menu is created. This covers vanilla/modded chests, Lootr and chest
 // minecarts/boats, and is idempotent because Tinkers items are skipped.
-var TA_NON_STORAGE_CONTAINER_TYPES = (function () {
-  var names = [
-    'net.minecraft.world.entity.player.Inventory',
-    'net.minecraft.world.SimpleContainer',
-    'net.minecraft.world.inventory.TransientCraftingContainer',
-    'net.minecraft.world.inventory.ResultContainer',
-    'net.minecraft.world.inventory.MerchantContainer'
-  ]
-  var types = []
-  names.forEach(name => {
-    try {
-      types.push(Java.loadClass(name))
-    } catch (error) {
-      // Class names can differ between minor versions; skip unknown types.
-    }
-  })
-  return types
-})()
+var TA_NON_STORAGE_CONTAINER_CLASS_NAMES = [
+  'net.minecraft.world.entity.player.Inventory',
+  'net.minecraft.world.SimpleContainer',
+  'net.minecraft.world.inventory.TransientCraftingContainer',
+  'net.minecraft.world.inventory.ResultContainer',
+  'net.minecraft.world.inventory.MerchantContainer'
+]
 
 function taIsStorageContainer(container) {
   if (container === null || container === undefined) return false
   try {
-    for (var i = 0; i < TA_NON_STORAGE_CONTAINER_TYPES.length; i++) {
-      if (container instanceof TA_NON_STORAGE_CONTAINER_TYPES[i]) return false
+    // Walk the Java superclass chain by name instead of instanceof/isInstance;
+    // Rhino in KubeJS 7 does not support JavaClass.isInstance().
+    var clazz = container.getClass()
+    while (clazz !== null && clazz !== undefined) {
+      var className = String(clazz.getName())
+      for (var i = 0; i < TA_NON_STORAGE_CONTAINER_CLASS_NAMES.length; i++) {
+        if (className === TA_NON_STORAGE_CONTAINER_CLASS_NAMES[i]) return false
+      }
+      clazz = clazz.getSuperclass()
     }
     return true
   } catch (error) {

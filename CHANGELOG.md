@@ -6,7 +6,7 @@
 
 - 奖励箱原版装备转换改为以 `PlayerContainerEvent.Open` 为主：玩家打开存储容器菜单时立即把容器槽位里的原版/模组工具、武器、护甲替换为 Neo Tinkers 装备，并在下一服务器 tick 复查一次，覆盖箱子、木桶、潜影盒、Lootr 和箱子矿车/船；不再依赖右键方块事件和 `scheduleInTicks`，且即使 LootJS 未加载也能生效。
 - Neo Tinkers 装备生成改用 `MaterialNBT.builder()` 构造材料列表，并缓存转换失败日志（每种物品只警告一次）；补充 `.packwizignore` 白名单写法（`!config/**` 等），使 `packwiz refresh` 能正常生成索引。
-- 重写 Cold Sweat 温度升级效果：移除 TempModifier 注册与玩家挂载流程，改为监听 `temperatureChanged` 并直接修正最终 BODY 温度；冷热分别作用于对应方向，三级分别消除 75%、93.75%、98.44% 的温差。
+- 修复 Cold Sweat 温度升级未生效：运行日志显示 Rhino 不支持 `Java.loadClass(...).isInstance()`，导致 `temperatureChanged` 回调每次都报错；现用 KubeJS 的玩家类型 ID 判断，并继续在事件里直接修正最终 BODY 温度。冷热分别作用于对应方向，三级分别消除 75%、93.75%、98.44% 的温差。
 
 - 按已安装 Neo Tinkers 原生材料、Mekanism 配置、Ender IO 暗钢和 Eternal Starlight 深银/Unrealium 原装备数值补齐被覆盖后降低的耐久、速度、攻击、护甲和韧性；强化黑曜石工具头保持 2500，并提高其攻击、盾牌与弓臂数值。流明、信素、灵魂金属、末影锭、日辉金属增加与材料主题对应的现有匠魂词条。
 

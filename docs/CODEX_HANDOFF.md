@@ -23,7 +23,7 @@
 - 2026-12-23 启动错误修复：日志确认 `ColdSweatEvents.registerModifiers` 不能从 `startup_scripts` 注册；已移入 `server_scripts/terra_ascension_temperature_modifier.js`，并删除实例中的旧 startup 脚本。
 - 2026-12-24 交互与温度日志排查：`latest.log` 反复报告装备脚本调用不存在的 `ServerLevel.dimension()`，右键事件异常中断，导致容器和方块交互/放置失败；已改为读取 `level.dimension` 属性，并将转换限定到容器方块且加安全异常处理。日志还记录服务器最多落后 368617 ms（7372 ticks），错误刷屏是可能的加重因素。
 - 2026-12-24 奖励箱转换修复：移除右键方块 + `scheduleInTicks` 后备路径，改为监听 `PlayerContainerEvent.Open` 直接转换存储容器槽位并在下一 tick 复查，同时保留 LootJS 掉落生成时替换；覆盖 Lootr、箱子矿车等非方块容器。待进游戏确认日志出现 `Replaced ... original equipment stack(s) in an opened container`。
-- 2026-12-24 温度效果重写：新日志确认旧 `gatherDefaultModifiers` 回调在调用不可用的 `getUUID()` 后报错。已移除 TempModifier 注册/挂载实现，改为监听 Cold Sweat `temperatureChanged` 并直接改写 BODY 温度；三级升级把与 20°C 的差值压至 25%、6.25%、1.56%。脚本已写入仓库，游戏内效果待本次重启确认。
+- 2026-12-24 温度效果重写：新日志确认旧 TempModifier 挂载回调曾调用不可用的 `getUUID()`；之后的直接温度事件又因 Rhino 不支持 `Java.loadClass(...).isInstance()` 而每次报错，故完全没有执行温度修正。现按 KubeJS 玩家类型 ID 筛选，监听 Cold Sweat `temperatureChanged` 并直接改写 BODY 温度；三级升级把与 20°C 的差值压至 25%、6.25%、1.56%。游戏内效果待本次重启确认。
 - T1 已加入：Neo Tinkers 熔炼/矿石熔炼/浇铸计时脚本与 `terra_ascension_t1` 任务章节。
 - T1 金属兼容已扩展：`terra_ascension_equipment.js` 移除原版与模组工具/武器/护甲配方（木石也改走 Tinkers 模板/部件，Avaritia/Re:Avaritia 除外），补充自定义材料的护甲板/盾牌/弓臂属性并提供宝石镶嵌；行星前缀传统金属矿保留原物品，特殊星空资源保留独立宝石物品。
 - T2 已加入：Immersive Engineering 官方机器倍率模板、焦炉/高炉/合金炉计时脚本与 `terra_ascension_t2` 任务章节。
