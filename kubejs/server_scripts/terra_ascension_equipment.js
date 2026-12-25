@@ -90,6 +90,51 @@ var TA_TAGGED_EQUIPMENT = Object.create(null)
 var TA_DISABLED_EQUIPMENT = Object.create(null)
 ;(global.taDisabledEquipmentIds || []).forEach(id => { TA_DISABLED_EQUIPMENT[id] = true })
 
+// Set TA_DEBUG to false to silence diagnostic lines. All debug lines use the
+// "[Terra Ascension][debug]" prefix so they can be filtered quickly in logs.
+var TA_DEBUG = true
+var TA_DEBUG_CREATED = Object.create(null)
+var TA_DEBUG_FAILED = Object.create(null)
+var TA_DEBUG_UNRECOGNIZED = Object.create(null)
+var TA_DEBUG_LOOT_LOGGED = Object.create(null)
+
+function taDebugInfo(message) {
+  if (TA_DEBUG) console.info(`[Terra Ascension][debug] ${message}`)
+}
+
+function taDebugWarn(message) {
+  if (TA_DEBUG) console.warn(`[Terra Ascension][debug] ${message}`)
+}
+
+function taErrorText(error) {
+  if (error === null || error === undefined) return 'unknown error'
+  try {
+    var text = String(error)
+    if (error.stack !== undefined && error.stack !== null) text += ' | stack: ' + String(error.stack)
+    return text
+  } catch (ignored) {
+    return 'unprintable error'
+  }
+}
+
+function taCreateFailed(itemId, reason) {
+  var key = itemId + '|' + reason
+  if (TA_DEBUG_FAILED[key] !== true) {
+    TA_DEBUG_FAILED[key] = true
+    taDebugWarn(`Cannot convert ${itemId}: ${reason}`)
+  }
+  return null
+}
+
+function taDebugUnrecognized(itemId, source) {
+  if (!TA_DEBUG || typeof itemId !== 'string' || itemId.indexOf(':') === -1) return
+  if (TA_DEBUG_UNRECOGNIZED[itemId] === true) return
+  if (/^(?:tconstruct|terra_ascension|avaritia|reavaritia|ultimate_avaritia|ultimateavaritia|ultimateavaritiaadditions):/i.test(itemId)) return
+  if (!/(?:^|_)(?:sword|axe|pickaxe|shovel|hoe|dagger|knife|mace|hammer|spear|javelin|staff|wand|bow|crossbow|trident|scythe|katana|rapier|cleaver|chakram|glaive|halberd|flail|gun|blaster|rifle|drill|chainsaw|excavator|paxel|multitool|saw|helmet|chestplate|leggings|boots|greaves|cuirass|spacesuit|shield|armor|armour)(?:$|_)/i.test(itemId.substring(itemId.indexOf(':') + 1))) return
+  TA_DEBUG_UNRECOGNIZED[itemId] = true
+  taDebugWarn(`Unrecognized equipment item in ${source}: ${itemId} (not in tagged or disabled equipment lists)`)
+}
+
 function taIsAvaritiaId(itemId) {
   return /^(?:avaritia|reavaritia|ultimate_avaritia|ultimateavaritia|ultimateavaritiaadditions):/i.test(itemId)
 }
@@ -180,13 +225,14 @@ function taCreateTinkerEquipment(itemId) {
 
   var spec = taToolSpec(itemId)
   var toolId = `tconstruct:${spec[0]}`
-  if (!Item.exists(toolId)) return null
+  if (!Item.exists(toolId)) return taCreateFailed(itemId, `missing Tinkers tool item ${toolId}`)
 
   try {
-    var material = taMaterial(api, taMaterialToken(itemId)) || taMaterial(api, 'iron')
-    if (material === null) return null
+    var materialToken = taMaterialToken(itemId)
+    var material = taMaterial(api, materialToken) || taMaterial(api, 'iron')
+    if (material === null) return taCreateFailed(itemId, `missing Tinkers material for token ${materialToken}`)
     var toolItem = Item.getItem(toolId)
-    if (toolItem === null) return null
+    if (toolItem === null) return taCreateFailed(itemId, `Item.getItem returned null for ${toolId}`)
     // Armor definitions live separately from ordinary tool definitions.
     // Ask the item itself first, then fall back to the IModifiable static
     // helper, which returns ToolDefinition.EMPTY for non-Tinkers items.
@@ -199,7 +245,7 @@ function taCreateTinkerEquipment(itemId) {
     if (definition === null || definition === undefined) {
       definition = api.IModifiable.getToolDefinition(toolItem)
     }
-    if (definition === null || definition === undefined) return null
+    if (definition === null || definition === undefined) return taCreateFailed(itemId, `missing tool definition for ${toolId}`)
     var tool = api.ToolStack.createTool(toolItem, definition, taMaterialNBT(api, material, spec[2]))
 
     var lower = itemId.toLowerCase()
@@ -213,11 +259,16 @@ function taCreateTinkerEquipment(itemId) {
         // mod item when an optional inlay cannot be attached.
       }
     }
-    return tool.createStack()
+    var created = tool.createStack()
+    if (TA_DEBUG_CREATED[itemId] !== true) {
+      TA_DEBUG_CREATED[itemId] = true
+      taDebugInfo(`Created replacement ${itemId} -> ${String(created.id)} (tool=${toolId}, material=${String(material.getIdentifier())}, parts=${spec[2]})`)
+    }
+    return created
   } catch (error) {
     if (TA_EQUIPMENT_CREATE_WARNED[itemId] !== true) {
       TA_EQUIPMENT_CREATE_WARNED[itemId] = true
-      console.warn(`[Terra Ascension] Could not create a Tinkers replacement for ${itemId}: ${error}`)
+      console.warn(`[Terra Ascension] Could not create a Tinkers replacement for ${itemId}: ${taErrorText(error)}`)
     }
     return null
   }
@@ -315,6 +366,7 @@ ServerEvents.recipes(event => {
   })
   var removed = taRemoveRecipesByResult(event, taIsOriginalEquipmentId)
   console.info(`[Terra Ascension] Removed ${removed} original non-Avaritia equipment recipes; use Neo Tinkers templates, parts and casting.`)
+  taDebugInfo(`Equipment lists: tagged=${Object.keys(TA_TAGGED_EQUIPMENT).length}, disabled=${Object.keys(TA_DISABLED_EQUIPMENT).length}, removedRecipes=${removed}`)
 
   // Every registered gem is an inlay ingredient. The existing Tinkers diamond
   // modifier is used as the common, visible inlay effect so no custom modifier
@@ -452,14 +504,22 @@ EntityEvents.spawned(event => {
 // server-side KubeJS addon declared by the pack and lets this callback handle
 // vanilla, modded and Lootr-backed chest tables uniformly.
 if (typeof LootJS !== 'undefined') {
+  taDebugInfo('LootJS detected; registering chest loot modifier.')
   LootJS.modifiers(event => {
     event.addTableModifier(LootType.CHEST).modifyLoot(ItemFilter.ANY, item => {
       var itemId = taStackId(item)
-      if (!taIsOriginalEquipmentId(itemId)) return item
+      if (!taIsOriginalEquipmentId(itemId)) {
+        taDebugUnrecognized(itemId, 'LootJS chest loot')
+        return item
+      }
 
       var replacement = taCreateTinkerEquipment(itemId)
       if (replacement === null) return item
       replacement.setCount(item.getCount())
+      if (TA_DEBUG_LOOT_LOGGED[itemId] !== true) {
+        TA_DEBUG_LOOT_LOGGED[itemId] = true
+        taDebugInfo(`LootJS chest loot: ${itemId} -> ${String(replacement.id)} (count=${replacement.getCount()})`)
+      }
       return replacement
     })
   })
@@ -516,6 +576,7 @@ function taConvertStorageSlots(menu) {
   if (slots === null || slots === undefined) return 0
 
   var changed = 0
+  var details = []
   for (var i = 0; i < slots.size(); i++) {
     var slot
     try {
@@ -528,15 +589,26 @@ function taConvertStorageSlots(menu) {
 
     var stack = slot.getItem()
     var itemId = taStackId(stack)
-    if (!taIsOriginalEquipmentId(itemId)) continue
+    if (!taIsOriginalEquipmentId(itemId)) {
+      if (!stack.isEmpty()) taDebugUnrecognized(itemId, 'opened container')
+      continue
+    }
     var replacement = taCreateTinkerEquipment(itemId)
     if (replacement === null) continue
     replacement.setCount(stack.getCount())
     slot.set(replacement)
     changed++
+    details.push(`${itemId} -> ${String(replacement.id)} x${replacement.getCount()}`)
   }
   if (changed > 0) {
     TA_CONTAINER_CONVERSION_TOTAL += changed
+    var menuName = 'unknown-menu'
+    try {
+      menuName = String(menu.getClass().getName())
+    } catch (error) {
+      // Keep logging even if the menu class name cannot be read.
+    }
+    taDebugInfo(`Container ${menuName}: converted ${changed} stack(s) [${details.join('; ')}]; total converted=${TA_CONTAINER_CONVERSION_TOTAL}`)
     if (!TA_CONTAINER_CONVERSION_LOGGED) {
       TA_CONTAINER_CONVERSION_LOGGED = true
       console.info(`[Terra Ascension] Replaced ${changed} original equipment stack(s) in an opened container with Neo Tinkers equipment.`)
@@ -545,6 +617,136 @@ function taConvertStorageSlots(menu) {
   return changed
 }
 
+// Villager and wandering trader offers are MerchantOffer objects stored on
+// the merchant entity. Convert their vanilla/modded equipment results to the
+// matching Neo Tinkers item before the trade menu is built and sent to the
+// client. Existing villagers keep their offers in NBT, so this must run at
+// interaction time as well as when a trade menu is opened.
+var TA_MERCHANT_OFFER_CLASS = undefined
+var TA_TRADE_CONVERSION_LOGGED = false
+var TA_TRADE_CONVERSION_WARNED = false
+
+function taMerchantOfferClass() {
+  if (TA_MERCHANT_OFFER_CLASS !== undefined) return TA_MERCHANT_OFFER_CLASS
+  try {
+    TA_MERCHANT_OFFER_CLASS = Java.loadClass('net.minecraft.world.item.trading.MerchantOffer')
+  } catch (error) {
+    TA_MERCHANT_OFFER_CLASS = null
+    console.warn('[Terra Ascension] MerchantOffer API is unavailable: ' + taErrorText(error))
+  }
+  return TA_MERCHANT_OFFER_CLASS
+}
+
+function taConvertOfferList(offers, source) {
+  if (offers === null || offers === undefined) return 0
+  var offerClass = taMerchantOfferClass()
+  if (offerClass === null) return 0
+  var sourceLabel = source || 'merchant'
+
+  var changed = 0
+  for (var i = 0; i < offers.size(); i++) {
+    var offer
+    try {
+      offer = offers.get(i)
+    } catch (error) {
+      continue
+    }
+    if (offer === null || offer === undefined) continue
+    var stack = offer.getResult()
+    var itemId = taStackId(stack)
+    if (!taIsOriginalEquipmentId(itemId)) {
+      if (!stack.isEmpty()) taDebugUnrecognized(itemId, sourceLabel)
+      continue
+    }
+
+    var replacement = taCreateTinkerEquipment(itemId)
+    if (replacement === null) continue
+    replacement.setCount(stack.getCount())
+    try {
+      // MerchantOffer.result is final in 1.21.1, so rebuild the offer with the
+      // same costs and limits instead of mutating it in place.
+      var specialPriceDiff = offer.getSpecialPriceDiff()
+      var usedCount = offer.getUses()
+      var converted = new offerClass(
+        offer.getItemCostA(),
+        offer.getItemCostB(),
+        replacement,
+        offer.getMaxUses(),
+        offer.getXp(),
+        offer.getPriceMultiplier()
+      )
+      converted.setSpecialPriceDiff(specialPriceDiff)
+      for (var used = 0; used < usedCount; used++) converted.increaseUses()
+      offers.set(i, converted)
+      changed++
+      taDebugInfo(`${sourceLabel}: trade result ${itemId} -> ${String(replacement.id)} x${replacement.getCount()} (maxUses=${offer.getMaxUses()}, xp=${offer.getXp()}, priceMultiplier=${offer.getPriceMultiplier()}, used=${usedCount}, specialPriceDiff=${specialPriceDiff})`)
+    } catch (error) {
+      var failKey = 'trade|' + itemId
+      if (TA_DEBUG_FAILED[failKey] !== true) {
+        TA_DEBUG_FAILED[failKey] = true
+        console.warn(`[Terra Ascension] Could not convert a villager trade result for ${itemId}: ${taErrorText(error)}`)
+      }
+    }
+  }
+  if (changed > 0) {
+    taDebugInfo(`${sourceLabel}: converted ${changed} trade offer(s); total offers=${offers.size()}`)
+    if (!TA_TRADE_CONVERSION_LOGGED) {
+      TA_TRADE_CONVERSION_LOGGED = true
+      console.info(`[Terra Ascension] Replaced ${changed} original equipment stack(s) in villager trades with Neo Tinkers equipment.`)
+    }
+  }
+  return changed
+}
+
+function taConvertMerchantEntity(entity) {
+  if (entity === null || entity === undefined) return 0
+  var offers
+  try {
+    offers = entity.getOffers()
+  } catch (error) {
+    // Not a merchant entity.
+    return 0
+  }
+  var entityType = 'unknown-entity'
+  try {
+    entityType = String(entity.type)
+  } catch (error) {
+    // Keep the fallback label.
+  }
+  return taConvertOfferList(offers, `merchant entity ${entityType}`)
+}
+
+function taConvertMerchantMenu(menu) {
+  if (menu === null || menu === undefined) return 0
+  var offers
+  try {
+    offers = menu.getOffers()
+  } catch (error) {
+    // Not a merchant menu.
+    return 0
+  }
+  var menuName = 'unknown-menu'
+  try {
+    menuName = String(menu.getClass().getName())
+  } catch (error) {
+    // Keep the fallback label.
+  }
+  return taConvertOfferList(offers, `merchant menu ${menuName}`)
+}
+
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$EntityInteract', event => {
+  try {
+    var level = event.getLevel()
+    if (level === null || level.isClientSide()) return
+    taConvertMerchantEntity(event.getTarget())
+  } catch (error) {
+    if (!TA_TRADE_CONVERSION_WARNED) {
+      TA_TRADE_CONVERSION_WARNED = true
+      console.warn('[Terra Ascension] Villager trade conversion failed safely: ' + taErrorText(error))
+    }
+  }
+})
+
 var TA_PENDING_CONTAINER_MENUS = []
 
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainerEvent$Open', event => {
@@ -552,11 +754,12 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainer
     var menu = event.getContainer()
     if (menu === null) return
     taConvertStorageSlots(menu)
+    taConvertMerchantMenu(menu)
     TA_PENDING_CONTAINER_MENUS.push(menu)
   } catch (error) {
     if (!TA_CONTAINER_CONVERSION_WARNED) {
       TA_CONTAINER_CONVERSION_WARNED = true
-      console.warn('[Terra Ascension] Container equipment conversion failed safely on open: ' + error)
+      console.warn('[Terra Ascension] Container equipment conversion failed safely on open: ' + taErrorText(error))
     }
   }
 })
@@ -571,8 +774,10 @@ ServerEvents.tick(event => {
     } catch (error) {
       if (!TA_CONTAINER_CONVERSION_WARNED) {
         TA_CONTAINER_CONVERSION_WARNED = true
-        console.warn('[Terra Ascension] Container equipment conversion failed safely on next tick: ' + error)
+        console.warn('[Terra Ascension] Container equipment conversion failed safely on next tick: ' + taErrorText(error))
       }
     }
   }
 })
+
+taDebugInfo(`Script loaded: LootJS=${typeof LootJS !== 'undefined'}, disabledEquipment=${Object.keys(TA_DISABLED_EQUIPMENT).length}, debug=${TA_DEBUG}`)

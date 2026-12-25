@@ -23,6 +23,8 @@
 - 2026-12-23 启动错误修复：日志确认 `ColdSweatEvents.registerModifiers` 不能从 `startup_scripts` 注册；已移入 `server_scripts/terra_ascension_temperature_modifier.js`，并删除实例中的旧 startup 脚本。
 - 2026-12-24 交互与温度日志排查：`latest.log` 反复报告装备脚本调用不存在的 `ServerLevel.dimension()`，右键事件异常中断，导致容器和方块交互/放置失败；已改为读取 `level.dimension` 属性，并将转换限定到容器方块且加安全异常处理。日志还记录服务器最多落后 368617 ms（7372 ticks），错误刷屏是可能的加重因素。
 - 2026-12-24 奖励箱转换修复：移除右键方块 + `scheduleInTicks` 后备路径，改为监听 `PlayerContainerEvent.Open` 直接转换存储容器槽位并在下一 tick 复查，同时保留 LootJS 掉落生成时替换；覆盖 Lootr、箱子矿车等非方块容器。待进游戏确认日志出现 `Replaced ... original equipment stack(s) in an opened container`。
+- 2026-12-25 村民交易转换：监听 `PlayerInteractEvent.EntityInteract` 在交易开始前重建村民/流浪商人的 `MerchantOffer`（`result` 在 1.21.1 为 final），把原版剑/斧/镐/锹/弩/弓/护甲报价替换为对应 Neo Tinkers 装备，保留价格、次数、经验和折扣；同时在 `PlayerContainerEvent.Open` 对交易菜单复查。旧存档已生成村民与游戏内实际交易结果待测试。
+- 2026-12-25 装备诊断日志：`terra_ascension_equipment.js` 增加 `[Terra Ascension][debug]` 日志与 `TA_DEBUG` 开关，记录 LootJS 状态、装备识别数量、每件物品的转换/失败原因、容器与村民交易替换明细、以及疑似装备但未被识别列表收录的物品 ID。排查时先在 `latest.log` 中筛选 `[Terra Ascension][debug]`。
 - 2026-12-24 温度效果重写：新日志确认旧 TempModifier 挂载回调曾调用不可用的 `getUUID()`；之后的直接温度事件又因 Rhino 不支持 `Java.loadClass(...).isInstance()` 而每次报错，故完全没有执行温度修正。现按 KubeJS 玩家类型 ID 筛选，监听 Cold Sweat `temperatureChanged` 并直接改写 BODY 温度；三级升级把与 20°C 的差值压至 25%、6.25%、1.56%。游戏内效果待本次重启确认。
 - T1 已加入：Neo Tinkers 熔炼/矿石熔炼/浇铸计时脚本与 `terra_ascension_t1` 任务章节。
 - T1 金属兼容已扩展：`terra_ascension_equipment.js` 移除原版与模组工具/武器/护甲配方（木石也改走 Tinkers 模板/部件，Avaritia/Re:Avaritia 除外），补充自定义材料的护甲板/盾牌/弓臂属性并提供宝石镶嵌；行星前缀传统金属矿保留原物品，特殊星空资源保留独立宝石物品。

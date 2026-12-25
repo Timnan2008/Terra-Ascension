@@ -66,6 +66,7 @@
    同时翻工匠书，确认暗钢、导电合金、强化黑曜石等每种材料只出现一条，并核对强化黑曜石仍使用 `tconstruct:refined_obsidian` 的高强度属性。
 6. 在原版地牢、下界要塞/废弃传送门、村庄、Lootr 箱、箱子矿车和外太空/地牢模组结构箱中生成或打开含有原始装备的箱子，确认打开后看到的是 Tinkers 工具/护甲；Avaritia 装备必须保持原样。日志中应出现 `[Terra Ascension] Replaced ... original equipment stack(s) in an opened container`，若出现 `Could not create a Tinkers replacement` 或 `Container equipment conversion failed safely` 需记录并排查。
 7. 召唤携带原始武器或护甲的原版/模组怪物，确认生成后装备已替换、Tinkers 材料属性生效，并确认已替换的 Tinkers 装备不会在区块重载时重复转换。
+8. 与武器匠、工具匠、盔甲匠、制箭师等村民以及流浪商人交易，确认原版剑/斧/镐/锹/弩/弓/护甲报价已替换为对应的 Tinkers 装备，且点击交易实际获得 Tinkers 物品、价格和交易次数正常；旧存档里已生成的村民也需测试。日志中应出现 `[Terra Ascension] Replaced ... original equipment stack(s) in villager trades`，若出现 `Could not convert a villager trade result` 或 `Villager trade conversion failed safely` 需记录并排查。
 
 ## 材料数值与温度升级验收
 

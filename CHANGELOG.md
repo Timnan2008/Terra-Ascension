@@ -5,6 +5,8 @@
 ### Fixed
 
 - 奖励箱原版装备转换改为以 `PlayerContainerEvent.Open` 为主：玩家打开存储容器菜单时立即把容器槽位里的原版/模组工具、武器、护甲替换为 Neo Tinkers 装备，并在下一服务器 tick 复查一次，覆盖箱子、木桶、潜影盒、Lootr 和箱子矿车/船；不再依赖右键方块事件和 `scheduleInTicks`，且即使 LootJS 未加载也能生效。
+- 村民与流浪商人交易中的原版/模组工具、武器、护甲结果改为对应的 Neo Tinkers 装备（如弩、弓、镐、斧、锹、剑、护甲）：在右键交易前替换实体 `MerchantOffers` 中的报价，并在交易菜单打开时复查，保留原价、最大次数、已用次数、经验与折扣。
+- 装备脚本新增 `[Terra Ascension][debug]` 诊断日志（可通过 `TA_DEBUG` 开关）：记录 LootJS 是否加载、已识别装备数量、每个物品的匠魂转换结果与失败原因、容器/交易/掉落替换明细，以及名称像装备但未被识别列表收录的物品，便于按日志定位漏网物品。
 - Neo Tinkers 装备生成改用 `MaterialNBT.builder()` 构造材料列表，并缓存转换失败日志（每种物品只警告一次）；补充 `.packwizignore` 白名单写法（`!config/**` 等），使 `packwiz refresh` 能正常生成索引。
 - 修复 Cold Sweat 温度升级未生效：运行日志显示 Rhino 不支持 `Java.loadClass(...).isInstance()`，导致 `temperatureChanged` 回调每次都报错；现用 KubeJS 的玩家类型 ID 判断，并继续在事件里直接修正最终 BODY 温度。冷热分别作用于对应方向，三级分别消除 75%、93.75%、98.44% 的温差。
 
