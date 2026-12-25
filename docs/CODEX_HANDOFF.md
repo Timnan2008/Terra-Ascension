@@ -22,7 +22,7 @@
 - 2026-12-23 装备数值与温度升级：13 种被覆盖材料按当前 Neo Tinkers JAR、Mekanism 配置、Ender IO 暗钢及 Eternal Starlight 深银/Unrealium 原装备数值补齐下限，强化黑曜石工具头固定 2500。新增两条可共存、可升到 3 级的 T1 护甲升级，附中英文工匠书页和图标。
 - 2026-12-23 启动错误修复：日志确认 `ColdSweatEvents.registerModifiers` 不能从 `startup_scripts` 注册；已移入 `server_scripts/terra_ascension_temperature_modifier.js`，并删除实例中的旧 startup 脚本。
 - 2026-12-24 交互与温度日志排查：`latest.log` 反复报告装备脚本调用不存在的 `ServerLevel.dimension()`，右键事件异常中断，导致容器和方块交互/放置失败；已改为读取 `level.dimension` 属性，并将转换限定到容器方块且加安全异常处理。日志还记录服务器最多落后 368617 ms（7372 ticks），错误刷屏是可能的加重因素。
-- 2026-12-24 温度效果重写：新日志确认旧 TempModifier 挂载回调曾调用不可用的 `getUUID()`；之后的直接温度事件又因 Rhino 不支持 `Java.loadClass(...).isInstance()` 而每次报错，故完全没有执行温度修正。现按 KubeJS 玩家类型 ID 筛选，监听 Cold Sweat `temperatureChanged` 并直接改写 BODY 温度；三级升级把与 20°C 的差值压至 25%、6.25%、1.56%。游戏内效果待本次重启确认。
+- 2026-12-25 温度事件诊断：运行日志确认 `temperatureChanged` 实际传入 `trait=world`，而前一版只接受 `body`，所以稳定跳过了每次事件；现改为回拉 WORLD 温度输入，并加入限频事件、trait、装备槽/等级与 setter 回读日志。需重启后查看 `[TA Thermal Debug] APPLIED` 验证实际写回。
 - T1 已加入：Neo Tinkers 熔炼/矿石熔炼/浇铸计时脚本与 `terra_ascension_t1` 任务章节。
 - T1 金属兼容已扩展：`terra_ascension_equipment.js` 移除原版与模组工具/武器/护甲配方（木石也改走 Tinkers 模板/部件，Avaritia/Re:Avaritia 除外），补充自定义材料的护甲板/盾牌/弓臂属性并提供宝石镶嵌；行星前缀传统金属矿保留原物品，特殊星空资源保留独立宝石物品。
 - T2 已加入：Immersive Engineering 官方机器倍率模板、焦炉/高炉/合金炉计时脚本与 `terra_ascension_t2` 任务章节。

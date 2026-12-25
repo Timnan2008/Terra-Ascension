@@ -1,8 +1,10 @@
 {
   "modifier.terra_ascension.cold_insulation": "保暖衬层",
   "modifier.terra_ascension.cold_insulation.flavor": "羊毛将热量留在身边。",
-  "modifier.terra_ascension.cold_insulation.description": "穿戴时减缓失温并降低寒冷伤害。",
+  "modifier.terra_ascension.cold_insulation.description": "穿戴时将低于 20°C 的体温向 20°C 拉回；每级消除剩余温差的 75%。",
   "modifier.terra_ascension.heat_insulation": "降温衬层",
   "modifier.terra_ascension.heat_insulation.flavor": "湿润的黏土帮助散热。",
-  "modifier.terra_ascension.heat_insulation.description": "穿戴时减缓过热并降低高温伤害。"
+  "modifier.terra_ascension.heat_insulation.description": "穿戴时将高于 20°C 的体温向 20°C 拉回；每级消除剩余温差的 75%。",
+  "tooltip.terra_ascension.heat_insulation": "高温抗性（单件体温回拉）：%s",
+  "tooltip.terra_ascension.cold_insulation": "低温抗性（单件体温回拉）：%s"
 }
