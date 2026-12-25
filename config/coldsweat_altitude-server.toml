@@ -233,4 +233,3 @@ enableShelterCheck = true
 shelterCheckRadius = 4
 # Maximum effect reduction granted by full shelter.
 shelterReduction = 0.75
-

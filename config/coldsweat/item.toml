@@ -13,7 +13,7 @@
 # └── Format: [["item_id", amount], [...], etc]
 # • item_id: The item's ID (i.e. "minecraft:coal").
 # • amount: The amount of fuel the item provides. Higher values mean the item burns longer
-# ⌄ 
+# ⌄
 ["Fuel Items"]
 	#─────────────────────────────────//v
 	Boiler = [
@@ -58,7 +58,7 @@
 	#─────────────────────────────────────────────────────────────────────────//v
 	# Potions containing any of these effects will not be allowed in the hearth
 	# └── Format: ["effect_id", "effect_id", ...etc]
-	# ⌄ 
+	# ⌄
 	"Blacklisted Hearth Potions" = [
 	    "minecraft:instant_damage",
 	    "minecraft:poison",
@@ -69,7 +69,7 @@
 	]
 	#─────────────────────────────────────────────────────────────────────────
 	# If true, potions can be used in the hearth to give all players in range the potion effect
-	# ⌄ 
+	# ⌄
 	"Allow Potions in Hearth" = true
 
 ["Soulspring Lamp"]
@@ -78,14 +78,14 @@
 	# └── Format: [["item_id", amount], [...], etc]
 	# • item_id: The item's ID (i.e. "cold_sweat:soul_sprout").
 	# • amount: The amount of fuel the item provides. Higher values mean the item burns longer
-	# ⌄ 
+	# ⌄
 	"Fuel Items" = [
 	    ["cold_sweat:soul_sprout", 4]
 	]
 	#─────────────────────────────────────────────────────────────────────────//v
 	# Defines the dimensions that the Soulspring Lamp can be used in
 	# └── Format: ["dimension_id", "dimension_id", ...etc]
-	# ⌄ 
+	# ⌄
 	"Valid Dimensions" = [
 	    "minecraft:the_nether"
 	]
@@ -104,7 +104,7 @@
 	# • *static/adaptive: The type of insulation the item provides. Defaults to "static" if unset
 	# • *nbt: If set, the item will only provide insulation if it has the specified NBT tag.
 	# • *fillSlots: If true, the item will fill 1 slot per 2 insulation points. Otherwise, the item will fill 1 slot.
-	# ⌄ 
+	# ⌄
 	"Insulation Ingredients" = [
 	    ["minecraft:leather", 1, 1],
 	    ["cold_sweat:chameleon_molt", 2, 0.0085, "adaptive"],
@@ -118,7 +118,7 @@
 	# ** See Insulation Ingredients for formatting.
 	# Enabling "fillSlots" will cause the armor's built-in insulation to consume the available insulation slots
 	# i.e. if an item has 5 insulation slots and gives one slot of cold insulation by default, it will only have 4 free slots left
-	# ⌄ 
+	# ⌄
 	"Insulating Armor" = [
 	    ["minecraft:leather_helmet", 5, 5],
 	    ["minecraft:leather_chestplate", 7, 7],
@@ -140,7 +140,7 @@
 	#─────────────────────────────────────────────────────────────────────────//v
 	# Defines the items that provide insulation when worn in a curio slot
 	# See Insulation Ingredients for formatting. This setting does not have a "fillSlots" option
-	# ⌄ 
+	# ⌄
 	"Insulating Curios" = []
 	#─────────────────────────────────────────────────────────────────────────
 	# Defines how many insulation slots armor pieces have
@@ -154,7 +154,7 @@
 	# └─── Format: [multiplier, max-slots]
 	#      • multiplier: Multiplied by the armor's protection value to get the number of insulation slots
 	#      • max-slots: The maximum number of insulation slots an armor piece can have
-	# ⌄ 
+	# ⌄
 	"Insulation Slots" = ["static", 4, 6, 5, 4]
 	#─────────────────────────────────────────────────────────────────────────//v
 	# Allows for overriding the number of insulation slots for specific items
@@ -162,18 +162,18 @@
 	# • item_id: The item's ID (i.e. "minecraft:iron_helmet").
 	# • slot_count: The number of insulation slots the item should have.
 	# • *nbt: If set, the item will only have the specified number of insulation slots if it has the specified NBT tag.
-	# ⌄ 
+	# ⌄
 	"Insulation Slot Overrides" = []
 	#─────────────────────────────────────────────────────────────────────────
 	# Defines the effectiveness of insulating items in protecting against temperature
-	# ⌄ 
+	# ⌄
 	# Default: 1.0
 	# Range: 0.0 ~ Infinity
 	"Insulation Strength" = 1.0
 	#─────────────────────────────────────────────────────────────────────────//v
 	# Defines wearable items that cannot be insulated
 	# └── Format: ["item_id", "item_id", ...etc]
-	# ⌄ 
+	# ⌄
 	"Insulation Blacklist" = []
 
 [Consumables]
@@ -186,39 +186,39 @@
 	# • *nbt: If set, the item will only affect the player's temperature if it has the specified NBT tag.
 	# • *duration: If set, the player's temperature will remain increased/decreased for this amount of time (in ticks).
 	# • *stack_limit: If set, consuming multiple of the same item will apply stacking effects up to this limit.
-	# ⌄ 
+	# ⌄
 	"Temperature-Affecting Foods" = [
 	    ["cold_sweat:soul_sprout", -20, "{}", 1200],
 	    ["cold_sweat:filled_waterskin", "{item:cold_sweat:temperature}"]
 	]
 	#─────────────────────────────────────────────────────────────────────────
 	# Defines how much a waterskin will change the player's body temperature when used
-	# ⌄ 
+	# ⌄
 	# Default: 50
 	# Range: > 0
 	"Waterskin Strength" = 50
 	#─────────────────────────────────────────────────────────────────────────
 	# A multiplier for how effective a waterskin's over-time effect is, when held in the player's hotbar
-	# ⌄ 
+	# ⌄
 	# Default: 1.0
 	# Range: 0.0 ~ Infinity
 	"Waterskin Hotbar Strength" = 1.0
 	#─────────────────────────────────────────────────────────────────────────
 	# A multiplier for how quickly a waterskin will return to its neutral temperature when being used in the hotbar
-	# ⌄ 
+	# ⌄
 	# Default: 1.0
 	# Range: 0.0 ~ Infinity
 	"Waterskin Neutralize Speed" = 1.0
 	#─────────────────────────────────────────────────────────────────────────
 	# Defines how many times a waterskin can be used before becoming empty
-	# ⌄ 
+	# ⌄
 	# Default: 1
 	# Range: > 1
 	"Waterskin Uses" = 1
 	#─────────────────────────────────────────────────────────────────────────
 	# Determines the strength of the Soulspring Lamp's effect before it is overwhelmed
 	# A value of 1 means it will never be overwhelmed
-	# ⌄ 
+	# ⌄
 	# Default: 0.6
 	# Range: 0.0 ~ 1.0
 	"Soulspring Lamp Strength" = 0.6
@@ -227,7 +227,7 @@
 	# └── Format: [["item_id", "turns_into"], [...], etc]
 	# • item_id: The item's ID (i.e. "minecraft:sponge").
 	# • turns_into: The item to be turned into when the item is used (i.e. "minecraft:wet_sponge").
-	# ⌄ 
+	# ⌄
 	"Drying Items" = [
 	    ["minecraft:sponge", "minecraft:wet_sponge"]
 	]
@@ -245,7 +245,7 @@
 	# • *max_effect: The maximum temperature effect the item can apply to the entity.
 	#   (Based on the given trait. Represents the minimum temp if the item temp is negative)
 	# • *hide_if_unmet: Only show the tooltip if the NBT check passes. Default to false.
-	# ⌄ 
+	# ⌄
 	"Item Temperatures" = [
 	    ["cold_sweat:filled_waterskin", 0.025, "hand,hotbar", "core", "{'cold_sweat:temperature':'0.1:'}", 999, true],
 	    ["cold_sweat:filled_waterskin", -0.025, "hand,hotbar", "core", "{'cold_sweat:temperature':':-0.1'}", 999, true]
@@ -254,13 +254,13 @@
 ["Item Functions"]
 	#─────────────────────────────────────────────────────────────────────────
 	# Allow fire resistance to block overheating damage
-	# ⌄ 
+	# ⌄
 	"Fire Resistance Immunity" = true
 	#─────────────────────────────────────────────────────────────────────────
 	# Allow ice resistance to block freezing damage
-	# ⌄ 
+	# ⌄
 	"Ice Resistance Immunity" = true
 	#─────────────────────────────────────────────────────────────────────────
 	# Whether a thermometer is required to see exact world and body temperature
-	# ⌄ 
+	# ⌄
 	"Require Thermometer" = true

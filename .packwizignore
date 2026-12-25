@@ -1,10 +1,10 @@
 # Distribution allowlist: repository documentation and tools stay out of packs.
 /*
-!/config/
-!/defaultconfigs/
-!/kubejs/
-!/resourcepacks/
-!/mods/
+!config/**
+!defaultconfigs/**
+!kubejs/**
+!resourcepacks/**
+!mods/**
 
 # Keep documentation placeholders and runtime artifacts out of all allowed roots.
 **/README.md

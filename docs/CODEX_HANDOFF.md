@@ -22,6 +22,7 @@
 - 2026-12-23 装备数值与温度升级：13 种被覆盖材料按当前 Neo Tinkers JAR、Mekanism 配置、Ender IO 暗钢及 Eternal Starlight 深银/Unrealium 原装备数值补齐下限，强化黑曜石工具头固定 2500。新增两条可共存、可升到 3 级的 T1 护甲升级，附中英文工匠书页和图标。
 - 2026-12-23 启动错误修复：日志确认 `ColdSweatEvents.registerModifiers` 不能从 `startup_scripts` 注册；已移入 `server_scripts/terra_ascension_temperature_modifier.js`，并删除实例中的旧 startup 脚本。
 - 2026-12-24 交互与温度日志排查：`latest.log` 反复报告装备脚本调用不存在的 `ServerLevel.dimension()`，右键事件异常中断，导致容器和方块交互/放置失败；已改为读取 `level.dimension` 属性，并将转换限定到容器方块且加安全异常处理。日志还记录服务器最多落后 368617 ms（7372 ticks），错误刷屏是可能的加重因素。
+- 2026-12-24 奖励箱转换修复：移除右键方块 + `scheduleInTicks` 后备路径，改为监听 `PlayerContainerEvent.Open` 直接转换存储容器槽位并在下一 tick 复查，同时保留 LootJS 掉落生成时替换；覆盖 Lootr、箱子矿车等非方块容器。待进游戏确认日志出现 `Replaced ... original equipment stack(s) in an opened container`。
 - 2026-12-24 温度效果重写：新日志确认旧 `gatherDefaultModifiers` 回调在调用不可用的 `getUUID()` 后报错。已移除 TempModifier 注册/挂载实现，改为监听 Cold Sweat `temperatureChanged` 并直接改写 BODY 温度；三级升级把与 20°C 的差值压至 25%、6.25%、1.56%。脚本已写入仓库，游戏内效果待本次重启确认。
 - T1 已加入：Neo Tinkers 熔炼/矿石熔炼/浇铸计时脚本与 `terra_ascension_t1` 任务章节。
 - T1 金属兼容已扩展：`terra_ascension_equipment.js` 移除原版与模组工具/武器/护甲配方（木石也改走 Tinkers 模板/部件，Avaritia/Re:Avaritia 除外），补充自定义材料的护甲板/盾牌/弓臂属性并提供宝石镶嵌；行星前缀传统金属矿保留原物品，特殊星空资源保留独立宝石物品。
@@ -31,7 +32,7 @@
 - 未完成核验：全部候选模组文件及依赖；客户端、独立服务端与两人联机。
 - 装备脚本已完成静态编写，但配方匹配范围、Neo Tinkers 部件注册名、原模组装备属性和实际 JEI/游戏内路径仍待验证。
 - NeoForge 21.1.268 是项目固定基线；它有官方元数据，但不是完整模组集的兼容性结论。
-- Packwiz CLI 未安装/未运行，暂无真实导出产物；`index.toml` 已由脚本按当前分发文件重建，具体记录见 [VALIDATION](VALIDATION.md)。
+- Packwiz CLI 已安装到本机忽略目录 `tools/bin/packwiz.exe`，并用真实 `packwiz refresh` 重建了 `index.toml`；尚未做平台导出，具体记录见 [VALIDATION](VALIDATION.md)。
 - 许可证、太空模组、外星实现和终局实现未决定；T0 食物奖励阶梯与怪物曲线已有第一版基线，但仍待游戏平衡测试。
 - 初始化分支为 `chore/project-initialization`；发布状态见 [VALIDATION](VALIDATION.md)。初始化 PR 合并后才从 `main` 建立 `dev`。
 

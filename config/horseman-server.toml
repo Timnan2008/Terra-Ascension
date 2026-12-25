@@ -49,7 +49,7 @@
 	# Default: 256
 	# Range: 16 ~ 256
 	copper_horn_sound_range = 256
-	#Cooldown in ticks for Copper Horn. 
+	#Cooldown in ticks for Copper Horn.
 	#If set to '-1' - will use same cooldown as Goat Horn.
 	# Default: -1
 	# Range: > -1

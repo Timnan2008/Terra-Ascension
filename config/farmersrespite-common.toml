@@ -1,7 +1,7 @@
 # All values can be changed at runtime; use a mod like Configured or similar.
 # Looking for worldgen configuration? In 1.21.1, use a datapack or KubeJS.
 # Override the configured_feature and placed_feature JSONs, or update the crop biome tags.
-# 
+#
 [Kettle]
 	# Should the kettle's GUI include a button to void the liquid stored inside it? Default: true.
 	drainKettleButton = true

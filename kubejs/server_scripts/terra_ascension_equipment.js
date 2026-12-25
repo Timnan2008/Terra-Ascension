@@ -109,6 +109,7 @@ function taTinkersApi() {
       MaterialRegistry: Java.loadClass('slimeknights.tconstruct.library.materials.MaterialRegistry'),
       MaterialId: Java.loadClass('slimeknights.tconstruct.library.materials.definition.MaterialId'),
       ModifierId: Java.loadClass('slimeknights.tconstruct.library.modifiers.ModifierId'),
+      IModifiable: Java.loadClass('slimeknights.tconstruct.library.tools.item.IModifiable'),
       ToolDefinitions: Java.loadClass('slimeknights.tconstruct.tools.ToolDefinitions')
     }
   } catch (error) {
@@ -142,11 +143,12 @@ function taMaterial(api, token) {
 }
 
 function taMaterialNBT(api, material, count) {
-  var materials = []
-  for (var i = 0; i < count; i++) materials.push(material)
-  // Neo Tinkers has two array overloads. Select the IMaterial overload
-  // explicitly so Rhino does not have to choose between them.
-  return api.MaterialNBT['of(slimeknights.tconstruct.library.materials.definition.IMaterial[])'](materials)
+  // MaterialNBT.of has two varargs overloads (IMaterial and MaterialVariant).
+  // The builder's add(IMaterial) is unambiguous and does not depend on Rhino
+  // resolving an explicit array signature.
+  var builder = api.MaterialNBT.builder()
+  for (var i = 0; i < count; i++) builder.add(material)
+  return builder.build()
 }
 
 function taToolSpec(itemId) {
@@ -170,6 +172,8 @@ function taToolSpec(itemId) {
   return ['sword', 'SWORD', 3]
 }
 
+var TA_EQUIPMENT_CREATE_WARNED = Object.create(null)
+
 function taCreateTinkerEquipment(itemId) {
   var api = taTinkersApi()
   if (api === null) return null
@@ -182,9 +186,21 @@ function taCreateTinkerEquipment(itemId) {
     var material = taMaterial(api, taMaterialToken(itemId)) || taMaterial(api, 'iron')
     if (material === null) return null
     var toolItem = Item.getItem(toolId)
+    if (toolItem === null) return null
     // Armor definitions live separately from ordinary tool definitions.
-    // The item supplies the correct definition for both.
-    var tool = api.ToolStack.createTool(toolItem, toolItem.getToolDefinition(), taMaterialNBT(api, material, spec[2]))
+    // Ask the item itself first, then fall back to the IModifiable static
+    // helper, which returns ToolDefinition.EMPTY for non-Tinkers items.
+    var definition = null
+    try {
+      definition = toolItem.getToolDefinition()
+    } catch (error) {
+      definition = null
+    }
+    if (definition === null || definition === undefined) {
+      definition = api.IModifiable.getToolDefinition(toolItem)
+    }
+    if (definition === null || definition === undefined) return null
+    var tool = api.ToolStack.createTool(toolItem, definition, taMaterialNBT(api, material, spec[2]))
 
     var lower = itemId.toLowerCase()
     if (/(starcore|starlit_diamond|malarite|ice_shard|diamond|emerald|amethyst|ruby|sapphire|topaz|peridot|tanzanite|malachite)/.test(lower)) {
@@ -199,7 +215,10 @@ function taCreateTinkerEquipment(itemId) {
     }
     return tool.createStack()
   } catch (error) {
-    console.warn(`[Terra Ascension] Could not create a Tinkers replacement for ${itemId}: ${error}`)
+    if (TA_EQUIPMENT_CREATE_WARNED[itemId] !== true) {
+      TA_EQUIPMENT_CREATE_WARNED[itemId] = true
+      console.warn(`[Terra Ascension] Could not create a Tinkers replacement for ${itemId}: ${error}`)
+    }
     return null
   }
 }
@@ -445,78 +464,119 @@ if (typeof LootJS !== 'undefined') {
     })
   })
 } else {
-  console.warn('[Terra Ascension] LootJS is missing; using the click-time container fallback for chest equipment conversion.')
+  console.warn('[Terra Ascension] LootJS is missing; using the container-open fallback for chest equipment conversion.')
 }
 
 // The current instance does not contain the LootJS jar even though its
-// packwiz metadata exists.  Keep chest conversion functional without making
-// world generation depend on an optional addon: after a player opens any
-// container, inspect its generated contents once and replace legacy equipment
-// with the corresponding Neo Tinkers stack.  This is event-driven, not a
-// per-tick scan, and also covers Lootr containers that expose a Container.
-var TA_CONTAINER_FALLBACK_SCHEDULED = Object.create(null)
-var TA_CONTAINER_FALLBACK_WARNED = false
-var TA_CONTAINER_FALLBACK_LOGGED = false
+// packwiz metadata exists. Keep chest conversion working without LootJS:
+// every time a player opens a storage container menu, inspect its container
+// slots once and replace legacy equipment with Neo Tinkers stacks. The menu
+// is checked again on the next server tick in case loot is rolled after the
+// menu is created. This covers vanilla/modded chests, Lootr and chest
+// minecarts/boats, and is idempotent because Tinkers items are skipped.
+var TA_NON_STORAGE_CONTAINER_TYPES = (function () {
+  var names = [
+    'net.minecraft.world.entity.player.Inventory',
+    'net.minecraft.world.SimpleContainer',
+    'net.minecraft.world.inventory.TransientCraftingContainer',
+    'net.minecraft.world.inventory.ResultContainer',
+    'net.minecraft.world.inventory.MerchantContainer'
+  ]
+  var types = []
+  names.forEach(name => {
+    try {
+      types.push(Java.loadClass(name))
+    } catch (error) {
+      // Class names can differ between minor versions; skip unknown types.
+    }
+  })
+  return types
+})()
 
-function taIsContainer(container) {
-  return container !== null && container !== undefined &&
-    typeof container.getContainerSize === 'function' &&
-    typeof container.getItem === 'function' &&
-    typeof container.setItem === 'function'
+function taIsStorageContainer(container) {
+  if (container === null || container === undefined) return false
+  try {
+    for (var i = 0; i < TA_NON_STORAGE_CONTAINER_TYPES.length; i++) {
+      if (container instanceof TA_NON_STORAGE_CONTAINER_TYPES[i]) return false
+    }
+    return true
+  } catch (error) {
+    return false
+  }
 }
 
-function taConvertContainer(container) {
-  if (!taIsContainer(container)) return 0
+var TA_CONTAINER_CONVERSION_TOTAL = 0
+var TA_CONTAINER_CONVERSION_LOGGED = false
+var TA_CONTAINER_CONVERSION_WARNED = false
+
+function taConvertStorageSlots(menu) {
+  if (menu === null || menu === undefined) return 0
+  var slots
+  try {
+    slots = menu.slots
+  } catch (error) {
+    return 0
+  }
+  if (slots === null || slots === undefined) return 0
+
   var changed = 0
-  for (var i = 0; i < container.getContainerSize(); i++) {
-    var stack = container.getItem(i)
+  for (var i = 0; i < slots.size(); i++) {
+    var slot
+    try {
+      slot = slots.get(i)
+    } catch (error) {
+      continue
+    }
+    if (slot === null || slot === undefined) continue
+    if (!taIsStorageContainer(slot.container)) continue
+
+    var stack = slot.getItem()
     var itemId = taStackId(stack)
     if (!taIsOriginalEquipmentId(itemId)) continue
     var replacement = taCreateTinkerEquipment(itemId)
     if (replacement === null) continue
     replacement.setCount(stack.getCount())
-    container.setItem(i, replacement)
+    slot.set(replacement)
     changed++
   }
   if (changed > 0) {
-    container.setChanged()
-    if (!TA_CONTAINER_FALLBACK_LOGGED) {
-      TA_CONTAINER_FALLBACK_LOGGED = true
-      console.info('[Terra Ascension] Replaced ' + changed + ' original equipment stack(s) in an opened container with Neo Tinkers equipment.')
+    TA_CONTAINER_CONVERSION_TOTAL += changed
+    if (!TA_CONTAINER_CONVERSION_LOGGED) {
+      TA_CONTAINER_CONVERSION_LOGGED = true
+      console.info(`[Terra Ascension] Replaced ${changed} original equipment stack(s) in an opened container with Neo Tinkers equipment.`)
     }
   }
   return changed
 }
 
-NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock', event => {
-  try {
-    var level = event.getLevel()
-    if (level === null || level.isClientSide()) return
-    var pos = event.getPos()
-    var blockEntity = level.getBlockEntity(pos)
-    if (!taIsContainer(blockEntity)) return
+var TA_PENDING_CONTAINER_MENUS = []
 
-    // ServerLevel.dimension is a ResourceKey property in NeoForge 1.21.1.
-    var key = String(level.dimension) + ':' + String(pos)
-    if (TA_CONTAINER_FALLBACK_SCHEDULED[key] === true) return
-    TA_CONTAINER_FALLBACK_SCHEDULED[key] = true
-    event.getEntity().getServer().scheduleInTicks(2, () => {
-      try {
-        taConvertContainer(level.getBlockEntity(pos))
-      } catch (error) {
-        if (!TA_CONTAINER_FALLBACK_WARNED) {
-          TA_CONTAINER_FALLBACK_WARNED = true
-          console.warn('[Terra Ascension] Container equipment conversion failed safely: ' + error)
-        }
-      } finally {
-        delete TA_CONTAINER_FALLBACK_SCHEDULED[key]
-      }
-    })
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainerEvent$Open', event => {
+  try {
+    var menu = event.getContainer()
+    if (menu === null) return
+    taConvertStorageSlots(menu)
+    TA_PENDING_CONTAINER_MENUS.push(menu)
   } catch (error) {
-    // Never let this optional conversion interrupt normal block interaction.
-    if (!TA_CONTAINER_FALLBACK_WARNED) {
-      TA_CONTAINER_FALLBACK_WARNED = true
-      console.warn('[Terra Ascension] Container fallback could not be scheduled safely: ' + error)
+    if (!TA_CONTAINER_CONVERSION_WARNED) {
+      TA_CONTAINER_CONVERSION_WARNED = true
+      console.warn('[Terra Ascension] Container equipment conversion failed safely on open: ' + error)
+    }
+  }
+})
+
+ServerEvents.tick(event => {
+  if (TA_PENDING_CONTAINER_MENUS.length === 0) return
+  var pending = TA_PENDING_CONTAINER_MENUS
+  TA_PENDING_CONTAINER_MENUS = []
+  for (var i = 0; i < pending.length; i++) {
+    try {
+      taConvertStorageSlots(pending[i])
+    } catch (error) {
+      if (!TA_CONTAINER_CONVERSION_WARNED) {
+        TA_CONTAINER_CONVERSION_WARNED = true
+        console.warn('[Terra Ascension] Container equipment conversion failed safely on next tick: ' + error)
+      }
     }
   }
 })

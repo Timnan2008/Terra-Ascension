@@ -64,7 +64,7 @@
 4. 用钻石、绿宝石、紫水晶和模组宝石对可修改工具执行镶嵌，确认使用的是 Tinkers 钻石词条，不能重复添加第二级。
 5. 用 JEI 检查 Tinkers 木石模板/部件路线、盔甲架等非装备功能配方仍在；对外太空和地牢模组装备分别记录原始属性与 Tinkers 替代品属性差异。
    同时翻工匠书，确认暗钢、导电合金、强化黑曜石等每种材料只出现一条，并核对强化黑曜石仍使用 `tconstruct:refined_obsidian` 的高强度属性。
-6. 在原版地牢、Lootr 箱和外太空/地牢模组结构箱中生成或打开含有原始装备的箱子，确认掉落的是 Tinkers 工具/护甲；Avaritia 装备必须保持原样。
+6. 在原版地牢、下界要塞/废弃传送门、村庄、Lootr 箱、箱子矿车和外太空/地牢模组结构箱中生成或打开含有原始装备的箱子，确认打开后看到的是 Tinkers 工具/护甲；Avaritia 装备必须保持原样。日志中应出现 `[Terra Ascension] Replaced ... original equipment stack(s) in an opened container`，若出现 `Could not create a Tinkers replacement` 或 `Container equipment conversion failed safely` 需记录并排查。
 7. 召唤携带原始武器或护甲的原版/模组怪物，确认生成后装备已替换、Tinkers 材料属性生效，并确认已替换的 Tinkers 装备不会在区块重载时重复转换。
 
 ## 材料数值与温度升级验收

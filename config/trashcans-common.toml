@@ -5,4 +5,3 @@ retrieveDeletedItems = true
 # Can radioactive fluids from Mekanism be voided?
 # Allowed values: true, false - Default: false
 allowVoidingNuclearWaste = false
-
