@@ -1994,11 +1994,11 @@ hash = "943f83753f8dababb83c7a9fd6c06d8512dbabcc069679564eaf9903b5c1072c"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/lang/en_us.json"
-hash = "688faabfccae3dd844f00a4cbfdca473ab7492fa23246a1e1e4769acdae4bc88"
+hash = "e32d19a2f5c2096ef96a11ac2be57611bee2a0511edfe9cf36fc5c163d9fefb2"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/lang/zh_cn.json"
-hash = "2a93ecfb417ddaaa064aa8aab161daaae43b649e96472cb827e986b83aea6c30"
+hash = "073ef8655f1c6ba7443f395edcc512621428f9985d2de47558e7074e2c8f9994"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/textures/gui/modifiers/armor/cold_insulation.png"
@@ -2035,6 +2035,10 @@ hash = "3df46f0add819bf2602642215b5c62f0581ffdaaf97e77c80a8c4d966e05adcf"
 [[files]]
 file = "kubejs/client_scripts/terra_ascension_disabled_equipment_tooltips.js"
 hash = "98aca43e9a3dba6e09787a224137bf009e4925ccffbbb07a644c169c5847a0cb"
+
+[[files]]
+file = "kubejs/client_scripts/terra_ascension_temperature_tooltip.js"
+hash = "c74e53966905726b07933bf2bc0bcdfbf443b6d3a644812e9a6c824a37bdf3e4"
 
 [[files]]
 file = "kubejs/config/client.json"
@@ -2402,7 +2406,7 @@ hash = "373df3451ac67b0f49c3b077b8a1f1877cd35742f51a1d0041430d00a739ba26"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_temperature_modifier.js"
-hash = "b9d8c94468eb2a2a339ac407b2d3f95d347fef64d31c2627283c22fe385da5b9"
+hash = "39611e4ce39cd8b54c02b1af4be1b6a1c4b3784f4079a88cc5da5cbdec68c15b"
 
 [[files]]
 file = "kubejs/startup_scripts/main.js"

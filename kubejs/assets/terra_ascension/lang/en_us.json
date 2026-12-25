@@ -1,8 +1,10 @@
 {
   "modifier.terra_ascension.cold_insulation": "Warm Lining",
   "modifier.terra_ascension.cold_insulation.flavor": "Wool traps warmth close to the body.",
-  "modifier.terra_ascension.cold_insulation.description": "Slows freezing and reduces damage from cold temperatures while worn.",
+  "modifier.terra_ascension.cold_insulation.description": "Pulls body temperature below 20 C toward 20 C while worn; each level removes 75% of the remaining gap.",
   "modifier.terra_ascension.heat_insulation": "Cool Lining",
   "modifier.terra_ascension.heat_insulation.flavor": "Damp clay draws away some heat.",
-  "modifier.terra_ascension.heat_insulation.description": "Slows overheating and reduces damage from hot temperatures while worn."
+  "modifier.terra_ascension.heat_insulation.description": "Pulls body temperature above 20 C toward 20 C while worn; each level removes 75% of the remaining gap.",
+  "tooltip.terra_ascension.heat_insulation": "Heat resistance (single-item body temperature pull): %s",
+  "tooltip.terra_ascension.cold_insulation": "Cold resistance (single-item body temperature pull): %s"
 }
