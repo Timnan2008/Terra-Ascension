@@ -25,6 +25,7 @@
 - 2026-12-24 奖励箱转换修复：移除右键方块 + `scheduleInTicks` 后备路径，改为监听 `PlayerContainerEvent.Open` 直接转换存储容器槽位并在下一 tick 复查，同时保留 LootJS 掉落生成时替换；覆盖 Lootr、箱子矿车等非方块容器。待进游戏确认日志出现 `Replaced ... original equipment stack(s) in an opened container`。
 - 2026-12-25 村民交易转换：监听 `PlayerInteractEvent.EntityInteract` 在交易开始前重建村民/流浪商人的 `MerchantOffer`（`result` 在 1.21.1 为 final），把原版剑/斧/镐/锹/弩/弓/护甲报价替换为对应 Neo Tinkers 装备，保留价格、次数、经验和折扣；同时在 `PlayerContainerEvent.Open` 对交易菜单复查。旧存档已生成村民与游戏内实际交易结果待测试。
 - 2026-12-25 装备诊断日志：`terra_ascension_equipment.js` 增加 `[Terra Ascension][debug]` 日志与 `TA_DEBUG` 开关，记录 LootJS 状态、装备识别数量、每件物品的转换/失败原因、容器与村民交易替换明细、以及疑似装备但未被识别列表收录的物品 ID。排查时先在 `latest.log` 中筛选 `[Terra Ascension][debug]`。
+- 2026-12-26 箱子原版装备残留修复：KubeJS 7 的 `Ingredient` 无 `getItemIds()`，导致 `TA_TAGGED_EQUIPMENT` 为空，已改用 `getItems()`；容器槽位判断改为 `instanceof` 排除玩家背包/合成/交易容器，并新增每 5 tick 扫描在线玩家 `containerMenu` 的兜底路径；物品查询改用 `BuiltInRegistries.ITEM`，材料列表用 `MaterialVariant` 构造。待重启后确认日志出现 `Menu opened` 与 `Container ... converted`。
 - 2026-12-25 温度事件诊断：运行日志确认 `temperatureChanged` 实际传入 `trait=world`，而前一版只接受 `body`，所以稳定跳过了每次事件；现改为回拉 WORLD 温度输入，并加入限频事件、trait、装备槽/等级与 setter 回读日志。需重启后查看 `[TA Thermal Debug] APPLIED` 验证实际写回。
 - T1 已加入：Neo Tinkers 熔炼/矿石熔炼/浇铸计时脚本与 `terra_ascension_t1` 任务章节。
 - T1 金属兼容已扩展：`terra_ascension_equipment.js` 移除原版与模组工具/武器/护甲配方（木石也改走 Tinkers 模板/部件，Avaritia/Re:Avaritia 除外），补充自定义材料的护甲板/盾牌/弓臂属性并提供宝石镶嵌；行星前缀传统金属矿保留原物品，特殊星空资源保留独立宝石物品。
