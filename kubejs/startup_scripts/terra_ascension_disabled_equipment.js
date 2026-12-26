@@ -9,13 +9,41 @@ var taEquipmentBaseTypes = [
 var taEquipmentBlockItem = Java.loadClass('net.minecraft.world.item.BlockItem')
 var taEquipmentName = /(?:^|_)(?:sword|axe|pickaxe|shovel|hoe|dagger|knife|mace|hammer|spear|javelin|staff|wand|bow|crossbow|trident|scythe|katana|rapier|cleaver|chakram|glaive|halberd|flail|gun|blaster|rifle|drill|chainsaw|excavator|paxel|multitool|saw|helmet|chestplate|leggings|boots|greaves|cuirass|spacesuit|shield|armor|armour)(?:$|_)/
 var taEquipmentExempt = /^(?:tconstruct|terra_ascension|avaritia|reavaritia|ultimate_avaritia|ultimateavaritia|ultimateavaritiaadditions):/
+// Explicit pre-Infinity armor, rare vanilla weapons and selected firearms/ammunition whitelist.
+global.taRestoredEquipmentIds = [
+  'minecraft:trident', 'minecraft:mace', 'minecraft:elytra',
+  'advanced_ae:quantum_helmet', 'advanced_ae:quantum_chestplate',
+  'advanced_ae:quantum_leggings', 'advanced_ae:quantum_boots',
+  'ae2:matter_cannon', 'ae2:matter_ball',
+  'immersiveengineering:revolver', 'immersiveengineering:railgun',
+  'immersiveengineering:bullet_armor_piercing', 'immersiveengineering:bullet_buckshot',
+  'immersiveengineering:bullet_casull', 'immersiveengineering:bullet_dragons_breath',
+  'immersiveengineering:bullet_firework', 'immersiveengineering:bullet_flare',
+  'immersiveengineering:bullet_he', 'immersiveengineering:bullet_homing',
+  'immersiveengineering:bullet_potion', 'immersiveengineering:bullet_silver',
+  'immersiveengineering:bullet_wolfpack',
+  'pneumaticcraft:minigun', 'pneumaticcraft:gun_ammo',
+  'pneumaticcraft:gun_ammo_ap', 'pneumaticcraft:gun_ammo_explosive',
+  'pneumaticcraft:gun_ammo_freezing', 'pneumaticcraft:gun_ammo_incendiary',
+  'pneumaticcraft:gun_ammo_weighted'
+]
+// Farmer's Delight knives are converted to the Neo Tinkers dagger tool.
+global.taTinkersDaggerSourceIds = [
+  'farmersdelight:flint_knife', 'farmersdelight:iron_knife',
+  'farmersdelight:golden_knife', 'farmersdelight:diamond_knife',
+  'farmersdelight:netherite_knife'
+]
+var taEquipmentTinkersDaggerLookup = Object.create(null)
+global.taTinkersDaggerSourceIds.forEach(id => { taEquipmentTinkersDaggerLookup[id] = true })
+var taEquipmentRestoredLookup = Object.create(null)
+global.taRestoredEquipmentIds.forEach(id => { taEquipmentRestoredLookup[id] = true })
 var taEquipmentDisabledLookup = Object.create(null)
 
 global.taDisabledEquipmentIds = []
 global.taIsDisabledEquipmentStack = stack => {
   if (stack === null || stack === undefined || stack.isEmpty()) return false
   var id = String(taEquipmentRegistry.getKey(stack.getItem()))
-  if (taEquipmentExempt.test(id) || id === 'minecraft:barrier' || id === 'minecraft:armor_stand') return false
+  if (taEquipmentExempt.test(id) || taEquipmentRestoredLookup[id] === true || id === 'minecraft:barrier' || id === 'minecraft:armor_stand') return false
   // This runs during JEI's item scan. Avoid Java overload resolution and tag
   // lookups for every stack; the registry scan below builds the lookup once.
   return taEquipmentDisabledLookup[id] === true
@@ -26,12 +54,13 @@ ItemEvents.modification(event => {
   var keys = taEquipmentRegistry.keySet().toArray()
   for (var i = 0; i < keys.length; i++) {
     var id = String(keys[i])
-    if (taEquipmentExempt.test(id)) continue
+    if (taEquipmentExempt.test(id) || taEquipmentRestoredLookup[id] === true) continue
     var item = taEquipmentRegistry.get(keys[i])
     if (item instanceof taEquipmentBlockItem) continue
     try {
       var stack = item.getDefaultInstance()
-      var matches = stack.has(taEquipmentComponents.TOOL) ||
+      var matches = taEquipmentTinkersDaggerLookup[id] === true ||
+        stack.has(taEquipmentComponents.TOOL) ||
         taEquipmentBaseTypes.some(type => item instanceof type) ||
         (stack.isDamageableItem() && taEquipmentName.test(id.substring(id.indexOf(':') + 1)))
       if (!matches) {
@@ -55,6 +84,20 @@ ItemEvents.modification(event => {
     }
   }
   global.taDisabledEquipmentIds = ids
+  var restoredFound = []
+  var restoredMissing = []
+  global.taRestoredEquipmentIds.forEach(id => {
+    try {
+      if (Item.exists(id)) restoredFound.push(id)
+      else restoredMissing.push(id)
+    } catch (error) {
+      restoredMissing.push(id + ' (lookup error: ' + error + ')')
+    }
+  })
+  console.info('[Terra Ascension] Restored gear/ammo registry check: found ' + restoredFound.length + '/' + global.taRestoredEquipmentIds.length + ' IDs: ' + restoredFound.join(', '))
+  if (restoredMissing.length > 0) console.warn('[Terra Ascension] Restored gear/ammo IDs not found: ' + restoredMissing.join(', '))
+  var daggerSourcesFound = global.taTinkersDaggerSourceIds.filter(id => Item.exists(id))
+  console.info('[Terra Ascension] Farmer\'s Delight knives routed to Neo Tinkers dagger: ' + daggerSourcesFound.join(', '))
   if (ids.length === 0) return
   event.modify(ids, item => {
     // No attack, mining, armor or movement attribute bonuses.

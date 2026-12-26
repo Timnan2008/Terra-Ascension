@@ -2,7 +2,7 @@
 // Metal tools, weapons and armor must be made through Neo Tinkers parts and
 // casting. Wood and stone also use Tinkers templates/parts; original equipment
 // recipes, chest loot and mob starting equipment are converted, except for
-// equipment from Avaritia/Re:Avaritia.
+// Avaritia/Re:Avaritia and the explicit quantum/firearm progression whitelist.
 
 var TA_GEM_FALLBACKS = [
   'minecraft:diamond',
@@ -89,6 +89,10 @@ var TA_TINKERS_API = undefined
 var TA_TAGGED_EQUIPMENT = Object.create(null)
 var TA_DISABLED_EQUIPMENT = Object.create(null)
 ;(global.taDisabledEquipmentIds || []).forEach(id => { TA_DISABLED_EQUIPMENT[id] = true })
+var TA_RESTORED_EQUIPMENT = Object.create(null)
+;(global.taRestoredEquipmentIds || []).forEach(id => { TA_RESTORED_EQUIPMENT[id] = true })
+var TA_TINKERS_DAGGER_SOURCE_IDS = Object.create(null)
+;(global.taTinkersDaggerSourceIds || []).forEach(id => { TA_TINKERS_DAGGER_SOURCE_IDS[id] = true })
 
 // Set TA_DEBUG to false to silence diagnostic lines. All debug lines use the
 // "[Terra Ascension][debug]" prefix so they can be filtered quickly in logs.
@@ -141,8 +145,13 @@ function taIsAvaritiaId(itemId) {
 
 function taIsOriginalEquipmentId(itemId) {
   if (typeof itemId !== 'string' || itemId.indexOf(':') === -1 || taIsAvaritiaId(itemId)) return false
+  if (TA_RESTORED_EQUIPMENT[itemId] === true) return false
   if (/^(?:tconstruct|terra_ascension):/i.test(itemId)) return false
   return TA_TAGGED_EQUIPMENT[itemId] === true || TA_DISABLED_EQUIPMENT[itemId] === true
+}
+
+function taIsRestoredEquipmentId(itemId) {
+  return typeof itemId === 'string' && TA_RESTORED_EQUIPMENT[itemId] === true
 }
 
 function taTinkersApi() {
@@ -198,6 +207,7 @@ function taMaterialNBT(api, material, count) {
 
 function taToolSpec(itemId) {
   var path = itemId.substring(itemId.indexOf(':') + 1).toLowerCase()
+  if (TA_TINKERS_DAGGER_SOURCE_IDS[itemId] === true) return ['dagger', 'DAGGER', 2]
   if (/(helmet|headgear|mask)$/.test(path) || path.indexOf('_helmet') !== -1) return ['plate_helmet', 'PLATE_HELMET', 2]
   if (/(chestplate|cuirass|chest_armor|chest_armour)$/.test(path) || path.indexOf('_chestplate') !== -1) return ['plate_chestplate', 'PLATE_CHESTPLATE', 2]
   if (/(leggings|greaves)$/.test(path) || path.indexOf('_leggings') !== -1) return ['plate_leggings', 'PLATE_LEGGINGS', 2]
@@ -329,6 +339,7 @@ function taRecipeJsonMatches(json, predicate) {
 function taRemoveRecipesByResult(event, predicate) {
   var started = Date.now()
   var removed = 0
+  var preserved = 0
   event.forEachRecipe('*', recipe => {
     var rawJson = recipe.json || recipe.originalJson
     if (rawJson === null || rawJson === undefined) return
@@ -339,12 +350,16 @@ function taRemoveRecipesByResult(event, predicate) {
       console.warn('[Terra Ascension] Could not inspect recipe ' + recipe.getId() + ': ' + error)
       return
     }
+    if (taRecipeJsonMatches(json, taIsRestoredEquipmentId)) {
+      preserved++
+      return
+    }
     if (taRecipeJsonMatches(json, predicate)) {
       recipe.remove()
       removed++
     }
   })
-  console.info(`[Terra Ascension] Checked recipe outputs in ${Date.now() - started} ms; removed ${removed}.`)
+  console.info(`[Terra Ascension] Checked recipe outputs in ${Date.now() - started} ms; removed ${removed}, preserved ${preserved} restored equipment/ammo recipes.`)
   return removed
 }
 
@@ -364,8 +379,11 @@ ServerEvents.recipes(event => {
       TA_TAGGED_EQUIPMENT[id] = true
     })
   })
+  ;(global.taTinkersDaggerSourceIds || []).forEach(id => {
+    if (Item.exists(id)) TA_TAGGED_EQUIPMENT[id] = true
+  })
   var removed = taRemoveRecipesByResult(event, taIsOriginalEquipmentId)
-  console.info(`[Terra Ascension] Removed ${removed} original non-Avaritia equipment recipes; use Neo Tinkers templates, parts and casting.`)
+  console.info(`[Terra Ascension] Removed ${removed} original equipment recipes; quantum armor, selected firearms and ammunition recipes are preserved.`)
   taDebugInfo(`Equipment lists: tagged=${Object.keys(TA_TAGGED_EQUIPMENT).length}, disabled=${Object.keys(TA_DISABLED_EQUIPMENT).length}, removedRecipes=${removed}`)
 
   // Every registered gem is an inlay ingredient. The existing Tinkers diamond
