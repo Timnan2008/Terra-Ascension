@@ -17,7 +17,7 @@
 - 固定平台：Minecraft 1.21.1、NeoForge、Java 21。
 - 已准备：文档、目录说明、协作模板、仓库检查、Packwiz 元数据和 T0–T2 第一版实现。
 - T0 已加入：`defaultconfigs/solcarrot-server.toml`、主世界重生点/怪物基线 KubeJS 脚本，以及 `config/ftbquests/quests/` 的原始生存任务章节。T0 脚本包含一次性的旧玩家 10 HP 基线迁移；迁移后由 SOL Carrot 接管食物生命成长。
-- 2026-12-23 性能排查：旧装备脚本的 `ItemStack.is(TagKey)` Rhino 重载歧义导致 JEI/创造背包持续报错和超大日志；已改为启动期生成的装备 ID 查询。T0 出生搜索改为先从种子的群系生成器采样温和陆地候选，最多对三个候选求地表；运行效果仍需新世界实测。配方输出扫描已加入耗时日志。
+- 2026-12-23 性能排查：旧装备脚本的 `ItemStack.is(TagKey)` Rhino 重载歧义导致 JEI/创造背包持续报错和超大日志；已改为启动期生成的装备 ID 查询。T0 出生搜索现在使用由测试包地形模组群系 JSON 整理出的固定常温白名单，雪地/冰原等不在名单内；最多对三个候选求地表，并对旧存档不合格出生点执行迁移。运行效果仍需新世界与旧存档实测；配方输出扫描已加入耗时日志。
 - 材料命名空间清理：仓库中旧的 `kubejs/data/terra_ascension/tinkering/materials/` 与 `kubejs/data/tconstruct/tinkering/materials/` 有 53 个同名 JSON；已保留完整且数值更新的 `tconstruct:` 材料，删除旧材料数据。原 `terra_ascension` 语言文件改用于新温度升级。已有工具若保存了 `terra_ascension:` 材料 ID，需要单独验证旧存档迁移。
 - 2026-12-23 装备数值与温度升级：13 种被覆盖材料按当前 Neo Tinkers JAR、Mekanism 配置、Ender IO 暗钢及 Eternal Starlight 深银/Unrealium 原装备数值补齐下限，强化黑曜石工具头固定 2500。新增两条可共存、可升到 3 级的 T1 护甲升级，附中英文工匠书页和图标。
 - 2026-12-23 启动错误修复：日志确认 `ColdSweatEvents.registerModifiers` 不能从 `startup_scripts` 注册；已移入 `server_scripts/terra_ascension_temperature_modifier.js`，并删除实例中的旧 startup 脚本。

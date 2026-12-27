@@ -7,31 +7,76 @@
 
 const TA_T0_PLAYER_BASE_HEALTH = 10.0
 
-const TA_T0_HEIGHTMAP = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap')
+// Spawn selection is intentionally allowlist-based. These IDs were checked
+// against the biome JSON shipped by the terrain mods in the Terra Ascension
+// 1.21.1 test pack. Do not replace this with a runtime registry scan: the
+// whitelist makes snowy, frozen, oceanic and hot biomes fail closed.
+const TA_T0_SPAWN_DEBUG = true
+const TA_T0_TEMPERATE_BIOMES = [
+  // Vanilla IDs used by vanilla generation and Terralith overlays.
+  'minecraft:plains',
+  'minecraft:sunflower_plains',
+  'minecraft:forest',
+  'minecraft:flower_forest',
+  'minecraft:dark_forest',
 
-const TA_T0_EXTREME_BIOME_PARTS = [
-  'desert',
-  'badlands',
-  'savanna',
-  'jungle',
-  'mangrove',
-  'swamp',
-  'ocean',
-  'river',
-  'beach',
-  'snow',
-  'ice',
-  'frozen',
-  'cold',
-  'tundra',
-  'glacier',
-  'volcano',
-  'nether',
-  'end',
-  'marsh',
-  'bog',
-  'bayou'
+  // Biomes O' Plenty.
+  'biomesoplenty:jacaranda_glade',
+  'biomesoplenty:lavender_field',
+  'biomesoplenty:mediterranean_forest',
+  'biomesoplenty:mystic_grove',
+  'biomesoplenty:orchard',
+  'biomesoplenty:pasture',
+  'biomesoplenty:prairie',
+  'biomesoplenty:redwood_forest',
+  'biomesoplenty:woodland',
+
+  // Oh The Biomes We've Gone.
+  'biomeswevegone:allium_shrubland',
+  'biomeswevegone:amaranth_grassland',
+  'biomeswevegone:coconino_meadow',
+  'biomeswevegone:ebony_woods',
+  'biomeswevegone:enchanted_tangle',
+  'biomeswevegone:forgotten_forest',
+  'biomeswevegone:orchard',
+  'biomeswevegone:overgrowth_woodlands',
+  'biomeswevegone:rose_fields',
+  'biomeswevegone:sakura_grove',
+  'biomeswevegone:temperate_grove',
+
+  // Regions Unexplored.
+  'regions_unexplored:barley_fields',
+  'regions_unexplored:deciduous_forest',
+  'regions_unexplored:grassland',
+  'regions_unexplored:old_growth_forest',
+  'regions_unexplored:orchard',
+  'regions_unexplored:poppy_fields',
+  'regions_unexplored:prairie',
+  'regions_unexplored:temperate_grove',
+
+  // Terralith-specific temperate valleys and forests.
+  'terralith:blooming_valley',
+  'terralith:lavender_forest',
+  'terralith:lavender_valley',
+  'terralith:moonlight_grove',
+  'terralith:moonlight_valley',
+  'terralith:sakura_grove',
+  'terralith:sakura_valley'
 ]
+
+const TA_T0_TEMPERATE_BIOME_LOOKUP = Object.create(null)
+for (var taT0AllowedBiomeId of TA_T0_TEMPERATE_BIOMES) {
+  TA_T0_TEMPERATE_BIOME_LOOKUP[taT0AllowedBiomeId] = true
+}
+
+const TA_T0_SPAWN_DEBUG_SEEN = Object.create(null)
+function taT0Debug(key, message) {
+  if (!TA_T0_SPAWN_DEBUG || TA_T0_SPAWN_DEBUG_SEEN[key] === true) return
+  TA_T0_SPAWN_DEBUG_SEEN[key] = true
+  console.info(`[Terra Ascension][spawn-debug] ${message}`)
+}
+
+const TA_T0_HEIGHTMAP = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap')
 
 // Fixed T0 values are deliberately modest. Equipment modifiers are preserved,
 // so an armed mob remains more dangerous than an unarmed one.
@@ -58,20 +103,56 @@ function taT0IsOverworld(level) {
   return level && String(level.dimension) === 'minecraft:overworld'
 }
 
+function taT0BiomeId(holder) {
+  if (holder === null || holder === undefined) return null
+  try {
+    var key = holder.unwrapKey().orElse(null)
+    if (key === null) return null
+    try {
+      return String(key.location())
+    } catch (ignored) {
+      var text = String(key)
+      var match = text.match(/\/\s*([a-z0-9_.-]+:[a-z0-9_./-]+)\]?$/i)
+      if (match) return match[1]
+      return text
+    }
+  } catch (error) {
+    return null
+  }
+}
+
+function taT0ClimateText(biome) {
+  try {
+    var climate = biome.getModifiedClimateSettings()
+    return `temperature=${climate.temperature()}, downfall=${climate.downfall()}, precipitation=${biome.hasPrecipitation()}`
+  } catch (error) {
+    return `climate=unavailable:${error}`
+  }
+}
+
 function taT0IsMildBiome(holder) {
   if (holder === null || holder === undefined) return false
+  var biomeId = taT0BiomeId(holder)
   var biome = holder.value()
-  var climate = biome.getModifiedClimateSettings()
-  var temperature = climate.temperature()
-  if (temperature < 0.5 || temperature > 0.95 ||
-      !biome.hasPrecipitation() || climate.downfall() < 0.25) return false
-
-  var biomeKey = holder.unwrapKey().orElse(null)
-  if (biomeKey === null) return false
-  var biomeWords = String(biomeKey).toLowerCase().split(/[^a-z0-9]+/)
-  for (var part of TA_T0_EXTREME_BIOME_PARTS) {
-    if (biomeWords.indexOf(part) !== -1) return false
+  if (biomeId === null) {
+    taT0Debug('reject:unknown-id', `REJECT biome with no readable registry ID; ${taT0ClimateText(biome)}`)
+    return false
   }
+  if (TA_T0_TEMPERATE_BIOME_LOOKUP[biomeId] !== true) {
+    taT0Debug(`reject:${biomeId}`, `REJECT biome=${biomeId} reason=not-in-fixed-temperate-array; ${taT0ClimateText(biome)}`)
+    return false
+  }
+
+  var climate = biome.getModifiedClimateSettings()
+  var temperature = Number(climate.temperature())
+  var downfall = Number(climate.downfall())
+  if (temperature < 0.65 || temperature > 0.85 ||
+      !biome.hasPrecipitation() || downfall < 0.25) {
+    taT0Debug(`reject-climate:${biomeId}`, `REJECT biome=${biomeId} reason=climate-check; ${taT0ClimateText(biome)}`)
+    return false
+  }
+
+  taT0Debug(`accept:${biomeId}`, `ACCEPT biome=${biomeId}; ${taT0ClimateText(biome)}`)
   return true
 }
 
@@ -85,9 +166,24 @@ function taT0CanStand(level, surface) {
     level.isEmptyBlock(head)
 }
 
+function taT0SpawnIsApproved(level, spawn) {
+  if (spawn === null || spawn === undefined) return false
+  try {
+    var standable = taT0CanStand(level, spawn)
+    var biome = level.getBiome(spawn)
+    var approvedBiome = taT0IsMildBiome(biome)
+    taT0Debug('existing-spawn-check', `EXISTING_SPAWN pos=${spawn.x},${spawn.y},${spawn.z} standable=${standable} approvedBiome=${approvedBiome} biome=${taT0BiomeId(biome)}`)
+    return standable && approvedBiome
+  } catch (error) {
+    taT0Debug('existing-spawn-error', `EXISTING_SPAWN_CHECK failed: ${error}`)
+    return false
+  }
+}
+
 function taT0FindMildSpawn(level) {
   var origin = level.sharedSpawnPos
   var started = Date.now()
+  taT0Debug('search-start', `START origin=${origin.x},${origin.z}; fixedTemperateBiomes=${TA_T0_TEMPERATE_BIOMES.length}; debug=${TA_T0_SPAWN_DEBUG}`)
   var biomeSource
   var sampler
   try {
@@ -118,10 +214,11 @@ function taT0FindMildSpawn(level) {
       var z = origin.z + offset[1]
       var biome = biomeSource.getNoiseBiome(Math.floor(x / 4), 20, Math.floor(z / 4), sampler)
       if (taT0IsMildBiome(biome)) {
-        var biomeId = String(biome.unwrapKey().orElse(null))
+        var biomeId = taT0BiomeId(biome)
         if (seenBiomes[biomeId] !== true) {
           seenBiomes[biomeId] = true
           candidates.push({ pos: new BlockPos(x, 0, z), biomeId: biomeId })
+          taT0Debug(`candidate:${biomeId}`, `CANDIDATE biome=${biomeId} at sample=${x},${z}`)
         }
       }
       if (candidates.length === 8) break
@@ -133,6 +230,7 @@ function taT0FindMildSpawn(level) {
 
   // Pick among distinct nearby temperate biomes using the world seed, then
   // generate surface terrain for at most three candidates.
+  taT0Debug('search-candidates', `FOUND candidates=${candidates.length}; ids=${candidates.map(candidate => candidate.biomeId).join(',')}`)
   var seed = String(level.getSeed())
   var choice = 0
   for (var i = 0; i < seed.length; i++) choice = (choice * 31 + seed.charCodeAt(i)) >>> 0
@@ -141,7 +239,12 @@ function taT0FindMildSpawn(level) {
     var probe = candidate.pos
     try {
       var surface = level.getHeightmapPos(TA_T0_HEIGHTMAP.Types.MOTION_BLOCKING_NO_LEAVES, probe)
-      if (taT0CanStand(level, surface) && taT0IsMildBiome(level.getBiome(surface))) {
+      var standable = taT0CanStand(level, surface)
+      var surfaceBiome = level.getBiome(surface)
+      var surfaceBiomeId = taT0BiomeId(surfaceBiome)
+      var surfaceMild = taT0IsMildBiome(surfaceBiome)
+      taT0Debug(`probe:${attempt}:${probe.x}:${probe.z}`, `PROBE attempt=${attempt} candidate=${candidate.biomeId} sample=${probe.x},${probe.z} surface=${surface.x},${surface.y},${surface.z} surfaceBiome=${surfaceBiomeId} standable=${standable} whitelistClimate=${surfaceMild}`)
+      if (standable && surfaceMild) {
         console.info(`[Terra Ascension] T0 temperate spawn selected from ${candidate.biomeId} in ${Date.now() - started} ms.`)
         return new BlockPos(surface.x, surface.y + 1, surface.z)
       }
@@ -150,7 +253,8 @@ function taT0FindMildSpawn(level) {
     }
   }
 
-  console.info(`[Terra Ascension] T0 seed biome search found ${candidates.length} biome types in ${Date.now() - started} ms.`)
+  console.info(`[Terra Ascension] T0 seed biome search found ${candidates.length} fixed-whitelist biome types in ${Date.now() - started} ms.`)
+  taT0Debug('search-fallback', `FALLBACK no usable surface after ${Math.min(3, candidates.length)} probes; candidates=${candidates.map(candidate => candidate.biomeId).join(',') || 'none'}`)
   return null
 }
 
@@ -159,14 +263,23 @@ function taT0FindMildSpawn(level) {
 LevelEvents.loaded('minecraft:overworld', event => {
   const level = event.level
   const data = level.persistentData
-  if (data.getBoolean('terraAscensionT0SpawnInitialized')) return
+  if (data.getBoolean('terraAscensionT0SpawnInitialized')) {
+    if (taT0SpawnIsApproved(level, level.sharedSpawnPos)) {
+      taT0Debug('already-initialized', 'SKIP spawn search because the existing spawn is already in the fixed temperate whitelist.')
+      return
+    }
+    console.warn('[Terra Ascension] Existing T0 spawn is outside the fixed temperate whitelist; searching for a replacement.')
+    taT0Debug('migrate-invalid-spawn', 'MIGRATE existing spawn because it is not a standable fixed-whitelist temperate biome.')
+  }
 
   const spawn = taT0FindMildSpawn(level)
   if (spawn) {
     level.setDefaultSpawnPos(spawn, 0.0)
     console.info(`[Terra Ascension] T0 spawn selected at ${spawn.x}, ${spawn.y}, ${spawn.z}.`)
+    taT0Debug('selected', `SELECTED finalSpawn=${spawn.x},${spawn.y},${spawn.z}`)
   } else {
     console.warn('[Terra Ascension] No mild biome found near the existing spawn; keeping the vanilla spawn.')
+    taT0Debug('vanilla-fallback', 'FALLBACK keeping vanilla spawn because no fixed-whitelist surface was usable.')
   }
 
   data.putBoolean('terraAscensionT0SpawnInitialized', true)

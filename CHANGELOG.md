@@ -26,6 +26,8 @@
 
 ### Added
 
+- T0 出生点改为固定常温群系白名单：扫描当前测试包的 Biomes O' Plenty、Oh The Biomes We've Gone、Regions Unexplored、Terralith 与原版群系数据后，明确拒绝雪地、冰原、冻原、海洋、沙漠和高温群系；新增 `[Terra Ascension][spawn-debug]` 候选、拒绝、探测、迁移和回退日志。
+
 - IE → Mekanism 阶段门槛：提高 IE 早期电气机器吞吐量（四分之一时间、四倍每刻能耗），并让 Mekanism 基础机器和发电机配方需要 IE 钢制工程组件；使用钢制外壳的目标同时需要 IE 重型工程组件。
 
 - T1 Neo Tinkers 护甲增加可共存、可升到 3 级的保暖和降温升级；Cold Sweat 体温变化事件会把所有已计入 BODY 的热源/冷源结果直接向 20°C 拉回，并补齐中英文工匠书条目及升级图标。
