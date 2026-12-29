@@ -100,7 +100,10 @@ var TA_DEBUG = true
 var TA_DEBUG_CREATED = Object.create(null)
 var TA_DEBUG_FAILED = Object.create(null)
 var TA_DEBUG_UNRECOGNIZED = Object.create(null)
+var TA_DEBUG_UNRECOGNIZED_COUNT = 0
+var TA_DEBUG_UNRECOGNIZED_LIMIT = 20
 var TA_DEBUG_LOOT_LOGGED = Object.create(null)
+var TA_DEBUG_MATERIAL_FALLBACK = Object.create(null)
 var TA_ITEM_REGISTRY = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').ITEM
 var TA_RESOURCE_LOCATION = Java.loadClass('net.minecraft.resources.ResourceLocation')
 
@@ -163,9 +166,8 @@ function taErrorText(error) {
 }
 
 function taCreateFailed(itemId, reason) {
-  var key = itemId + '|' + reason
-  if (TA_DEBUG_FAILED[key] !== true) {
-    TA_DEBUG_FAILED[key] = true
+  if (TA_DEBUG_FAILED[reason] !== true) {
+    TA_DEBUG_FAILED[reason] = true
     taDebugWarn(`Cannot convert ${itemId}: ${reason}`)
   }
   return null
@@ -174,10 +176,14 @@ function taCreateFailed(itemId, reason) {
 function taDebugUnrecognized(itemId, source) {
   if (!TA_DEBUG || typeof itemId !== 'string' || itemId.indexOf(':') === -1) return
   if (TA_DEBUG_UNRECOGNIZED[itemId] === true) return
+  if (TA_RESTORED_EQUIPMENT[itemId] === true) return
   if (/^(?:tconstruct|terra_ascension|avaritia|reavaritia|ultimate_avaritia|ultimateavaritia|ultimateavaritiaadditions):/i.test(itemId)) return
   if (!/(?:^|_)(?:sword|axe|pickaxe|shovel|hoe|dagger|knife|mace|hammer|spear|javelin|staff|wand|bow|crossbow|trident|scythe|katana|rapier|cleaver|chakram|glaive|halberd|flail|gun|blaster|rifle|drill|chainsaw|excavator|paxel|multitool|saw|helmet|chestplate|leggings|boots|greaves|cuirass|spacesuit|shield|armor|armour)(?:$|_)/i.test(itemId.substring(itemId.indexOf(':') + 1))) return
   TA_DEBUG_UNRECOGNIZED[itemId] = true
+  if (TA_DEBUG_UNRECOGNIZED_COUNT >= TA_DEBUG_UNRECOGNIZED_LIMIT) return
+  TA_DEBUG_UNRECOGNIZED_COUNT++
   taDebugWarn(`Unrecognized equipment item in ${source}: ${itemId} (not in tagged or disabled equipment lists)`)
+  if (TA_DEBUG_UNRECOGNIZED_COUNT === TA_DEBUG_UNRECOGNIZED_LIMIT) taDebugWarn('Further unrecognized equipment IDs are suppressed for this script load.')
 }
 
 function taIsAvaritiaId(itemId) {
@@ -204,8 +210,7 @@ function taTinkersApi() {
       MaterialRegistry: Java.loadClass('slimeknights.tconstruct.library.materials.MaterialRegistry'),
       MaterialId: Java.loadClass('slimeknights.tconstruct.library.materials.definition.MaterialId'),
       ModifierId: Java.loadClass('slimeknights.tconstruct.library.modifiers.ModifierId'),
-      IModifiable: Java.loadClass('slimeknights.tconstruct.library.tools.item.IModifiable'),
-      ToolDefinitions: Java.loadClass('slimeknights.tconstruct.tools.ToolDefinitions')
+      IModifiable: Java.loadClass('slimeknights.tconstruct.library.tools.item.IModifiable')
     }
   } catch (error) {
     TA_TINKERS_API = null
@@ -223,15 +228,15 @@ function taMaterialToken(itemId) {
 }
 
 function taMaterial(api, token) {
-  var candidates = [`tconstruct:${token}`]
-  for (var i = 0; i < candidates.length; i++) {
-    try {
-      var id = api.MaterialId.tryParse(candidates[i])
-      if (id === null) continue
-      var taResolvedMaterial = api.MaterialRegistry.getMaterial(id)
-      if (taResolvedMaterial !== null && String(taResolvedMaterial.getIdentifier()) !== 'tconstruct:unknown') return taResolvedMaterial
-    } catch (error) {
-      // Try the next namespace; a material can be supplied by either one.
+  try {
+    var id = api.MaterialId.tryParse(`tconstruct:${token}`)
+    if (id === null) return null
+    var material = api.MaterialRegistry.getMaterial(id)
+    if (material !== null && String(material.getIdentifier()) !== 'tconstruct:unknown') return material
+  } catch (error) {
+    if (TA_DEBUG_FAILED['material|' + token] !== true) {
+      TA_DEBUG_FAILED['material|' + token] = true
+      taDebugWarn(`Material lookup failed for ${token}: ${taErrorText(error)}`)
     }
   }
   return null
@@ -281,7 +286,14 @@ function taCreateTinkerEquipment(itemId) {
 
   try {
     var materialToken = taMaterialToken(itemId)
-    var material = taMaterial(api, materialToken) || taMaterial(api, 'iron')
+    var material = taMaterial(api, materialToken)
+    if (material === null && materialToken !== 'iron') {
+      if (TA_DEBUG_MATERIAL_FALLBACK[materialToken] !== true) {
+        TA_DEBUG_MATERIAL_FALLBACK[materialToken] = true
+        taDebugWarn(`Material fallback: ${itemId} requested tconstruct:${materialToken}; using iron`)
+      }
+      material = taMaterial(api, 'iron')
+    }
     if (material === null) return taCreateFailed(itemId, `missing Tinkers material for token ${materialToken}`)
     var toolItem = taGetItem(toolId)
     if (toolItem === null) return taCreateFailed(itemId, `registry lookup returned null for ${toolId}`)
@@ -326,33 +338,59 @@ function taCreateTinkerEquipment(itemId) {
     }
     return created
   } catch (error) {
-    if (TA_EQUIPMENT_CREATE_WARNED[itemId] !== true) {
-      TA_EQUIPMENT_CREATE_WARNED[itemId] = true
-      console.warn(`[Terra Ascension] Could not create a Tinkers replacement for ${itemId}: ${taErrorText(error)}`)
+    var failure = String(error)
+    if (TA_EQUIPMENT_CREATE_WARNED[failure] !== true) {
+      TA_EQUIPMENT_CREATE_WARNED[failure] = true
+      console.warn(`[Terra Ascension] Could not create a Tinkers replacement for ${itemId} (tool=${toolId}, material=${taMaterialToken(itemId)}): ${taErrorText(error)}`)
     }
     return null
   }
 }
 
-function taEquipmentItemIds(matcher) {
+var TA_EQUIPMENT_TAGS = ['#minecraft:swords', '#minecraft:axes', '#minecraft:pickaxes',
+  '#minecraft:shovels', '#minecraft:hoes', '#c:tools', '#c:weapons', '#c:armors', '#c:shields']
+var TA_GEM_TAGS = ['#c:gems', '#forge:gems']
+
+function taTaggedItemIds(tags) {
+  var matches = Object.create(null)
+  var ingredients = []
+  tags.forEach(tag => {
+    matches[tag] = []
+    try {
+      ingredients.push({ tag: tag, ingredient: Ingredient.of(tag) })
+    } catch (error) {
+      console.warn(`[Terra Ascension] Could not load item tag ${tag}: ${taErrorText(error)}`)
+    }
+  })
+
   try {
-    // The runtime exposes a native Minecraft Ingredient with test(ItemStack),
-    // but neither the KubeJS getItemIds() nor getItems() convenience method.
-    var ingredient = Ingredient.of(matcher)
+    // Reuse one stack for all tags and avoid the missing getItems() API.
     var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
-    var ids = []
     var itemIds = TA_ITEM_REGISTRY.keySet().iterator()
+    var scanned = 0
     while (itemIds.hasNext()) {
       var id = itemIds.next()
-      if (String(id) === 'minecraft:air' || String(id) === 'minecraft:barrier') continue
-      var item = TA_ITEM_REGISTRY.get(id)
-      if (ingredient.test(new ItemStack(item))) ids.push(String(id))
+      var itemId = String(id)
+      if (itemId === 'minecraft:air' || itemId === 'minecraft:barrier') continue
+      var stack = new ItemStack(TA_ITEM_REGISTRY.get(id))
+      scanned++
+      for (var i = 0; i < ingredients.length; i++) {
+        var entry = ingredients[i]
+        if (entry.ingredient === null) continue
+        try {
+          if (entry.ingredient.test(stack)) matches[entry.tag].push(itemId)
+        } catch (error) {
+          console.warn(`[Terra Ascension] Could not test item tag ${entry.tag}: ${taErrorText(error)}`)
+          entry.ingredient = null
+          matches[entry.tag] = []
+        }
+      }
     }
-    return ids
+    taDebugInfo(`Tag scan: items=${scanned}; ${tags.map(tag => `${tag}=${matches[tag].length}`).join(', ')}`)
   } catch (error) {
-    taDebugWarn(`Could not read ingredient ${matcher}: ${taErrorText(error)}`)
-    return []
+    console.warn(`[Terra Ascension] Item tag scan failed: ${taErrorText(error)}`)
   }
+  return matches
 }
 
 function taAddEquipmentUnique(target, values) {
@@ -361,10 +399,9 @@ function taAddEquipmentUnique(target, values) {
   })
 }
 
-function taGemInlayItems() {
+function taGemInlayItems(taggedItems) {
   var ids = []
-  taAddEquipmentUnique(ids, taEquipmentItemIds('#c:gems'))
-  taAddEquipmentUnique(ids, taEquipmentItemIds('#forge:gems'))
+  TA_GEM_TAGS.forEach(tag => taAddEquipmentUnique(ids, taggedItems[tag]))
   TA_GEM_FALLBACKS.forEach(id => {
     if (taItemExists(id)) taAddEquipmentUnique(ids, [id])
   })
@@ -428,9 +465,9 @@ ServerEvents.recipes(event => {
   }
 
   TA_TAGGED_EQUIPMENT = Object.create(null)
-  ;['#minecraft:swords', '#minecraft:axes', '#minecraft:pickaxes', '#minecraft:shovels',
-    '#minecraft:hoes', '#c:tools', '#c:weapons', '#c:armors', '#c:shields'].forEach(tag => {
-    taEquipmentItemIds(tag).forEach(id => {
+  var taggedItems = taTaggedItemIds(TA_EQUIPMENT_TAGS.concat(TA_GEM_TAGS))
+  TA_EQUIPMENT_TAGS.forEach(tag => {
+    taggedItems[tag].forEach(id => {
       if (/^(?:tconstruct|terra_ascension):/.test(id) || taIsAvaritiaId(id) ||
           id === 'minecraft:armor_stand') return
       TA_TAGGED_EQUIPMENT[id] = true
@@ -439,6 +476,9 @@ ServerEvents.recipes(event => {
   ;(global.taTinkersDaggerSourceIds || []).forEach(id => {
     if (Item.exists(id)) TA_TAGGED_EQUIPMENT[id] = true
   })
+  if (TA_EQUIPMENT_TAGS.every(tag => taggedItems[tag].length === 0)) {
+    console.warn('[Terra Ascension] No equipment tags matched; chest and trade conversion may miss items outside the explicit equipment list.')
+  }
   var removed = taRemoveRecipesByResult(event, taIsOriginalEquipmentId)
   console.info(`[Terra Ascension] Removed ${removed} original equipment recipes; quantum armor, selected firearms and ammunition recipes are preserved.`)
   taDebugInfo(`Equipment lists: tagged=${Object.keys(TA_TAGGED_EQUIPMENT).length}, disabled=${Object.keys(TA_DISABLED_EQUIPMENT).length}, removedRecipes=${removed}`)
@@ -447,7 +487,7 @@ ServerEvents.recipes(event => {
   // modifier is used as the common, visible inlay effect so no custom modifier
   // implementation is needed and all gem types behave consistently.
   var inlays = 0
-  taGemInlayItems().forEach(gemId => {
+  taGemInlayItems(taggedItems).forEach(gemId => {
     if (gemId === 'minecraft:diamond') return
     event.custom({
       type: 'tconstruct:modifier',
@@ -639,9 +679,9 @@ function taIsStorageContainer(container) {
 var TA_CONTAINER_CONVERSION_TOTAL = 0
 var TA_CONTAINER_CONVERSION_LOGGED = false
 var TA_CONTAINER_CONVERSION_WARNED = false
-var TA_DEBUG_MENU_OPEN_COUNT = 0
+var TA_DEBUG_EMPTY_CONTAINER_COUNT = 0
 
-function taConvertStorageSlots(menu) {
+function taConvertStorageSlots(menu, logNoop) {
   if (menu === null || menu === undefined) return 0
   var slots
   try {
@@ -662,6 +702,8 @@ function taConvertStorageSlots(menu) {
   }
 
   var changed = 0
+  var eligible = 0
+  var failed = 0
   var storageSlots = 0
   var details = []
   var slotCount = slots.size()
@@ -679,11 +721,15 @@ function taConvertStorageSlots(menu) {
     var stack = slot.getItem()
     var itemId = taStackId(stack)
     if (!taIsOriginalEquipmentId(itemId)) {
-      if (!stack.isEmpty()) taDebugUnrecognized(itemId, 'opened container')
+      if (logNoop && !stack.isEmpty()) taDebugUnrecognized(itemId, 'opened container')
       continue
     }
+    eligible++
     var replacement = taCreateTinkerEquipment(itemId)
-    if (replacement === null) continue
+    if (replacement === null) {
+      failed++
+      continue
+    }
     replacement.setCount(stack.getCount())
     slot.set(replacement)
     changed++
@@ -691,14 +737,14 @@ function taConvertStorageSlots(menu) {
   }
   if (changed > 0) {
     TA_CONTAINER_CONVERSION_TOTAL += changed
-    taDebugInfo(`Container ${taObjectClassName(menu)}: converted ${changed} stack(s) [${details.join('; ')}]; storageSlots=${storageSlots}/${slotCount}, total converted=${TA_CONTAINER_CONVERSION_TOTAL}`)
+    taDebugInfo(`Container ${taObjectClassName(menu)}: storageSlots=${storageSlots}/${slotCount}, eligible=${eligible}, converted=${changed}, failed=${failed}, items=[${details.join('; ')}], total=${TA_CONTAINER_CONVERSION_TOTAL}`)
     if (!TA_CONTAINER_CONVERSION_LOGGED) {
       TA_CONTAINER_CONVERSION_LOGGED = true
       console.info(`[Terra Ascension] Replaced ${changed} original equipment stack(s) in an opened container with Neo Tinkers equipment.`)
     }
-  } else if (storageSlots > 0 && TA_DEBUG_MENU_OPEN_COUNT <= 10) {
-    TA_DEBUG_MENU_OPEN_COUNT++
-    taDebugInfo(`Container ${taObjectClassName(menu)}: no legacy equipment found; storageSlots=${storageSlots}/${slotCount}`)
+  } else if (logNoop && storageSlots > 0 && (eligible > 0 || TA_DEBUG_EMPTY_CONTAINER_COUNT < 12)) {
+    if (eligible === 0) TA_DEBUG_EMPTY_CONTAINER_COUNT++
+    taDebugInfo(`Container opened ${taObjectClassName(menu)}: storageSlots=${storageSlots}/${slotCount}, eligible=${eligible}, failed=${failed}`)
   }
   return changed
 }
@@ -711,6 +757,7 @@ function taConvertStorageSlots(menu) {
 var TA_MERCHANT_OFFER_CLASS = undefined
 var TA_TRADE_CONVERSION_LOGGED = false
 var TA_TRADE_CONVERSION_WARNED = false
+var TA_DEBUG_EMPTY_TRADE_COUNT = 0
 
 function taMerchantOfferClass() {
   if (TA_MERCHANT_OFFER_CLASS !== undefined) return TA_MERCHANT_OFFER_CLASS
@@ -723,13 +770,15 @@ function taMerchantOfferClass() {
   return TA_MERCHANT_OFFER_CLASS
 }
 
-function taConvertOfferList(offers, source) {
+function taConvertOfferList(offers, source, logNoop) {
   if (offers === null || offers === undefined) return 0
   var offerClass = taMerchantOfferClass()
   if (offerClass === null) return 0
   var sourceLabel = source || 'merchant'
 
   var changed = 0
+  var eligible = 0
+  var failed = 0
   for (var i = 0; i < offers.size(); i++) {
     var offer
     try {
@@ -745,8 +794,12 @@ function taConvertOfferList(offers, source) {
       continue
     }
 
+    eligible++
     var replacement = taCreateTinkerEquipment(itemId)
-    if (replacement === null) continue
+    if (replacement === null) {
+      failed++
+      continue
+    }
     replacement.setCount(stack.getCount())
     try {
       // MerchantOffer.result is final in 1.21.1, so rebuild the offer with the
@@ -767,6 +820,7 @@ function taConvertOfferList(offers, source) {
       changed++
       taDebugInfo(`${sourceLabel}: trade result ${itemId} -> ${taStackId(replacement)} x${replacement.getCount()} (maxUses=${offer.getMaxUses()}, xp=${offer.getXp()}, priceMultiplier=${offer.getPriceMultiplier()}, used=${usedCount}, specialPriceDiff=${specialPriceDiff})`)
     } catch (error) {
+      failed++
       var failKey = 'trade|' + itemId
       if (TA_DEBUG_FAILED[failKey] !== true) {
         TA_DEBUG_FAILED[failKey] = true
@@ -775,11 +829,15 @@ function taConvertOfferList(offers, source) {
     }
   }
   if (changed > 0) {
-    taDebugInfo(`${sourceLabel}: converted ${changed} trade offer(s); total offers=${offers.size()}`)
+    taDebugInfo(`${sourceLabel}: offers=${offers.size()}, eligible=${eligible}, converted=${changed}, failed=${failed}`)
     if (!TA_TRADE_CONVERSION_LOGGED) {
       TA_TRADE_CONVERSION_LOGGED = true
       console.info(`[Terra Ascension] Replaced ${changed} original equipment stack(s) in villager trades with Neo Tinkers equipment.`)
     }
+  }
+  if (changed === 0 && logNoop && (eligible > 0 || TA_DEBUG_EMPTY_TRADE_COUNT < 12)) {
+    if (eligible === 0) TA_DEBUG_EMPTY_TRADE_COUNT++
+    taDebugInfo(`${sourceLabel}: offers=${offers.size()}, eligible=${eligible}, converted=0, failed=${failed}`)
   }
   return changed
 }
@@ -799,17 +857,7 @@ function taConvertMerchantEntity(entity) {
   } catch (error) {
     // Keep the fallback label.
   }
-  var changed = taConvertOfferList(offers, `merchant entity ${entityType}`)
-  if (TA_DEBUG) {
-    var offerCount = -1
-    try {
-      offerCount = offers.size()
-    } catch (error) {
-      // Keep the fallback count.
-    }
-    taDebugInfo(`Merchant entity ${entityType}: offers=${offerCount}, converted=${changed}`)
-  }
-  return changed
+  return taConvertOfferList(offers, `merchant entity ${entityType}`, true)
 }
 
 function taConvertMerchantMenu(menu) {
@@ -843,16 +891,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainer
   try {
     var menu = event.getContainer()
     if (menu === null) return
-    if (TA_DEBUG) {
-      var openedSlotCount = -1
-      try {
-        openedSlotCount = menu.slots.size()
-      } catch (error) {
-        // Keep the fallback count.
-      }
-      taDebugInfo(`Menu opened: ${taObjectClassName(menu)}, slots=${openedSlotCount}`)
-    }
-    taConvertStorageSlots(menu)
+    taConvertStorageSlots(menu, true)
     taConvertMerchantMenu(menu)
     TA_PENDING_CONTAINER_MENUS.push(menu)
   } catch (error) {

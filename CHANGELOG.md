@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- 精简装备标签扫描：一次遍历物品注册表并复用物品栈，输出每个装备/宝石标签的命中数；材料回退和装备生成失败按原因去重，容器和村民交易记录识别、成功、失败数量，限制空菜单和疑似漏网装备的调试日志数量。
 - 修复箱子、怪物和村民装备替换未生效：运行日志确认 `Ingredient` 没有 `getItems()`，改为通过 `Ingredient.test(ItemStack)` 枚举注册物品；Neo Tinkers 材料列表直接加入 `MaterialId`，避免 Rhino 把 `MaterialVariant` 错传给 `MaterialVariantId` 重载。
 - 清除 `pack.toml` 中遗留的合并冲突标记，恢复 Packwiz 索引刷新。
 - 恢复 Advanced AE 量子四件套、AE2 物质炮、IE 左轮/轨道炮、PneumaticCraft 机枪及对应弹药的原始属性/使用与原模组配方；在全局装备限制和配方清理中加入明确物品白名单，并统计保留的配方。

@@ -27,6 +27,7 @@
 - 2026-12-25 装备诊断日志：`terra_ascension_equipment.js` 增加 `[Terra Ascension][debug]` 日志与 `TA_DEBUG` 开关，记录 LootJS 状态、装备识别数量、每件物品的转换/失败原因、容器与村民交易替换明细、以及疑似装备但未被识别列表收录的物品 ID。排查时先在 `latest.log` 中筛选 `[Terra Ascension][debug]`。
 - 2026-12-26 箱子原版装备残留修复：KubeJS 7 的 `Ingredient` 无 `getItemIds()`，导致 `TA_TAGGED_EQUIPMENT` 为空，已改用 `getItems()`；容器槽位判断改为 `instanceof` 排除玩家背包/合成/交易容器，并新增每 5 tick 扫描在线玩家 `containerMenu` 的兜底路径；物品查询改用 `BuiltInRegistries.ITEM`，材料列表用 `MaterialVariant` 构造。待重启后确认日志出现 `Menu opened` 与 `Container ... converted`。
 - 2026-12-27 服务端日志复盘：上一条中的 `getItems()` 在实际运行的原生 `Ingredient` 上也不存在，装备标签只剩 5 个手动列入的 ID；同时 `MaterialNBT.Builder.add(MaterialVariant)` 被 Rhino 错选为 `MaterialVariantId` 重载，导致箱子、怪物和村民装备生成失败。现改用 `Ingredient.test(ItemStack)` 扫描物品注册表，并直接向材料列表加入 `MaterialId`。脚本语法、Packwiz 刷新及仓库离线静态检查已通过；修复版的客户端/独立服务端运行待测；日志分析见 [测试记录](testing/2026-12-27-equipment-conversion-log-analysis.md)。
+- 2026-12-29 装备脚本诊断整理：装备/宝石标签改为一次注册表扫描，`Tag scan` 报告各标签命中数；箱子与交易日志记录 `eligible`、`converted`、`failed`，未变化菜单与疑似漏网 ID 限量输出，材料回退与装备创建异常按原因去重。脚本语法、Packwiz 刷新和仓库离线静态检查通过；仍需在原实例重启后验证标签扫描和实际替换。
 - 2026-12-25 温度事件诊断：运行日志确认 `temperatureChanged` 实际传入 `trait=world`，而前一版只接受 `body`，所以稳定跳过了每次事件；现改为回拉 WORLD 温度输入，并加入限频事件、trait、装备槽/等级与 setter 回读日志。需重启后查看 `[TA Thermal Debug] APPLIED` 验证实际写回。
 - T1 已加入：Neo Tinkers 熔炼/矿石熔炼/浇铸计时脚本与 `terra_ascension_t1` 任务章节。
 - T1 金属兼容已扩展：`terra_ascension_equipment.js` 移除原版与模组工具/武器/护甲配方（木石也改走 Tinkers 模板/部件，Avaritia/Re:Avaritia 除外），补充自定义材料的护甲板/盾牌/弓臂属性并提供宝石镶嵌；行星前缀传统金属矿保留原物品，特殊星空资源保留独立宝石物品。

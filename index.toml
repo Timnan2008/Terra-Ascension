@@ -2382,7 +2382,7 @@ hash = "dae099ae3be7f033c0c190ee8c3b023b42f6b235d9d0591be5926e8435dbd67f"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_equipment.js"
-hash = "096cb8f16585ee233d4be1cea0c3d2aba5da89c3aefe982dc740d26a5a70ebae"
+hash = "591d9bc59bded362828858f11e88bf1659562be63b9518a6b2281f5101daac89"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_metals.js"
