@@ -15,6 +15,7 @@ PACK_ROOTS = {"config", "defaultconfigs", "kubejs", "resourcepacks", "mods"}
 TEXT_SUFFIXES = {".md", ".toml", ".py", ".yml", ".yaml", ".json", ".js"}
 TEXT_NAMES = {".gitignore", ".gitattributes", ".packwizignore", ".editorconfig"}
 EXCLUDED_DIRS = {"logs", ".cache", "exported", "probe"}
+DOWNLOAD_HEX_LENGTHS = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
 ERRORS: list[str] = []
 
 
@@ -40,7 +41,14 @@ def in_pack(name: str) -> bool:
         path.parts[0] in PACK_ROOTS
         and path.name not in {"README.md", ".gitkeep", ".DS_Store", "Thumbs.db"}
         and not EXCLUDED_DIRS.intersection(path.parts)
-        and not name.endswith((".log", ".tmp", ".jar", ".jar.disabled"))
+        and not name.endswith((".log", ".tmp", ".jar", ".jar.disabled", ".pre_performance_backup"))
+        and not (
+            path.parts[:2] == ("config", "inventoryprofilesnext")
+            and (
+                path.name == "villager-trading-config-v2.json"
+                or path.name.endswith("-villager-trading-config-v2.json")
+            )
+        )
     )
 
 
@@ -68,6 +76,53 @@ def check_markdown(path: Path, content: str) -> None:
     check(fence is None, f"{path.relative_to(ROOT)}: unclosed Markdown fence")
 
 
+def valid_download_hash(hash_format: object, value: object) -> bool:
+    if not isinstance(hash_format, str) or not isinstance(value, str):
+        return False
+    if hash_format == "murmur2":
+        if not re.fullmatch(r"[0-9]+", value):
+            return False
+        digits = value.lstrip("0")
+        return len(digits) < 10 or len(digits) == 10 and digits <= "4294967295"
+    length = DOWNLOAD_HEX_LENGTHS.get(hash_format)
+    return length is not None and len(value) == length and re.fullmatch(r"[0-9a-fA-F]+", value) is not None
+
+
+def check_download_metadata(name: str, metadata: dict) -> None:
+    download = metadata.get("download")
+    if not isinstance(download, dict) or not download:
+        ERRORS.append(f"Missing download metadata: {name}")
+        return
+    hash_format = download.get("hash-format")
+    check(valid_download_hash(hash_format, download.get("hash")),
+          f"Invalid download hash or hash-format: {name} ({hash_format!r})")
+
+    updates = metadata.get("update", {})
+    if not isinstance(updates, dict):
+        ERRORS.append(f"Expected an update metadata table: {name}")
+        return
+    mode = download.get("mode")
+    for provider in ("curseforge", "modrinth"):
+        # URL downloads may also declare a platform updater. A platform-specific
+        # mode requires the corresponding table even when no update table exists.
+        if provider not in updates and mode != f"metadata:{provider}":
+            continue
+        platform = updates.get(provider)
+        if not isinstance(platform, dict):
+            ERRORS.append(f"Expected an update.{provider} table: {name}")
+            continue
+        if provider == "curseforge":
+            for field in ("project-id", "file-id"):
+                value = platform.get(field)
+                check(type(value) is int and 0 < value <= 0xFFFFFFFF,
+                      f"Expected a positive 32-bit integer for update.{provider}.{field}: {name}")
+        else:
+            for field in ("mod-id", "version"):
+                value = platform.get(field)
+                check(isinstance(value, str) and bool(value.strip()),
+                      f"Expected a nonempty string for update.{provider}.{field}: {name}")
+
+
 def check_pack(toml_files: dict[str, dict], files: list[str]) -> None:
     pack = toml_files.get("pack.toml")
     index = toml_files.get("index.toml")
@@ -78,7 +133,7 @@ def check_pack(toml_files: dict[str, dict], files: list[str]) -> None:
     check(pack.get("pack-format") == "packwiz:1.1.0", "Unexpected pack format")
     versions = pack.get("versions", {})
     check(versions.get("minecraft") == "1.21.1", "Minecraft must remain 1.21.1")
-    check(bool(re.fullmatch(r"21\.1\.\d+", versions.get("neoforge", ""))), "Pin a verified NeoForge 21.1.x version")
+    check(versions.get("neoforge") == "21.1.268", "NeoForge must remain 21.1.268")
     check(not {"forge", "fabric", "quilt"}.intersection(versions), "Do not mix loaders")
     reference = pack.get("index", {})
     check(reference.get("file") == "index.toml", "Index must stay at repository root")
@@ -116,7 +171,7 @@ def check_pack(toml_files: dict[str, dict], files: list[str]) -> None:
             metadata = toml_files.get(name, {})
             check(metadata.get("side") in {"client", "server", "both"}, f"Record explicit side: {name}")
             check(bool(metadata.get("name")) and bool(metadata.get("filename")), f"Missing metadata identity: {name}")
-            check(bool(metadata.get("download")), f"Missing download metadata: {name}")
+            check_download_metadata(name, metadata)
     expected = {name for name in files if in_pack(name)}
     check(seen == expected, f"Index/content mismatch: missing={sorted(expected - seen)}, extra={sorted(seen - expected)}")
 

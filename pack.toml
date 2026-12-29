@@ -7,11 +7,7 @@ pack-format = "packwiz:1.1.0"
 [index]
 file = "index.toml"
 hash-format = "sha256"
-<<<<<<< Updated upstream
-hash = "8693b0c11b2058c27f677b99098019c32def6aca20c1d4fab1d592233357fa6b"
-=======
-hash = "5590dcb07b10b50447ba9c17459b91e7203e8bc133ecd5d0dde7667e13723d81"
->>>>>>> Stashed changes
+hash = "d5abc4d1da98698d976c09ffd8a301422f3cced5480f08f171f3f4105d52acfc"
 
 [versions]
 minecraft = "1.21.1"

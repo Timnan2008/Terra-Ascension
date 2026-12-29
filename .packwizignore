@@ -19,3 +19,8 @@
 **/probe/**
 **/*.jar
 **/*.jar.disabled
+
+# Local trading state and script backups.
+config/inventoryprofilesnext/**/villager-trading-config-v2.json
+config/inventoryprofilesnext/**/*-villager-trading-config-v2.json
+**/*.pre_performance_backup

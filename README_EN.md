@@ -8,7 +8,7 @@
 
 Terra Ascension is a long-term survival and industrial progression Minecraft modpack project, developed by two contributors using GitHub and OpenAI Codex.
 
-**Repository initialization only: this is not yet a playable modpack. No releases, downloads, gameplay scripts or compatibility guarantees are provided.** The primary documentation is in Simplified Chinese.
+**T0–T2 have initial configuration, gameplay scripts and quest chapters. Client and dedicated server acceptance tests are pending. A published build is still pending.** The primary documentation is in Simplified Chinese.
 
 ## Planned experience
 

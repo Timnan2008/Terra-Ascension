@@ -595,108 +595,7 @@ if (typeof LootJS !== 'undefined') {
     })
   })
 } else {
-  console.warn('[Terra Ascension] LootJS is missing; using the container-open fallback for chest equipment conversion.')
-}
-
-// The current instance does not contain the LootJS jar even though its
-// packwiz metadata exists. Keep chest conversion working without LootJS:
-// every time a player opens a storage container menu, inspect its container
-// slots once and replace legacy equipment with Neo Tinkers stacks. The menu
-// is checked again on the next server tick in case loot is rolled after the
-// menu is created. This covers vanilla/modded chests, Lootr and chest
-// minecarts/boats, and is idempotent because Tinkers items are skipped.
-var TA_NON_STORAGE_CONTAINER_CLASS_NAMES = [
-  'net.minecraft.world.entity.player.Inventory',
-  'net.minecraft.world.SimpleContainer',
-  'net.minecraft.world.inventory.TransientCraftingContainer',
-  'net.minecraft.world.inventory.ResultContainer',
-  'net.minecraft.world.inventory.MerchantContainer'
-]
-var TA_NON_STORAGE_CONTAINER_CLASSES = TA_NON_STORAGE_CONTAINER_CLASS_NAMES.map(name => Java.loadClass(name))
-
-function taIsStorageContainer(container) {
-  if (container === null || container === undefined) return false
-  try {
-    // Use instanceof instead of JavaClass.isInstance(); KubeJS 7 Rhino does
-    // not expose Class.isInstance() on class wrappers.
-    for (var i = 0; i < TA_NON_STORAGE_CONTAINER_CLASSES.length; i++) {
-      if (container instanceof TA_NON_STORAGE_CONTAINER_CLASSES[i]) return false
-    }
-    return true
-  } catch (error) {
-    if (TA_DEBUG_FAILED['storageCheck'] !== true) {
-      TA_DEBUG_FAILED['storageCheck'] = true
-      taDebugWarn(`Storage container check failed for ${taObjectClassName(container)}: ${taErrorText(error)}`)
-    }
-    return false
-  }
-}
-
-var TA_CONTAINER_CONVERSION_TOTAL = 0
-var TA_CONTAINER_CONVERSION_LOGGED = false
-var TA_CONTAINER_CONVERSION_WARNED = false
-var TA_DEBUG_MENU_OPEN_COUNT = 0
-
-function taConvertStorageSlots(menu) {
-  if (menu === null || menu === undefined) return 0
-  var slots
-  try {
-    slots = menu.slots
-  } catch (error) {
-    if (TA_DEBUG_FAILED['menuSlots'] !== true) {
-      TA_DEBUG_FAILED['menuSlots'] = true
-      taDebugWarn(`Could not read slots from ${taObjectClassName(menu)}: ${taErrorText(error)}`)
-    }
-    return 0
-  }
-  if (slots === null || slots === undefined) {
-    if (TA_DEBUG_FAILED['menuSlotsNull'] !== true) {
-      TA_DEBUG_FAILED['menuSlotsNull'] = true
-      taDebugWarn(`Menu ${taObjectClassName(menu)} returned null slots`)
-    }
-    return 0
-  }
-
-  var changed = 0
-  var storageSlots = 0
-  var details = []
-  var slotCount = slots.size()
-  for (var i = 0; i < slotCount; i++) {
-    var slot
-    try {
-      slot = slots.get(i)
-    } catch (error) {
-      continue
-    }
-    if (slot === null || slot === undefined) continue
-    if (!taIsStorageContainer(slot.container)) continue
-    storageSlots++
-
-    var stack = slot.getItem()
-    var itemId = taStackId(stack)
-    if (!taIsOriginalEquipmentId(itemId)) {
-      if (!stack.isEmpty()) taDebugUnrecognized(itemId, 'opened container')
-      continue
-    }
-    var replacement = taCreateTinkerEquipment(itemId)
-    if (replacement === null) continue
-    replacement.setCount(stack.getCount())
-    slot.set(replacement)
-    changed++
-    details.push(`${itemId} -> ${taStackId(replacement)} x${replacement.getCount()}`)
-  }
-  if (changed > 0) {
-    TA_CONTAINER_CONVERSION_TOTAL += changed
-    taDebugInfo(`Container ${taObjectClassName(menu)}: converted ${changed} stack(s) [${details.join('; ')}]; storageSlots=${storageSlots}/${slotCount}, total converted=${TA_CONTAINER_CONVERSION_TOTAL}`)
-    if (!TA_CONTAINER_CONVERSION_LOGGED) {
-      TA_CONTAINER_CONVERSION_LOGGED = true
-      console.info(`[Terra Ascension] Replaced ${changed} original equipment stack(s) in an opened container with Neo Tinkers equipment.`)
-    }
-  } else if (storageSlots > 0 && TA_DEBUG_MENU_OPEN_COUNT <= 10) {
-    TA_DEBUG_MENU_OPEN_COUNT++
-    taDebugInfo(`Container ${taObjectClassName(menu)}: no legacy equipment found; storageSlots=${storageSlots}/${slotCount}`)
-  }
-  return changed
+  console.warn('[Terra Ascension] LootJS is missing; new chest loot equipment will remain unchanged.')
 }
 
 // Villager and wandering trader offers are MerchantOffer objects stored on
@@ -833,70 +732,14 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractE
   }
 })
 
-var TA_PENDING_CONTAINER_MENUS = []
-
+// Menu opening can refresh merchant offers without modifying storage slots.
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainerEvent$Open', event => {
   try {
-    var menu = event.getContainer()
-    if (menu === null) return
-    if (TA_DEBUG) {
-      var openedSlotCount = -1
-      try {
-        openedSlotCount = menu.slots.size()
-      } catch (error) {
-        // Keep the fallback count.
-      }
-      taDebugInfo(`Menu opened: ${taObjectClassName(menu)}, slots=${openedSlotCount}`)
-    }
-    taConvertStorageSlots(menu)
-    taConvertMerchantMenu(menu)
-    TA_PENDING_CONTAINER_MENUS.push(menu)
+    taConvertMerchantMenu(event.getContainer())
   } catch (error) {
-    if (!TA_CONTAINER_CONVERSION_WARNED) {
-      TA_CONTAINER_CONVERSION_WARNED = true
-      console.warn('[Terra Ascension] Container equipment conversion failed safely on open: ' + taErrorText(error))
-    }
-  }
-})
-
-var TA_SERVER_TICK_COUNTER = 0
-
-ServerEvents.tick(event => {
-  // Next-tick recheck for menus opened during this tick (covers loot rolled
-  // after the menu was created).
-  if (TA_PENDING_CONTAINER_MENUS.length > 0) {
-    var pending = TA_PENDING_CONTAINER_MENUS
-    TA_PENDING_CONTAINER_MENUS = []
-    for (var i = 0; i < pending.length; i++) {
-      try {
-        taConvertStorageSlots(pending[i])
-      } catch (error) {
-        if (!TA_CONTAINER_CONVERSION_WARNED) {
-          TA_CONTAINER_CONVERSION_WARNED = true
-          console.warn('[Terra Ascension] Container equipment conversion failed safely on next tick: ' + taErrorText(error))
-        }
-      }
-    }
-  }
-
-  // Safety net: every 5 ticks inspect open container menus of online players.
-  // This keeps conversion working even if an Open event was missed, and is
-  // cheap/idempotent because converted Tinkers stacks are skipped.
-  TA_SERVER_TICK_COUNTER++
-  if (TA_SERVER_TICK_COUNTER % 5 !== 0) return
-  try {
-    var players = event.server.getPlayerList().getPlayers()
-    for (var p = 0; p < players.size(); p++) {
-      var player = players.get(p)
-      if (player === null || player === undefined) continue
-      var openMenu = player.containerMenu
-      if (openMenu === null || openMenu === undefined) continue
-      taConvertStorageSlots(openMenu)
-    }
-  } catch (error) {
-    if (!TA_CONTAINER_CONVERSION_WARNED) {
-      TA_CONTAINER_CONVERSION_WARNED = true
-      console.warn('[Terra Ascension] Container equipment conversion failed safely during tick scan: ' + taErrorText(error))
+    if (!TA_TRADE_CONVERSION_WARNED) {
+      TA_TRADE_CONVERSION_WARNED = true
+      console.warn('[Terra Ascension] Villager trade conversion failed safely on menu open: ' + taErrorText(error))
     }
   }
 })

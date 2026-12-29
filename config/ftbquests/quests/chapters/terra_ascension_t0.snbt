@@ -2,18 +2,29 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "terra_ascension_t0"
-	group: "A000000000000001"
+	group: "6000000000000001"
 	icon: { id: "minecraft:campfire" }
-	id: "A000000000000002"
-	images: [ ]
+	id: "6000000000000002"
+	images: [
+		{
+			alpha: 170
+			height: 11.255981d
+			id: "6000000000000050"
+			image: "terra_ascension:textures/quests/terra_ascension_t0_background.png"
+			position_locked: true
+			width: 20.0d
+			x: 7.5d
+			y: -2.25d
+		}
+	]
 	order_index: 0
 	quest_links: [ ]
 	quests: [
 		{
-			id: "A000000000000101"
+			id: "6000000000000101"
 			rewards: [
 				{
-					id: "A000000000002001"
+					id: "6000000000002001"
 					item: { count: 8, id: "minecraft:torch" }
 					type: "item"
 				}
@@ -22,7 +33,7 @@
 				{
 					consume_items: false
 					count: 16L
-					id: "A000000000001001"
+					id: "6000000000001001"
 					item: { count: 1, id: "minecraft:oak_log" }
 					type: "item"
 				}
@@ -31,11 +42,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["A000000000000101"]
-			id: "A000000000000102"
+			dependencies: ["6000000000000101"]
+			id: "6000000000000102"
 			rewards: [
 				{
-					id: "A000000000002002"
+					id: "6000000000002002"
 					item: { count: 4, id: "minecraft:bread" }
 					type: "item"
 				}
@@ -44,7 +55,7 @@
 				{
 					consume_items: false
 					count: 1L
-					id: "A000000000001002"
+					id: "6000000000001002"
 					item: { count: 1, id: "minecraft:crafting_table" }
 					type: "item"
 				}
@@ -53,11 +64,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["A000000000000102"]
-			id: "A000000000000103"
+			dependencies: ["6000000000000102"]
+			id: "6000000000000103"
 			rewards: [
 				{
-					id: "A000000000002003"
+					id: "6000000000002003"
 					item: { count: 8, id: "minecraft:wheat_seeds" }
 					type: "item"
 				}
@@ -66,7 +77,7 @@
 				{
 					consume_items: false
 					count: 1L
-					id: "A000000000001003"
+					id: "6000000000001003"
 					item: { count: 1, id: "minecraft:campfire" }
 					type: "item"
 				}
@@ -75,18 +86,18 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["A000000000000103"]
-			id: "A000000000000104"
+			dependencies: ["6000000000000103"]
+			id: "6000000000000104"
 			rewards: [
 				{
-					id: "A000000000002004"
+					id: "6000000000002004"
 					item: { count: 8, id: "minecraft:carrot" }
 					type: "item"
 				}
 			]
 			tasks: [
 				{
-					id: "A000000000001004"
+					id: "6000000000001004"
 					type: "checkmark"
 				}
 			]
@@ -94,11 +105,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["A000000000000104"]
-			id: "A000000000000105"
+			dependencies: ["6000000000000104"]
+			id: "6000000000000105"
 			rewards: [
 				{
-					id: "A000000000002005"
+					id: "6000000000002005"
 					item: { count: 4, id: "minecraft:coal" }
 					type: "item"
 				}
@@ -107,14 +118,14 @@
 				{
 					consume_items: false
 					count: 8L
-					id: "A000000000001005"
+					id: "6000000000001005"
 					item: { count: 1, id: "minecraft:wheat" }
 					type: "item"
 				}
 				{
 					consume_items: false
 					count: 8L
-					id: "A000000000001006"
+					id: "6000000000001006"
 					item: { count: 1, id: "minecraft:carrot" }
 					type: "item"
 				}
@@ -123,11 +134,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["A000000000000105"]
-			id: "A000000000000106"
+			dependencies: ["6000000000000105"]
+			id: "6000000000000106"
 			rewards: [
 				{
-					id: "A000000000002006"
+					id: "6000000000002006"
 					type: "xp_levels"
 					xp_levels: 2
 				}
@@ -136,7 +147,7 @@
 				{
 					consume_items: false
 					count: 4L
-					id: "A000000000001007"
+					id: "6000000000001007"
 					item: { count: 1, id: "minecraft:copper_ingot" }
 					type: "item"
 				}
@@ -145,18 +156,18 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["A000000000000106"]
-			id: "A000000000000107"
+			dependencies: ["6000000000000106"]
+			id: "6000000000000107"
 			rewards: [
 				{
-					id: "A000000000002007"
+					id: "6000000000002007"
 					item: { count: 4, id: "minecraft:iron_ingot" }
 					type: "item"
 				}
 			]
 			tasks: [
 				{
-					id: "A000000000001008"
+					id: "6000000000001008"
 					type: "checkmark"
 				}
 			]

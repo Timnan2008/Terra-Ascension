@@ -13,7 +13,10 @@
 
 ## 当前事实
 
+- 箱子转换现限于 LootJS 生成新战利品。玩家存入的装备、已生成的旧箱和 Lootr 预置内容保持原样。交易转换仍保留，待独立服验收。
+- 首轮微调修复 T0–T2 任务 ID，并以 IE 成形进度检测冲压机和粉碎机。旧测试档可能保存了随机生成的任务 ID，迁移待复核。新档和独立服务端验证仍待执行。
 - 项目：Terra Ascension；口号：From Five Hearts to Infinity.
+- 本地 `fix/packwiz-index-integrity` 分支修复 `main@a9d20cb` 的 Packwiz 解析问题，重算分发索引及两个装备脚本哈希。仓库静态检查通过，平台导出和游戏实测待执行。
 - 固定平台：Minecraft 1.21.1、NeoForge、Java 21。
 - 已准备：文档、目录说明、协作模板、仓库检查、Packwiz 元数据和 T0–T2 第一版实现。
 - T0 已加入：`defaultconfigs/solcarrot-server.toml`、主世界重生点/怪物基线 KubeJS 脚本，以及 `config/ftbquests/quests/` 的原始生存任务章节。T0 脚本包含一次性的旧玩家 10 HP 基线迁移；迁移后由 SOL Carrot 接管食物生命成长。
