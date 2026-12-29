@@ -24,8 +24,8 @@
 
 以下是本次已实现内容的实际验收入口；当前均待在固定 Minecraft 实例中执行：
 
-1. 新建世界，确认玩家初始最大生命为 10 HP / 五颗心。
-2. 新玩家第一次进入应为 5 颗心 / 10 HP；旧存档玩家第一次重新登录后也应被一次性修正为 10 HP。确认玩家数据写入 `terraAscensionT0HealthBaselineApplied` 后，脚本不再覆盖后续食物奖励。
+1. 确认生效的 SOL Carrot 服务端配置使用 `baseHearts = 5`，再新建世界，确认玩家初始最大生命为 10 HP / 五颗心。
+2. 在完成下方配置迁移的旧测试世界中，用已有食物里程碑的玩家首次登录并重连。生命属性基值应为 20 HP，实际生命上限由 SOL Carrot 按五颗心起点和已达成的里程碑计算。检查 T0 脚本没有写入玩家生命属性或旧迁移标记。
 3. 分别吃同一种食物两次和五种不同食物，确认重复食物不重复奖励，达到里程碑后永久增加 1 颗心。
 4. 死亡、重连和独立服务端重启后确认食物进度与生命上限不丢失；两名玩家的进度不能互相覆盖。
 5. 用至少三个不同种子新建世界，检查世界出生点群系及 Cold Sweat 温度：必须落在脚本固定白名单中的常温陆地群系，不能是雪地、冰原、冻原、海洋、沙漠或高温群系；检查出生点外的寒冷和炎热群系仍按种子存在。记录 `[Terra Ascension][spawn-debug]`、`T0 temperate spawn selected` 日志和耗时，若回退原版出生点则记录原因。
@@ -34,6 +34,16 @@
 8. 等待自然刷怪并用命令验证主世界不出现苦力怕；检查旧区块加载时已有苦力怕是否被阻断。
 9. 卸载/重载区块并重启服务端，确认怪物属性没有重复修改。
 10. 执行 `/ftbquests reload`，确认 T0 章节、中文/英文标题、依赖线、任务提交和个人奖励均可用。
+11. 用新玩家测试开局木材。15 个同类原木、16 块木板和分开的混合树种都不应完成任务。将 16 个同类非橡木原木放入同一格后应解锁，领取火把后原木仍在背包。按铜任务的 JEI 提示装配匠魂镐，实挖并熔炼到 4 个铜锭。
+
+### T0 旧世界生命配置迁移
+
+运行 `python3 scripts/validate.py` 检查共享配置和模板的 T0 设置是否一致。运行 `node --test scripts/test_t0_spawn.js` 离线覆盖登录生命、历史标记、重登、怪物属性和出生点。真实世界重开和 SOL Carrot 的食物记录需按上面的清单单独验收。
+
+1. 停服或退出世界，备份旧世界（含玩家数据）和实例里的共享配置。在项目固定的 NeoForge 21.1.268 上，已有的 `<世界>/serverconfig/solcarrot-server.toml` 优先于实例 `config/solcarrot-server.toml`。世界覆盖文件不存在时，加载器使用实例共享文件。若共享文件也不存在，加载器从 `defaultconfigs` 复制模板到实例配置目录。[NeoForge 21.1.268 服务端加载源码](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-sources.jar) · [FML 4.0.45 配置选择源码](https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/4.0.45/loader-4.0.45-sources.jar)
+2. 仓库的共享配置和模板均为五颗心开局，每个里程碑加一颗心。升级旧实例时，将仓库的 T0 设置合并到实际生效的旧副本，并保留有意设置的个性化配置。改一份世界覆盖文件只影响该世界，改实例共享配置会影响该实例所有没有覆盖文件的世界。保留玩家的食物记录，旧玩家重登时会按新规则重新计算奖励。[共享配置](../config/solcarrot-server.toml) · [默认模板](../defaultconfigs/solcarrot-server.toml)
+3. 重开备份副本后，用 `/attribute <玩家> minecraft:generic.max_health base get` 检查属性基值。原版基值为 20 HP，SOL Carrot 在其上施加属性修正量。如果确认旧 T0 脚本将某位玩家的基值改成了 10 HP，且没有其他机制有意修改该值，则只为该玩家用 `/attribute <玩家> minecraft:generic.max_health base set 20` 恢复基值。旧标记 `terraAscensionT0HealthBaselineApplied` 可以作为核对线索。
+4. 重登后用 `/attribute <玩家> minecraft:generic.max_health get` 检查实际生命上限，并核对食物记录。排除临时效果和其他模组的生命修正时，零、一、两个里程碑分别对应 10、12、14 HP，满十个里程碑为 30 HP。属性基值应一直是 20 HP。[SOL Carrot 1.16.6 生命计算源码](https://github.com/Cazsius/Spice-of-Life-Carrot-Edition/blob/412fa94a07d93f09378fc0e3393de38eb0099824/src/main/java/com/cazsius/solcarrot/tracking/MaxHealthHandler.java#L23-L80)
 
 ## T1/T2 首轮验收清单
 

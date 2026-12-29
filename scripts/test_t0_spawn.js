@@ -37,6 +37,9 @@ function world({
 } = {}) {
   let loaded
   let heightmapReads = 0
+  const loginHandlers = []
+  const spawnChecks = []
+  const spawnedHandlers = []
   const writes = []
   const log = []
   const mild = biome('minecraft:plains')
@@ -58,8 +61,13 @@ function world({
       assert.equal(dimension, 'minecraft:overworld')
       loaded = callback
     } },
-    PlayerEvents: { loggedIn() {} },
-    EntityEvents: { checkSpawn() {}, spawned() {} }
+    PlayerEvents: { loggedIn: callback => loginHandlers.push(callback) },
+    EntityEvents: {
+      checkSpawn: (type, callback) => spawnChecks.push({ type, callback }),
+      spawned(type, callback) {
+        spawnedHandlers.push(callback ? { type, callback } : { callback: type })
+      }
+    }
   })
   vm.runInContext(source, scope)
 
@@ -106,7 +114,30 @@ function world({
       level.sharedSpawnPos = pos
     }
   }
-  return { data, writes, log, reads: () => heightmapReads, load: () => loaded({ level }) }
+  function emitSpawn(entity, dimension, handlers = spawnedHandlers) {
+    let cancelled = false
+    const event = { level: { dimension }, entity, cancel: () => { cancelled = true } }
+    for (const { type, callback } of handlers) {
+      if (type === undefined || type === entity.type) callback(event)
+    }
+    return cancelled
+  }
+
+  return {
+    data, writes, log,
+    reads: () => heightmapReads,
+    load: () => loaded({ level }),
+    login(player) {
+      const scheduled = []
+      const server = { scheduleInTicks: (ticks, callback) => scheduled.push({ ticks, callback }) }
+      for (const handler of loginHandlers) handler({ player, server })
+      scheduled.sort((first, second) => first.ticks - second.ticks)
+      for (const { callback } of scheduled) callback()
+      return scheduled.length
+    },
+    spawn: emitSpawn,
+    checkSpawn: (entity, dimension) => emitSpawn(entity, dimension, spawnChecks)
+  }
 }
 
 test('dry column uses the heightmap feet position on first load', () => {
@@ -156,4 +187,103 @@ test('moves an initialized snowy spawn to a dry temperate column once', () => {
   fixture.load()
   assert.equal(fixture.reads(), 1)
   assert.deepEqual(fixture.writes, [new BlockPos(64, 64, 0)])
+})
+
+function livingEntity(type, { baseHealth, health, modifier = 0, flags = {} }) {
+  const savedFlags = new Map(Object.entries(flags))
+  const writes = []
+  return {
+    type, baseHealth, health, modifier, savedFlags, writes,
+    get maxHealth() { return Math.max(1, this.baseHealth + this.modifier) },
+    persistentData: {
+      getBoolean: key => savedFlags.get(key) === true,
+      putBoolean: (key, value) => savedFlags.set(key, value)
+    },
+    isAlive: () => true,
+    setMaxHealth(value) {
+      this.baseHealth = value
+      writes.push(['maxHealthBase', value])
+    },
+    setHealth(value) {
+      this.health = Math.min(value, this.maxHealth)
+      writes.push(['health', value])
+    },
+    setAttributeBaseValue(attribute, value) {
+      writes.push([attribute, value])
+    }
+  }
+}
+
+const oldHealthMarker = 'terraAscensionT0HealthBaselineApplied'
+const mobMarker = 'terraAscensionT0MobBalanced'
+const overworld = 'minecraft:overworld'
+
+// SOL Carrot 1.16.6 adds an attribute modifier to vanilla's 20 HP base.
+// These are post-SOL login states, not a simulation of its food tracking.
+for (const [name, baseHealth, modifier, health, marked] of [
+  ['a five-heart new player', 20, -10, 10, false],
+  ['a player with two food milestones', 20, -6, 13, false],
+  ['a player in an unmigrated world with food rewards', 20, 4, 23, false],
+  ['a player already written by the old script', 10, -6, 4, true]
+]) {
+  test(`preserves the health and save data of ${name} on login and reconnect`, () => {
+    const flags = marked ? { [oldHealthMarker]: true } : {}
+    const player = livingEntity('minecraft:player', { baseHealth, modifier, health, flags })
+    const session = world()
+    for (let login = 0; login < 2; login++) {
+      const scheduled = session.login(player)
+      assert.deepEqual(
+        [player.baseHealth, player.maxHealth, player.health],
+        [baseHealth, baseHealth + modifier, health]
+      )
+      assert.deepEqual(player.writes, [])
+      assert.deepEqual([...player.savedFlags], Object.entries(flags))
+      assert.equal(scheduled, 0)
+    }
+  })
+}
+
+for (const [mob, hp, damage] of [
+  ['zombie', 10, 2], ['husk', 10, 2], ['drowned', 10, 2],
+  ['skeleton', 10, 1.5], ['stray', 10, 1.5], ['bogged', 10, 1.5],
+  ['spider', 9, 2], ['cave_spider', 8, 1.5], ['silverfish', 6, 1],
+  ['endermite', 4, 1], ['witch', 20, 2], ['phantom', 12, 2], ['enderman', 30, 5]
+]) {
+  test(`preserves the T0 ${mob} profile and skips writes after reloading`, () => {
+    const entity = livingEntity(`minecraft:${mob}`, { baseHealth: 40, health: 40 })
+    world().spawn(entity, overworld)
+    assert.deepEqual(entity.writes, [
+      ['maxHealthBase', hp], ['minecraft:generic.attack_damage', damage], ['health', hp]
+    ])
+    assert.equal(entity.savedFlags.get(mobMarker), true)
+
+    entity.health = hp - 1
+    entity.writes.length = 0
+    world().spawn(entity, overworld)
+    assert.deepEqual(entity.writes, [])
+    assert.equal(entity.health, hp - 1)
+  })
+}
+
+test('the general spawn handler leaves players and out-of-scope mobs alone', () => {
+  const session = world()
+  for (const [type, dimension] of [
+    ['minecraft:player', overworld],
+    ['minecraft:blaze', overworld],
+    ['minecraft:zombie', 'minecraft:the_nether']
+  ]) {
+    const entity = livingEntity(type, { baseHealth: 20, health: 20 })
+    assert.equal(session.spawn(entity, dimension), false)
+    assert.deepEqual(entity.writes, [])
+    assert.equal(entity.savedFlags.size, 0)
+  }
+})
+
+test('blocks new and existing creepers only in the overworld', () => {
+  const session = world()
+  const creeper = { type: 'minecraft:creeper' }
+  assert.equal(session.checkSpawn(creeper, overworld), true)
+  assert.equal(session.spawn(creeper, overworld), true)
+  assert.equal(session.checkSpawn(creeper, 'minecraft:the_nether'), false)
+  assert.equal(session.spawn(creeper, 'minecraft:the_nether'), false)
 })

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import subprocess
 import sys
 import tomllib
+import unicodedata
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
@@ -15,6 +17,10 @@ PACK_ROOTS = {"config", "defaultconfigs", "kubejs", "resourcepacks", "mods"}
 TEXT_SUFFIXES = {".md", ".toml", ".py", ".yml", ".yaml", ".json", ".js"}
 TEXT_NAMES = {".gitignore", ".gitattributes", ".packwizignore", ".editorconfig"}
 EXCLUDED_DIRS = {"logs", ".cache", "exported", "probe"}
+EXCLUDED_PACK_SUFFIXES = (
+    ".log", ".tmp", ".bak", ".backup", ".orig", ".rej", ".swp", "~",
+    ".jar", ".jar.disabled", ".pre_performance_backup",
+)
 DOWNLOAD_HEX_LENGTHS = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
 ERRORS: list[str] = []
 
@@ -38,10 +44,11 @@ def in_pack(name: str) -> bool:
     """Project distribution policy; official packwiz refresh still owns the index."""
     path = PurePosixPath(name)
     return (
-        path.parts[0] in PACK_ROOTS
+        bool(path.parts)
+        and path.parts[0] in PACK_ROOTS
         and path.name not in {"README.md", ".gitkeep", ".DS_Store", "Thumbs.db"}
         and not EXCLUDED_DIRS.intersection(path.parts)
-        and not name.endswith((".log", ".tmp", ".jar", ".jar.disabled", ".pre_performance_backup"))
+        and not name.endswith(EXCLUDED_PACK_SUFFIXES)
         and not (
             path.parts[:2] == ("config", "inventoryprofilesnext")
             and (
@@ -123,6 +130,15 @@ def check_download_metadata(name: str, metadata: dict) -> None:
                       f"Expected a nonempty string for update.{provider}.{field}: {name}")
 
 
+def json_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
 def check_pack(toml_files: dict[str, dict], files: list[str]) -> None:
     pack = toml_files.get("pack.toml")
     index = toml_files.get("index.toml")
@@ -131,49 +147,104 @@ def check_pack(toml_files: dict[str, dict], files: list[str]) -> None:
         return
     check(pack.get("name") == "Terra Ascension", "Unexpected pack name")
     check(pack.get("pack-format") == "packwiz:1.1.0", "Unexpected pack format")
-    versions = pack.get("versions", {})
+    versions = pack.get("versions")
+    if not isinstance(versions, dict):
+        ERRORS.append("pack.toml versions must be a table")
+        return
     check(versions.get("minecraft") == "1.21.1", "Minecraft must remain 1.21.1")
     check(versions.get("neoforge") == "21.1.268", "NeoForge must remain 21.1.268")
     check(not {"forge", "fabric", "quilt"}.intersection(versions), "Do not mix loaders")
-    reference = pack.get("index", {})
+    reference = pack.get("index")
+    if not isinstance(reference, dict):
+        ERRORS.append("pack.toml index must be a table")
+        return
     check(reference.get("file") == "index.toml", "Index must stay at repository root")
     check(reference.get("hash-format") == "sha256", "Project index reference must use sha256")
     check(reference.get("hash") == hashlib.sha256((ROOT / "index.toml").read_bytes()).hexdigest(), "Stale pack.toml index hash; run packwiz refresh")
-    check(index.get("hash-format") == "sha256", "Project index must use sha256")
+    index_hash_format = index.get("hash-format")
+    check(index_hash_format == "sha256", "Project index must use sha256")
 
     entries = index.get("files", [])
     if not isinstance(entries, list):
         ERRORS.append("index.toml files must be an array")
         return
+    known_files = set(files)
     seen: set[str] = set()
+    portable_paths: dict[str, str] = {}
+    mod_destinations: dict[tuple[str, str], str] = {}
     for entry in entries:
         if not isinstance(entry, dict) or not isinstance(entry.get("file"), str):
             ERRORS.append("Invalid index entry")
             continue
         name = entry["file"]
         relative = PurePosixPath(name)
-        safe = bool(name) and not relative.is_absolute() and ".." not in relative.parts and "\\" not in name and ":" not in name
+        safe = (
+            bool(relative.parts) and not relative.is_absolute() and ".." not in relative.parts
+            and relative.as_posix() == name and "\\" not in name and ":" not in name
+            and all(part == part.rstrip(" .") for part in relative.parts)
+        )
         check(safe, f"Unsafe index path: {name}")
         if not safe:
             continue
         check(name not in seen, f"Duplicate index path: {name}")
         seen.add(name)
+        portable = unicodedata.normalize("NFC", name).casefold()
+        previous = portable_paths.setdefault(portable, name)
+        check(previous == name, f"Pack paths collide on a case-insensitive filesystem: {previous} and {name}")
         check(in_pack(name), f"Non-distributable file in index: {name}")
-        check(name in files, f"Indexed file is not tracked or available for Git: {name}")
+        check(name in known_files, f"Indexed file is not tracked or available for Git: {name}")
         path = ROOT / name
         if not path.is_file() or not path.resolve().is_relative_to(ROOT):
             ERRORS.append(f"Missing or external indexed file: {name}")
             continue
-        check(entry.get("hash-format", index["hash-format"]) == "sha256", f"Expected sha256 index entry: {name}")
+        check(entry.get("hash-format", index_hash_format) == "sha256", f"Expected sha256 index entry: {name}")
         check(entry.get("hash") == hashlib.sha256(path.read_bytes()).hexdigest(), f"Stale index hash: {name}")
         check(bool(entry.get("metafile", False)) == name.endswith(".pw.toml"), f"Incorrect metafile flag: {name}")
         if name.endswith(".pw.toml"):
             metadata = toml_files.get(name, {})
-            check(metadata.get("side") in {"client", "server", "both"}, f"Record explicit side: {name}")
-            check(bool(metadata.get("name")) and bool(metadata.get("filename")), f"Missing metadata identity: {name}")
+            side = metadata.get("side")
+            filename = metadata.get("filename")
+            valid_side = side in ("client", "server", "both")
+            valid_name = (
+                isinstance(filename, str) and filename.lower().endswith(".jar")
+                and filename == filename.strip(" .") and bool(filename[:-4])
+                and not any(char in filename for char in '/\\:*?"<>|')
+            )
+            check(valid_side, f"Record explicit side: {name}")
+            check(bool(metadata.get("name")), f"Missing mod name: {name}")
+            check(valid_name, f"Expected a bare JAR filename: {name}")
+            if valid_side and valid_name:
+                platforms = ("client", "server") if side == "both" else (side,)
+                jar = unicodedata.normalize("NFC", filename).casefold()
+                for platform in platforms:
+                    previous = mod_destinations.setdefault((platform, jar), name)
+                    check(previous == name, f"Duplicate {platform} JAR destination: {previous} and {name}")
             check_download_metadata(name, metadata)
     expected = {name for name in files if in_pack(name)}
     check(seen == expected, f"Index/content mismatch: missing={sorted(expected - seen)}, extra={sorted(seen - expected)}")
+
+
+def check_solcarrot_config(toml_files: dict[str, dict]) -> None:
+    shared = toml_files.get("config/solcarrot-server.toml")
+    template = toml_files.get("defaultconfigs/solcarrot-server.toml")
+    if shared is None or template is None:
+        ERRORS.append("SOL Carrot requires a shared server config and a default template")
+        return
+
+    for section, expected_settings in template.items():
+        actual_settings = shared.get(section)
+        if not isinstance(expected_settings, dict) or not isinstance(actual_settings, dict):
+            ERRORS.append(f"SOL Carrot section must be a table in both configs: {section}")
+            continue
+
+        for key, expected in expected_settings.items():
+            actual = actual_settings.get(key)
+            check(type(actual) is type(expected) and actual == expected,
+                  f"SOL Carrot setting differs between shared config and template: {section}.{key}")
+
+    milestones = template.get("milestones")
+    base_hearts = milestones.get("baseHearts") if isinstance(milestones, dict) else None
+    check(type(base_hearts) is int and base_hearts == 5, "SOL Carrot T0 must start at five hearts")
 
 
 def main() -> int:
@@ -201,9 +272,12 @@ def main() -> int:
                 check_markdown(path, content)
             elif path.suffix == ".toml":
                 parsed_toml[name] = tomllib.loads(content)
+            elif path.suffix == ".json" and name.startswith(("kubejs/assets/", "kubejs/data/")):
+                json.loads(content, object_pairs_hook=json_object)
         except (UnicodeError, tomllib.TOMLDecodeError, ValueError) as exc:
             ERRORS.append(f"{name}: {exc}")
     check_pack(parsed_toml, files)
+    check_solcarrot_config(parsed_toml)
     if ERRORS:
         for error in ERRORS:
             print(f"ERROR: {error}")

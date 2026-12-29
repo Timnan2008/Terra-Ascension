@@ -1,11 +1,7 @@
 // Terra Ascension — T0 survival baseline for Minecraft 1.21.1 + NeoForge.
 //
-// Health growth is configured by Spice of Life: Carrot Edition in
-// defaultconfigs/solcarrot-server.toml. The one-time player migration below
-// only repairs the T0 starting value for players created before the server
-// config was applied; after that marker is saved, SOL Carrot owns all growth.
-
-const TA_T0_PLAYER_BASE_HEALTH = 10.0
+// Spice of Life: Carrot Edition owns the player's starting health and food
+// bonuses through its server config. Only mob health is set here.
 
 // Spawn selection is intentionally allowlist-based. These IDs were checked
 // against the biome JSON shipped by the terrain mods in the Terra Ascension
@@ -289,26 +285,6 @@ LevelEvents.loaded('minecraft:overworld', event => {
   }
 
   data.putBoolean('terraAscensionT0SpawnInitialized', true)
-})
-
-// Repair players in an existing world whose serverconfig was generated with
-// the old 10-heart default. This is intentionally one-shot: future health
-// increases must come from SOL Carrot's unique-food milestones.
-PlayerEvents.loggedIn(event => {
-  const player = event.player
-  const data = player.persistentData
-  if (data.getBoolean('terraAscensionT0HealthBaselineApplied')) return
-
-  event.server.scheduleInTicks(5, () => {
-    if (!player.isAlive()) return
-
-    player.setMaxHealth(TA_T0_PLAYER_BASE_HEALTH)
-    if (player.health > TA_T0_PLAYER_BASE_HEALTH) {
-      player.setHealth(TA_T0_PLAYER_BASE_HEALTH)
-    }
-    data.putBoolean('terraAscensionT0HealthBaselineApplied', true)
-    console.info(`[Terra Ascension] Applied T0 player baseline health to ${player.name}.`)
-  })
 })
 
 // Stop creepers before natural spawning, and also remove overworld creepers

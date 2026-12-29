@@ -31,11 +31,10 @@
 			]
 			tasks: [
 				{
-					consume_items: false
-					count: 16L
+					advancement: "terra_ascension:progression/t0_collect_logs"
+					criterion: ""
 					id: "6000000000001001"
-					item: { count: 1, id: "minecraft:oak_log" }
-					type: "item"
+					type: "advancement"
 				}
 			]
 			x: 0.0d

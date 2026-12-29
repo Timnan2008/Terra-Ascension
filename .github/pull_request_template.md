@@ -5,7 +5,7 @@
 ## 验证
 
 - [ ] 已运行仓库检查与 `git diff --check`
-- [ ] 如修改分发内容，已刷新 Packwiz 索引
+- [ ] 如修改分发内容，已刷新 Packwiz 索引并用 `python scripts/check_packwiz_refresh.py` 复验
 - [ ] 已更新相关设计/兼容性文档与 CHANGELOG
 - [ ] 未加入 JAR、存档、运行日志或私密数据
 

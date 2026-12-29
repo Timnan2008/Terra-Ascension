@@ -5,11 +5,11 @@
 	quest.6000000000000101.title: "01 · Find Timber"
 	quest.6000000000000101.quest_subtitle: "Reliable wood is the first shared input for tools, fire, shelter and storage."
 	quest.6000000000000101.quest_desc: [
-		"Collect 16 oak logs."
+		"Gather at least 16 of any one log type in a single stack. Planks do not count."
 		"This is more than a quantity check: logs become planks, sticks, a workbench, torches and your first storage space."
 		"Tip: bring the resource back toward the mild starting area instead of spending the first night in an uncomfortable biome."
 	]
-	task.6000000000001001.title: "Collect 16 oak logs"
+	task.6000000000001001.title: "Collect 16 logs of one type"
 	quest.6000000000000102.title: "02 · Set Up a Workbench"
 	quest.6000000000000102.quest_subtitle: "Turn a temporary camp into a repeatable manufacturing point."
 	quest.6000000000000102.quest_desc: [
@@ -23,7 +23,7 @@
 	quest.6000000000000103.quest_desc: [
 		"Obtain a campfire and keep the base near the mild starting area."
 		"A campfire helps process food, light the first shelter and give the camp a clear center during the first night."
-		"Tip: the spawn script searches for a mild area only when the world initializes; once found, avoid moving the main base into obviously hot or cold terrain."
+		"Tip: camp in a temperate area. Loading an older world can move the world spawn if its previous position is unsafe."
 	]
 	task.6000000000001003.title: "Obtain a campfire"
 	quest.6000000000000104.title: "04 · Start a Varied Diet"
@@ -49,7 +49,7 @@
 	quest.6000000000000106.quest_desc: [
 		"Obtain 4 copper ingots."
 		"Copper will support T1 smeltery equipment and basic materials; collecting it now prevents the next phase from starting with another trip back to zero."
-		"Tip: organize the metal stock and reserve space for a melter, casting equipment and later wire processing."
+		"Tip: find the Tinkers' pickaxe parts and assembly in JEI. Confirm the tool can mine copper ore, then use JEI to find this pack's route from raw copper to ingots."
 	]
 	task.6000000000001007.title: "Obtain 4 copper ingots"
 	quest.6000000000000107.title: "07 · T0 Primitive Survival Complete"

@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     name: Validate (${{ matrix.os }})
@@ -25,5 +29,12 @@ jobs:
           python-version: '3.11'
       - name: Validate repository files
         run: python scripts/validate.py
+      - name: Run metadata regression tests
+        run: python scripts/test_validate.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run gameplay script regressions
+        run: node --test scripts/equipment-storage.test.mjs scripts/test_t0_spawn.js
       - name: Check latest commit whitespace
         run: git show --format= --check HEAD

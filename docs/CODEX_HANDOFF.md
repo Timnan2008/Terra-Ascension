@@ -19,7 +19,7 @@
 - 本地 `fix/packwiz-index-integrity` 分支修复 `main@a9d20cb` 的 Packwiz 解析问题，重算分发索引及两个装备脚本哈希。仓库静态检查通过，平台导出和游戏实测待执行。
 - 固定平台：Minecraft 1.21.1、NeoForge、Java 21。
 - 已准备：文档、目录说明、协作模板、仓库检查、Packwiz 元数据和 T0–T2 第一版实现。
-- T0 已加入：`defaultconfigs/solcarrot-server.toml`、主世界重生点/怪物基线 KubeJS 脚本，以及 `config/ftbquests/quests/` 的原始生存任务章节。T0 脚本包含一次性的旧玩家 10 HP 基线迁移；迁移后由 SOL Carrot 接管食物生命成长。
+- T0 的 SOL Carrot 共享配置和默认模板已对齐为五颗心起点，每个里程碑加一颗心。KubeJS 处理主世界重生点和怪物基线，原始生存由 FTB Quests 任务章节引导。旧世界配置与已受影响玩家的属性基值需按迁移说明核对。[旧世界迁移和验收步骤](TESTING.md#t0-旧世界生命配置迁移)
 - 2026-12-23 性能排查：旧装备脚本的 `ItemStack.is(TagKey)` Rhino 重载歧义导致 JEI/创造背包持续报错和超大日志；已改为启动期生成的装备 ID 查询。T0 出生搜索现在使用由测试包地形模组群系 JSON 整理出的固定常温白名单，雪地/冰原等不在名单内；最多对三个候选求地表，并对旧存档不合格出生点执行迁移。运行效果仍需新世界与旧存档实测；配方输出扫描已加入耗时日志。
 - 材料命名空间清理：仓库中旧的 `kubejs/data/terra_ascension/tinkering/materials/` 与 `kubejs/data/tconstruct/tinkering/materials/` 有 53 个同名 JSON；已保留完整且数值更新的 `tconstruct:` 材料，删除旧材料数据。原 `terra_ascension` 语言文件改用于新温度升级。已有工具若保存了 `terra_ascension:` 材料 ID，需要单独验证旧存档迁移。
 - 2026-12-23 装备数值与温度升级：13 种被覆盖材料按当前 Neo Tinkers JAR、Mekanism 配置、Ender IO 暗钢及 Eternal Starlight 深银/Unrealium 原装备数值补齐下限，强化黑曜石工具头固定 2500。新增两条可共存、可升到 3 级的 T1 护甲升级，附中英文工匠书页和图标。
@@ -39,7 +39,7 @@
 - 装备脚本已完成静态编写，但配方匹配范围、Neo Tinkers 部件注册名、原模组装备属性和实际 JEI/游戏内路径仍待验证。
 - NeoForge 21.1.268 是项目固定基线；它有官方元数据，但不是完整模组集的兼容性结论。
 - Packwiz CLI 已安装到本机忽略目录 `tools/bin/packwiz.exe`，并用真实 `packwiz refresh` 重建了 `index.toml`；尚未做平台导出，具体记录见 [VALIDATION](VALIDATION.md)。
-- 许可证、太空模组、外星实现和终局实现未决定；T0 食物奖励阶梯与怪物曲线已有第一版基线，但仍待游戏平衡测试。
+- 太空探索已固定 Stellaris 1.4.25，天体生态通过静态核对。首次接触和波次接口仍待实现，见[外星入侵](ALIEN_INVASION.md)。项目许可证和终局实现仍未决定；T0 食物奖励阶梯与怪物曲线已有第一版基线，平衡待测。
 - 初始化分支为 `chore/project-initialization`；发布状态见 [VALIDATION](VALIDATION.md)。初始化 PR 合并后才从 `main` 建立 `dev`。
 
 ## 复制给朋友的 Codex

@@ -1,5 +1,5 @@
 # 新世界配置模板
 
-存放经过核验、需要在创建世界时提供的服务端配置模板。`solcarrot-server.toml` 为 T0 的五颗心起点和食物多样性奖励配置；`immersiveengineering-server.toml` 为 T2 的官方机器时间/能耗倍率。它们只服务于新世界默认值，不会自动覆盖已有世界的 `serverconfig`。
+存放经过核验、需要在创建世界时提供的服务端配置模板。`solcarrot-server.toml` 为 T0 的五颗心起点和食物多样性奖励配置；`immersiveengineering-server.toml` 为 T2 的官方机器时间/能耗倍率。NeoForge 21.1.268 在实例缺少对应共享配置时用模板生成配置。已有世界的 `serverconfig` 覆盖优先于实例共享配置。
 
 已有存档升级必须制定备份、差异合并和回滚步骤。这里不存放真实存档或玩家数据；本说明不分发。

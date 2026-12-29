@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "collect_logs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:logs",
+            "count": { "min": 16 }
+          }
+        ]
+      }
+    }
+  }
+}
