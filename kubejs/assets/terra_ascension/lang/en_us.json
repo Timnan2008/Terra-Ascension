@@ -5,6 +5,6 @@
   "modifier.terra_ascension.heat_insulation": "Cool Lining",
   "modifier.terra_ascension.heat_insulation.flavor": "Damp clay draws away some heat.",
   "modifier.terra_ascension.heat_insulation.description": "While worn, brings effective ambient temperatures above 20°C closer to 20°C. Each level removes 75% of the remaining gap.",
-  "tooltip.terra_ascension.heat_insulation": "Heat protection (gap reduced by this piece): %s",
-  "tooltip.terra_ascension.cold_insulation": "Cold protection (gap reduced by this piece): %s"
+  "tooltip.terra_ascension.heat_insulation": "Cooling lining Lv. %s · This piece reduces heat gap by %s",
+  "tooltip.terra_ascension.cold_insulation": "Warmth lining Lv. %s · This piece reduces cold gap by %s"
 }

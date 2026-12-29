@@ -60,7 +60,7 @@ KubeJS 1.21.1 文档支持 `EntityEvents.checkSpawn`、`EntityEvents.spawned`、
 | 村民 / 流浪商人 | 交易物品替换 | 监听 `PlayerInteractEvent.EntityInteract` 与 `PlayerContainerEvent.Open`，在交易前重建 `MerchantOffer`，把原版/模组装备结果替换为对应 Neo Tinkers 装备；依赖 `MerchantOffer(ItemCost, Optional<ItemCost>, ItemStack, int, int, float)` 构造函数，若 1.21.1 版本变动需复核 |
 | Immersive Engineering | T2 焦炉、高炉、合金炉和电力多方块 | 1.21.1 分支源码确认 `immersiveengineering:coke_oven`、`blast_furnace`、`alloy` 配方类型及 `machines.*` 服务端倍率键；脚本/配置未运行 |
 | Immersive Petroleum | T2 石油路线的模组元数据前置 | 当前 `.pw.toml` 固定 1.21.1 文件；本轮未修改其配方，石油加工仍待后续阶段验证 |
-| KubeJS Immersive Engineering addon | T2 配方事件注册 | KubeJS 1.21.1 文档列出 `coke_oven`、`blast_furnace`、`alloy` 等 schema；本地未启动游戏确认 NeoForge 组合行为 |
+| KubeJS + Immersive Engineering | T2 炉子配方计时 | 固定版 IE 三个炉子序列化器都读取数值 `time`，缺省为 200 刻。脚本用 KubeJS 的 JSON 合并接口只更新这一字段，兼容无专用配方 schema 的情况。实际加载与计时仍待实机验收。 |
 
 模组细目见 [MOD_LIST.md](MOD_LIST.md)。未完成以上核验前，不开始编写依赖这些模组的实际配方或属性脚本。
 

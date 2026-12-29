@@ -32,7 +32,7 @@
 		"Confirm that you have eaten at least five different foods."
 		"Spice of Life: Carrot Edition records food types, not repeated servings; eating the same food again does not create another diversity milestone."
 		"Use /foodlist size to check the record, then complete the task manually. Each milestone permanently adds 1 heart to maximum health."
-		"Tip: begin with easy crops, meat and bread, and leave expensive industrial meals for later phases."
+		"Start with the bread from the workbench quest and plant the wheat seeds from the campfire quest while you look for other foods. If you find Farmer's Delight Wild Carrots, break them to get carrots. Save one to plant and try one if you have a spare."
 	]
 	task.6000000000001004.title: "Eat five different foods"
 	quest.6000000000000105.title: "05 · Plant a Small Farm"
@@ -70,6 +70,7 @@
 	quest.6000000000000201.quest_desc: [
 		"Obtain a Seared Melter."
 		"The melter is the small T1 entry point: it handles limited batches and teaches the relationship between fuel, heat, molten metal and output."
+		"Gather extra clay balls, sand and gravel for Grout, then smelt it into Seared Bricks for the next pieces of equipment. Set aside some wood too. Planks and sticks make Patterns, and Patterns plus planks let you make the Tinker Station ahead of time."
 		"Tip: check the heater-to-melter connection and verify that molten metal actually appears before adding valuable materials."
 	]
 	task.6000000000003001.title: "Obtain a Seared Melter"
@@ -127,33 +128,35 @@
 	quest.6000000000000301.title: "01 · Build a Coke Oven"
 	quest.6000000000000301.quest_subtitle: "Coke and creosote open the industrial revolution as the first managed by-products."
 	quest.6000000000000301.quest_desc: [
-		"Prepare 27 Coke Bricks."
+		"Build with 27 Coke Bricks, then form the Coke Oven with the Engineer's Hammer."
 		"The coke oven turns coal into an industrial fuel and produces creosote; fuel becomes a managed production resource instead of a simple consumable."
 		"Tip: 27 bricks form a complete multiblock, not a single block. Plan input, output and liquid storage before the oven is finished."
 	]
-	task.6000000000005001.title: "Prepare 27 Coke Bricks"
+	task.6000000000005001.title: "Form the Coke Oven"
 	quest.6000000000000302.title: "02 · Build a Blast Furnace"
 	quest.6000000000000302.quest_subtitle: "Higher-temperature processing moves steel beyond primitive melting."
 	quest.6000000000000302.quest_desc: [
-		"Prepare 27 Blast Bricks."
+		"Build with 27 Blast Bricks, then form the Blast Furnace with the Engineer's Hammer."
 		"The blast furnace handles the high-temperature step of the industrial era and is the key bridge from basic iron to steel."
+		"While sourcing Nether Bricks and Magma Blocks, set aside regular Bricks and Sandstone for the next step. Those two ingredients are enough to craft all eight Alloy Bricks ahead of time."
 		"Tip: confirm coke supply and output room before assembling it; the controller interface appears only after the multiblock is valid."
 	]
-	task.6000000000005002.title: "Prepare 27 Blast Bricks"
+	task.6000000000005002.title: "Form the Blast Furnace"
 	quest.6000000000000303.title: "03 · Build an Alloy Kiln"
 	quest.6000000000000303.quest_subtitle: "Industrial materials often depend on a recipe relationship between several metals."
 	quest.6000000000000303.quest_desc: [
-		"Prepare 8 Alloy Bricks."
+		"Build a solid 2×2×2 cube from eight Alloy Bricks and form the kiln with the Engineer's Hammer."
 		"The alloy kiln makes you track ratios, temperature, input order and output storage instead of treating every material as a one-ingredient recipe."
-		"Tip: arrange eight Alloy Bricks in a solid 2×2×2 cube and form it with the Engineer's Hammer. Use JEI to check ingredients and leave room for output."
+		"Once assembled, use JEI to check the ingredients and leave room for the output."
 	]
-	task.6000000000005003.title: "Prepare 8 Alloy Bricks"
+	task.6000000000005003.title: "Form the Alloy Kiln"
 	quest.6000000000000304.title: "04 · Connect Basic Generation"
 	quest.6000000000000304.quest_subtitle: "Move from hand-fed heat to repeatable electricity for industrial machines."
 	quest.6000000000000304.quest_desc: [
 		"Craft a Windmill and a Kinetic Dynamo."
 		"Follow the Engineer's Manual to attach the Windmill to the Kinetic Dynamo, leaving clearance for the blades."
-		"Tip: connect a low-voltage line to a capacitor or machine. Check that it charges or runs before expanding."
+		"Connect a low-voltage line to a capacitor or machine. Check that it charges or runs before expanding."
+		"Once you have completed the Windmill and Kinetic Dynamo quest, expand to suit your base. If the Windmill has open space in front, add Windmill Sails made from Tough Fabric. If you have room to channel flowing water, craft a Waterwheel from a steel ingot and Waterwheel Segments and connect it to a second Kinetic Dynamo. See the Engineer's Manual for placement."
 	]
 	task.6000000000005004.title: "Obtain a Kinetic Dynamo"
 	task.6000000000005009.title: "Obtain a Windmill"

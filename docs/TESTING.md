@@ -52,13 +52,14 @@
 1. 执行 `/reload`，确认没有 T1/T2 KubeJS 脚本错误，并记录每个脚本实际修改的配方数量。
 2. 检查 `tconstruct:melting`、`tconstruct:ore_melting` 和 casting 配方的时间，确认材料量、温度、输出不变。
 3. 建造 T1 的焦黑熔炼炉、冶炼炉和 Tinker Station，确保不依赖 T2 的电力设备。
-4. 新建世界，确认 `immersiveengineering-server.toml` 被复制到世界 `serverconfig`；已有世界只在备份后手动迁移。
+4. 新建世界，确认实际生效的是实例的 `config/immersiveengineering-server.toml`。若同名世界文件已存在，NeoForge 优先使用 `<世界>/serverconfig/` 内的文件。共享文件缺失时才从模板生成共享文件。
 5. 检查 IE 焦炉、高炉和合金炉配方，确认时间倍率分别约为 4x、3x、2x。
-6. 检查 IE 金属冲压机、粉碎机、电弧炉等官方配置倍率，确认时间减半且单次总能耗大致不变。
+6. 在相同世界条件和足量供电下，对比两组各加工一件的耗时与耗能。对照组将目标机器两项倍率都设为 1.0。模板组的冲压机与粉碎机应约为四分之一处理时间、单件总耗能近似相同；电弧炉应约为一半时间、单件总耗能近似相同。固定版的键名反接说明见下面的 T3 验收。
 7. 执行 `/ftbquests reload`，确认 `terra_ascension_t1` 与 `terra_ascension_t2` 的章节、语言、依赖和任务物品均可加载。
 8. 从 T0 最后一项依次完成 T1/T2，确认没有任务奖励直接跳过当前时代的机器或终局材料。
 9. 用风车和动能发电机给低压储能块或设备供电，确认两件设备都能用生存材料合成，并记录实际充电或运转。
 10. 在生存中用工程师锤分别组装冲压机和粉碎机，确认对应任务解锁，并用真实加工产出核对两台设备都能运行。旧测试档先备份，再检查任务进度和已领取奖励是否需迁移。
+11. 在 T2 合金炉任务解锁后，持有 8 块合金炉砖应保持任务未完成。用工程师锤将 2×2×2 实心结构组装成合金炉后，应完成任务。用焦炉或高炉验证不会误触发。用备份副本检查已领取合金炉任务奖励的旧存档仍保留进度；旧存档中已建造但未完成任务的合金炉需重新组装一次。
 
 ## T3 IE → Mekanism 首轮验收
 
@@ -66,7 +67,7 @@
 2. 未制作 IE 钢制工程组件时，确认 Mekanism 基础机器和基础发电机不能合成；完成 IE 钢铁、钢板和工程组件路线后，确认相同配方可以合成。
 3. 检查使用 `mekanism:steel_casing` 的目标配方，确认还需要 `immersiveengineering:heavy_engineering`，不能用普通 Mekanism 钢制外壳直接绕过 IE 重型工程组件。
 4. 新建世界测试 IE 加速：金属冲压机、粉碎机、挤压机、发酵机、自动工作台、灌装机、搅拌机和锯木机应为四分之一时间、四倍每刻能耗；电弧炉应保持二分之一时间。
-5. 对已有世界先备份，再将更新后的 `immersiveengineering-server.toml` 合并到该世界的 `serverconfig`；只更新 `defaultconfigs` 不会覆盖已有世界。
+5. 对已有世界先备份，再在停服时把模板的九个机器节的两项倍率合并到实际生效的文件。已有世界覆盖时用 `<世界>/serverconfig/immersiveengineering-server.toml`，否则用实例的 `config/immersiveengineering-server.toml`，保留世界自身的其他配置。固定版 12.4.2-194 将 `energyModifier` 用于处理时间、`timeModifier` 用于单件总能耗。八台早期机器依次填 0.25 和 1.0，电弧炉依次填 0.5 和 1.0。升级 IE 前重新核对键的语义。只更新 `defaultconfigs` 不会覆盖已有世界。[固定版配置绑定](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/config/IEServerConfig.java#L321-L332) · [配方时间和总耗能](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/api/java/blusunrize/immersiveengineering/api/crafting/MultiblockRecipe.java#L99-L122)
 6. 用 JEI 检查 Mekanism 的工厂升级链仍需先获得基础 Mekanism 机器，不能通过配方替换直接跳到高级工厂。
 
 ## Neo Tinkers 装备兼容首轮验收

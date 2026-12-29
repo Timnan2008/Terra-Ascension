@@ -63,6 +63,16 @@ class ValidatePackTest(unittest.TestCase):
                 self.assertFalse(validate.in_pack("config/example.toml" + suffix))
         self.assertTrue(validate.in_pack("config/example.toml"))
 
+    def test_ie_machine_multipliers_match_the_template(self):
+        validate.check_ie_machine_config(self.parsed)
+        self.assertEqual(validate.ERRORS, [])
+
+    def test_ie_machine_mismatch_in_shared_config_is_rejected(self):
+        machines = self.parsed["config/immersiveengineering-server.toml"]["machines"]
+        machines["metal_press"]["energyModifier"] = 1.0
+        validate.check_ie_machine_config(self.parsed)
+        self.assertTrue(any("metal_press.energyModifier" in error for error in validate.ERRORS))
+
     def test_duplicate_resource_json_key(self):
         with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
             json.loads('{"key":1,"key":2}', object_pairs_hook=validate.json_object)

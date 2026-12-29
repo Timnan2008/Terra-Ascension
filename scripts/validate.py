@@ -247,6 +247,24 @@ def check_solcarrot_config(toml_files: dict[str, dict]) -> None:
     check(type(base_hearts) is int and base_hearts == 5, "SOL Carrot T0 must start at five hearts")
 
 
+def check_ie_machine_config(toml_files: dict[str, dict]) -> None:
+    shared = toml_files.get("config/immersiveengineering-server.toml", {}).get("machines")
+    template = toml_files.get("defaultconfigs/immersiveengineering-server.toml", {}).get("machines")
+    if not isinstance(shared, dict) or not isinstance(template, dict) or not template:
+        ERRORS.append("Immersive Engineering requires machine settings in both server configs")
+        return
+    for name, settings in template.items():
+        current = shared.get(name)
+        if not isinstance(settings, dict) or not isinstance(current, dict):
+            ERRORS.append(f"Immersive Engineering machine must be a table in both configs: {name}")
+            continue
+        for key in ("energyModifier", "timeModifier"):
+            expected = settings.get(key)
+            actual = current.get(key)
+            check(type(expected) in (int, float) and type(actual) in (int, float) and actual == expected,
+                  f"Immersive Engineering setting differs between shared config and template: {name}.{key}")
+
+
 def main() -> int:
     files = repository_files()
     parsed_toml: dict[str, dict] = {}
@@ -278,6 +296,7 @@ def main() -> int:
             ERRORS.append(f"{name}: {exc}")
     check_pack(parsed_toml, files)
     check_solcarrot_config(parsed_toml)
+    check_ie_machine_config(parsed_toml)
     if ERRORS:
         for error in ERRORS:
             print(f"ERROR: {error}")

@@ -1026,15 +1026,15 @@ hash = "f7ab54a4c72362f91c722081f29fc145fc6b2cc6f4814817243b5d209da2db8c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/terra_ascension_t0.snbt"
-hash = "20a1f5f8fbaea1e3cd15bf2aff003323c11c2c5a887b1823bd1590666a84effb"
+hash = "ba9e884cd3c3012c673a7272ee297f18576280aa8b36b4581120b8dce72bcdaa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/terra_ascension_t1.snbt"
-hash = "89c8b5338b06c353affb848fd9056fc7519a5b9bb70539db2adfc3a4585ba513"
+hash = "990dfd3712ec048ac4ecbfaf80a081ec0de8f119cc7561136cd235d4a3980e94"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/terra_ascension_t2.snbt"
-hash = "5e0b5198ea73d05b8f5edd4bbefe6c0dcf1adb37585712ea18e49e34f97fc13c"
+hash = "b15aeb9a23c3838700343e93b260d77ec81e6bdf33db4bdb9d05f73aef0b4f26"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -1042,11 +1042,11 @@ hash = "27a578286f693b0fcdf521c068cdb6b57863975b0290dde25712fe9662782d6e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "d832b36fb1f5f5be4848b51fdb6c83a61224e9651fc127bbedc3d79d198f04a1"
+hash = "046959e71313deca3095c6ae937b26ba45771405c9724462f4b51f2f1bb32e51"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "4f6351e3c170303f38031c375362f0bed01adf723f9657f28b48d92a4b6043a5"
+hash = "ecfdbc966e658ee687daa39ed091fc8416a22de7f14909f6618d943b957d4d19"
 
 [[files]]
 file = "config/ftbteams-server.snbt"
@@ -1110,7 +1110,7 @@ hash = "912425e0f8128c386af08b3ffe7caf82b3a01eac44b617e466295d5078696827"
 
 [[files]]
 file = "config/immersiveengineering-server.toml"
-hash = "224890fd3a08bcfd70ad4ffcd277b13843610006658ddf7e26b5b864f2663e53"
+hash = "5342b842b2866ae5dca75aace5e123ff1cc854834a23676db44624dea802c9b7"
 
 [[files]]
 file = "config/immersiveengineering-startup.toml"
@@ -1794,7 +1794,7 @@ hash = "1ef5b353e136e98d1f65aba1b42d0b92a9b1a3b917dd6d8c205eee2f93b55796"
 
 [[files]]
 file = "defaultconfigs/immersiveengineering-server.toml"
-hash = "fe3e73a59f5bbeed9a5565d4bf224c146088eacbff4ce71112fd685ec83ca789"
+hash = "d50e574f77649dd4cb76a9b0fe01d025f80ca6c97c2b0ef379470ff7bd4a5c3d"
 
 [[files]]
 file = "defaultconfigs/solcarrot-server.toml"
@@ -1950,27 +1950,91 @@ hash = "943f83753f8dababb83c7a9fd6c06d8512dbabcc069679564eaf9903b5c1072c"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/lang/en_us.json"
-hash = "135fddb25295a2b79f275e9ce48f444e2705ee84cb1a794cabd8ac5ab040c784"
+hash = "4dec71041fdb2a297c42e7e923eb645370c65cb8636b442bec6e52a3803f7f30"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/lang/zh_cn.json"
-hash = "c00b03a597de0a97e5a0e86b2214b241f726055591bfaa9d0ad676afb6855ae7"
+hash = "97dca71f66ba06d80a8b9f6a3c8fe0384fccf63d7b374117fa916bfa442c4f85"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/textures/gui/modifiers/armor/cold_insulation.png"
-hash = "6e86592bc73ad6a5e424b3dd88dd3073d37a56691bf64eda93e7a3e2d94330cf"
+hash = "76a0e3fa4f9314bf0c6b5f08921f80a9c7dd9c14b3718899fb46b6088f8d2792"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/textures/gui/modifiers/armor/heat_insulation.png"
-hash = "7ee2567cad8b1e3ddf0ae035f7f6625fcdb672831c2f864c4469fcca58af2ac3"
+hash = "0d141ac47f02326be1b4c62f9363ac09d11c0e3c57176a8fe9c28c892cd2a908"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/textures/gui/modifiers/cold_insulation.png"
-hash = "6e86592bc73ad6a5e424b3dd88dd3073d37a56691bf64eda93e7a3e2d94330cf"
+hash = "76a0e3fa4f9314bf0c6b5f08921f80a9c7dd9c14b3718899fb46b6088f8d2792"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/textures/gui/modifiers/heat_insulation.png"
-hash = "7ee2567cad8b1e3ddf0ae035f7f6625fcdb672831c2f864c4469fcca58af2ac3"
+hash = "0d141ac47f02326be1b4c62f9363ac09d11c0e3c57176a8fe9c28c892cd2a908"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/badges/t0.png"
+hash = "32c977879792e09a3fb0d28c56c16217021eb2e2a4ae3620bfc8be76d0c24398"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/badges/t1.png"
+hash = "51728704fffaa7c8fcfbff8f88cec87f5f7b47cd98edceea9e453da29fda615f"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/badges/t2.png"
+hash = "d09e2adbadc258512b9f17285b5656c26e3733a497696671a21c281f0a3507ba"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/blast_furnace.png"
+hash = "fd4a8629276ac2d0001347f9e4d34db924f40d2da08dff089f3fa5f2d426af2a"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/camp_ready.png"
+hash = "6c64e93e9d0631e69aeab7783f434352dc59b8d3935ffe98120354b9217b55ef"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/casting.png"
+hash = "f2f1c36ee0d7f81384e111c372f1449abcc999ae93f2d8d8015011297b62627e"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/coke_oven.png"
+hash = "3e8b389e514940fd4009cd4fd06fc96334cdbd017b037b7c4e0b6f676517b82e"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/crusher.png"
+hash = "a20d67b5babe3053aaae5d130da112b05268420a8fb439e4c283b0d6b0c53e71"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/diverse_meal.png"
+hash = "de284bcb394f916c4856e11acf87c86520fc39759cd03aa8b650544b5a902d98"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/garden_plot.png"
+hash = "14b90f6eb703791414f9fd49074e7b82086ac80c591a56728b373d3b2a8abc86"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/heater.png"
+hash = "6e00f40a8cc064eff13657f1ba9d7445c11fdfc483d229db19b08e751d32eada"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/metal_press.png"
+hash = "3a9a016ed283eb245c2782968ddcd62ff02ac5a9d132f16f5a525be27fdaa0d0"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/metal_stock.png"
+hash = "798a163c8ad845b4823e75e3513b89fb2d618571e193371d988943003bbdb02a"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/timber.png"
+hash = "fbb91d30dcea56aa053de97f9aa4911b8a043cbe69bb077ea7de2712b9fcc297"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/wind_power.png"
+hash = "b683fa30e2b50a38183060120821d2b280176cb917fc865c1ec08b49a4c3bdaf"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/quests/nodes/workstation.png"
+hash = "704def93c389efb9171f1fcd3daef451f05b3de85a1b45be5728649b540690f1"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/textures/quests/terra_ascension_t0_background.png"
@@ -1998,7 +2062,7 @@ hash = "98aca43e9a3dba6e09787a224137bf009e4925ccffbbb07a644c169c5847a0cb"
 
 [[files]]
 file = "kubejs/client_scripts/terra_ascension_temperature_tooltip.js"
-hash = "c74e53966905726b07933bf2bc0bcdfbf443b6d3a644812e9a6c824a37bdf3e4"
+hash = "5551d3b527fea1892fa07ed455c056e615f450a3091de6e7015e5cf038e5a909"
 
 [[files]]
 file = "kubejs/config/client.json"
@@ -2329,6 +2393,10 @@ file = "kubejs/data/terra_ascension/advancement/progression/t0_collect_logs.json
 hash = "b4d506073bc76a797f879bb355592e6406a96810e67f7e845c58b4781fdbd3be"
 
 [[files]]
+file = "kubejs/data/terra_ascension/advancement/progression/t2_form_alloy_kiln.json"
+hash = "369eea621bd1f9dd783107b8a535aeb954702d2f951abf7409090d7bf76ab86c"
+
+[[files]]
 file = "kubejs/data/terra_ascension/recipe/tools/modifiers/upgrade/cold_insulation.json"
 hash = "e7e465c2d5acb5c60e7cebf9c951eaf282f391d5c7920c5ec9a5387f985d020c"
 
@@ -2366,7 +2434,7 @@ hash = "fa5715d22cd2f149e286f9e612177566476bfb41c5aae55bed08cab19ad71b6a"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_t2_ie_furnaces.js"
-hash = "dc9600e70a251f10d3cf6c4aeee484f52cfd6cd06ea01b3533cb0e872ce63c66"
+hash = "e145262db2e1c655249d4a8cef2236fbdb600d504e27bcace4b81be489a98cbb"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_t3_mekanism_gate.js"
