@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- 修复箱子、怪物和村民装备替换未生效：运行日志确认 `Ingredient` 没有 `getItems()`，改为通过 `Ingredient.test(ItemStack)` 枚举注册物品；Neo Tinkers 材料列表直接加入 `MaterialId`，避免 Rhino 把 `MaterialVariant` 错传给 `MaterialVariantId` 重载。
+- 清除 `pack.toml` 中遗留的合并冲突标记，恢复 Packwiz 索引刷新。
 - 恢复 Advanced AE 量子四件套、AE2 物质炮、IE 左轮/轨道炮、PneumaticCraft 机枪及对应弹药的原始属性/使用与原模组配方；在全局装备限制和配方清理中加入明确物品白名单，并统计保留的配方。
 - 恢复原版三叉戟与重锤的属性、攻击/使用和原生配方；将 Farmer's Delight 的燧石、铁、金、钻石、下界合金小刀明确导入 Neo Tinkers 匕首替换路径。
 - 恢复原版鞘翅的装备与飞行功能，并从原版装备禁用和掉落替换中排除。

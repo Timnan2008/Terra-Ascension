@@ -2382,7 +2382,7 @@ hash = "dae099ae3be7f033c0c190ee8c3b023b42f6b235d9d0591be5926e8435dbd67f"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_equipment.js"
-hash = "13203dc7f177d6d11393b14fc8748d4fb3324b247f0a7f9762def9986f5eb829"
+hash = "096cb8f16585ee233d4be1cea0c3d2aba5da89c3aefe982dc740d26a5a70ebae"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_metals.js"
@@ -2414,7 +2414,7 @@ hash = "5c4659e7bb368960801ccfce24ac3493fa14aae88a7e17b2a9cdfe1931985ffe"
 
 [[files]]
 file = "kubejs/startup_scripts/terra_ascension_disabled_equipment.js"
-hash = "cc398a13ff08aac1ad81d90c4ecd422728bbe521a38cf81b6e52ebea3c560fc7"
+hash = "1131bbc5d63c6cee3c78ff6ea30215b6977184c7f1a44760eceaed35716d9f66"
 
 [[files]]
 file = "kubejs/startup_scripts/terra_ascension_molten_fluids.js"

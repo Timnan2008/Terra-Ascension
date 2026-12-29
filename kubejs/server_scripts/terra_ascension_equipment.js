@@ -203,7 +203,6 @@ function taTinkersApi() {
       MaterialNBT: Java.loadClass('slimeknights.tconstruct.library.tools.nbt.MaterialNBT'),
       MaterialRegistry: Java.loadClass('slimeknights.tconstruct.library.materials.MaterialRegistry'),
       MaterialId: Java.loadClass('slimeknights.tconstruct.library.materials.definition.MaterialId'),
-      MaterialVariant: Java.loadClass('slimeknights.tconstruct.library.materials.definition.MaterialVariant'),
       ModifierId: Java.loadClass('slimeknights.tconstruct.library.modifiers.ModifierId'),
       IModifiable: Java.loadClass('slimeknights.tconstruct.library.tools.item.IModifiable'),
       ToolDefinitions: Java.loadClass('slimeknights.tconstruct.tools.ToolDefinitions')
@@ -239,11 +238,12 @@ function taMaterial(api, token) {
 }
 
 function taMaterialNBT(api, material, count) {
-  // MaterialNBT.of has two varargs overloads (IMaterial and MaterialVariant).
-  // Wrap in MaterialVariant so the builder overload is unambiguous in Rhino.
+  // Rhino can select Builder.add(MaterialVariantId) for a MaterialVariant,
+  // then fail to convert the LazyMaterial. MaterialId already implements
+  // MaterialVariantId, so pass the identifier without a wrapper.
   var builder = api.MaterialNBT.builder()
-  var variant = api.MaterialVariant.of(material.getIdentifier())
-  for (var i = 0; i < count; i++) builder.add(variant)
+  var materialId = material.getIdentifier()
+  for (var i = 0; i < count; i++) builder.add(materialId)
   return builder.build()
 }
 
@@ -336,13 +336,17 @@ function taCreateTinkerEquipment(itemId) {
 
 function taEquipmentItemIds(matcher) {
   try {
-    // KubeJS 7 Ingredient has no getItemIds(); getItems() returns ItemStack[].
-    var stacks = Ingredient.of(matcher).getItems()
+    // The runtime exposes a native Minecraft Ingredient with test(ItemStack),
+    // but neither the KubeJS getItemIds() nor getItems() convenience method.
+    var ingredient = Ingredient.of(matcher)
+    var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
     var ids = []
-    for (var i = 0; i < stacks.length; i++) {
-      var id = taStackId(stacks[i])
-      if (id === null || id === 'minecraft:barrier' || id === 'minecraft:air') continue
-      if (ids.indexOf(id) === -1 && taItemExists(id)) ids.push(id)
+    var itemIds = TA_ITEM_REGISTRY.keySet().iterator()
+    while (itemIds.hasNext()) {
+      var id = itemIds.next()
+      if (String(id) === 'minecraft:air' || String(id) === 'minecraft:barrier') continue
+      var item = TA_ITEM_REGISTRY.get(id)
+      if (ingredient.test(new ItemStack(item))) ids.push(String(id))
     }
     return ids
   } catch (error) {

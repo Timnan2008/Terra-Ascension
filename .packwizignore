@@ -19,3 +19,4 @@
 **/probe/**
 **/*.jar
 **/*.jar.disabled
+config/jei/world/local/**
