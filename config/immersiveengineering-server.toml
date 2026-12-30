@@ -290,11 +290,13 @@
 		# Range: > 1
 		max_storage = 80
 
+	# In IE 12.4.2-194 the machine keys below are wired in reverse.
+	# energyModifier controls duration and timeModifier controls total energy.
 	[machines.metal_press]
 		#A modifier to apply to the energy costs of every metal press recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
-		energyModifier = 1.0
+		energyModifier = 0.25
 		#A modifier to apply to the time of every metal press recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
@@ -304,7 +306,7 @@
 		#A modifier to apply to the energy costs of every crusher recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
-		energyModifier = 1.0
+		energyModifier = 0.25
 		#A modifier to apply to the time of every crusher recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
@@ -314,7 +316,7 @@
 		#A modifier to apply to the energy costs of every squeezer recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
-		energyModifier = 1.0
+		energyModifier = 0.25
 		#A modifier to apply to the time of every squeezer recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
@@ -324,7 +326,7 @@
 		#A modifier to apply to the energy costs of every fermenter recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
-		energyModifier = 1.0
+		energyModifier = 0.25
 		#A modifier to apply to the time of every fermenter recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
@@ -340,7 +342,7 @@
 		#A modifier to apply to the energy costs of every auto workbench recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
-		energyModifier = 1.0
+		energyModifier = 0.25
 		#A modifier to apply to the time of every auto workbench recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
@@ -350,7 +352,7 @@
 		#A modifier to apply to the energy costs of every bottling machine recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
-		energyModifier = 1.0
+		energyModifier = 0.25
 		#A modifier to apply to the time of every bottling machine recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
@@ -360,7 +362,7 @@
 		#A modifier to apply to the energy costs of every mixer recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
-		energyModifier = 1.0
+		energyModifier = 0.25
 		#A modifier to apply to the time of every mixer recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
@@ -370,7 +372,7 @@
 		#A modifier to apply to the energy costs of every sawmill recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
-		energyModifier = 1.0
+		energyModifier = 0.25
 		#A modifier to apply to the time of every sawmill recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
@@ -380,7 +382,7 @@
 		#A modifier to apply to the energy costs of every arc furnace recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0
-		energyModifier = 1.0
+		energyModifier = 0.5
 		#A modifier to apply to the time of every arc furnace recipe
 		# Default: 1.0
 		# Range: 0.001 ~ 1000.0

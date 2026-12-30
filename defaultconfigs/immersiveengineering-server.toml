@@ -1,45 +1,46 @@
 # Terra Ascension T2 Industrial Revolution baseline.
-# These are official Immersive Engineering server-config sections. A new world
-# copies this file into its serverconfig directory. Existing worlds must be
-# migrated deliberately; this template does not overwrite their settings.
+# The loader uses these defaults when the shared file is absent. Keep the
+# same machine settings in config/immersiveengineering-server.toml.
+# Existing world-level overrides must be migrated deliberately.
 #
-# The common early electric machines run at one quarter of their normal time.
-# Energy per tick is multiplied by four so the total energy per recipe remains
-# approximately unchanged. The arc furnace stays at half time because it is
-# the T2 end-of-stage machine rather than an early throughput bottleneck.
+# In the pinned IE 12.4.2-194, the server config passes the two keys to
+# RecipeMultiplier in reverse order. Despite its name, energyModifier controls
+# recipe duration here, and timeModifier controls total recipe energy.
+# Keep total energy at 1x. Run the early machines at quarter time and the
+# arc furnace at half time. Recheck this mapping before upgrading IE.
 
 [machines.metal_press]
-energyModifier = 4.0
-timeModifier = 0.25
+energyModifier = 0.25
+timeModifier = 1.0
 
 [machines.crusher]
-energyModifier = 4.0
-timeModifier = 0.25
+energyModifier = 0.25
+timeModifier = 1.0
 
 [machines.squeezer]
-energyModifier = 4.0
-timeModifier = 0.25
+energyModifier = 0.25
+timeModifier = 1.0
 
 [machines.fermenter]
-energyModifier = 4.0
-timeModifier = 0.25
+energyModifier = 0.25
+timeModifier = 1.0
 
 [machines.auto_workbench]
-energyModifier = 4.0
-timeModifier = 0.25
+energyModifier = 0.25
+timeModifier = 1.0
 
 [machines.bottling_machine]
-energyModifier = 4.0
-timeModifier = 0.25
+energyModifier = 0.25
+timeModifier = 1.0
 
 [machines.mixer]
-energyModifier = 4.0
-timeModifier = 0.25
+energyModifier = 0.25
+timeModifier = 1.0
 
 [machines.sawmill]
-energyModifier = 4.0
-timeModifier = 0.25
+energyModifier = 0.25
+timeModifier = 1.0
 
 [machines.arc_furnace]
-energyModifier = 2.0
-timeModifier = 0.5
+energyModifier = 0.5
+timeModifier = 1.0

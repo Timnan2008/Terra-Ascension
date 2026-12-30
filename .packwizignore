@@ -13,6 +13,12 @@
 **/Thumbs.db
 **/*.log
 **/*.tmp
+**/*.bak
+**/*.backup
+**/*.orig
+**/*.rej
+**/*.swp
+**/*~
 **/logs/**
 **/.cache/**
 **/exported/**
@@ -20,3 +26,8 @@
 **/*.jar
 **/*.jar.disabled
 config/jei/world/local/**
+
+# Local trading state and script backups.
+config/inventoryprofilesnext/**/villager-trading-config-v2.json
+config/inventoryprofilesnext/**/*-villager-trading-config-v2.json
+**/*.pre_performance_backup

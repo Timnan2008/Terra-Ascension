@@ -36,6 +36,8 @@ git diff -- pack.toml index.toml mods
 
 `.packwizignore` 仅允许 `config/`、`defaultconfigs/`、`kubejs/`、`resourcepacks/`、`mods/` 进入候选分发范围，并排除 README、JAR 和运行产物。它与 `.gitignore` 作用不同：前者控制分发，后者控制 Git；所需资源包 ZIP 不应被一刀切忽略。
 
+提交前可运行 `python scripts/check_packwiz_refresh.py`，检查 Packwiz 能否用 Git 可见文件在隔离目录生成完全一致的清单。输出同时列出客户端和专服应分发的模组数，以及各平台缺失下载元数据的条目。此检查不会导出或下载模组。
+
 另一位贡献者拉取后取得相同元数据，在独立测试实例中安装。合并冲突时先解决真实配置和模组清单，再重新生成索引；不要手写猜测的校验值。
 
 ## 导出准备

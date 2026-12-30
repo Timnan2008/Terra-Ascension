@@ -66,7 +66,7 @@ NeoForge 基线来自[官方 21.1.268 元数据](https://maven.neoforged.net/rel
 | `docs/` | 玩法、兼容性、协作、测试和交接文档 |
 | `pack.toml` / `index.toml` / `mods/` | Packwiz 版本基线、索引与模组下载元数据 |
 | `config/` / `defaultconfigs/` | 将来分发的配置与新世界服务端配置模板 |
-| `kubejs/` | 脚本、资源与数据；当前仅有说明 |
+| `kubejs/` | KubeJS 脚本、项目资源与数据 |
 | `resourcepacks/` | 项目所需且许可允许的资源包 |
 | `scripts/` / `tools/` | 仓库验证与开发工具说明 |
 | `.github/` | PR、Issue 模板及文档/元数据检查工作流 |

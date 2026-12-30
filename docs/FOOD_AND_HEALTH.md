@@ -4,15 +4,15 @@
 
 ## 目标规则
 
-新玩家初始最大生命为五颗心，即 10 生命值。首次吃到足够多种有效食物后永久增加最大生命。相同食物重复食用不重复贡献多样性。本阶段采用每 5 种有效食物增加 1 颗心，里程碑最高到 90 种食物，T0 生命上限为 15 颗心；这组数值是第一轮可测试基线，不是最终平衡结论。
+新玩家初始最大生命为五颗心，即 10 生命值。首次吃到足够多种有效食物后永久增加最大生命。相同食物重复食用不重复贡献多样性。本阶段每达成一个里程碑增加 1 颗心，第一个里程碑需 5 种有效食物，最后一个需 90 种。T0 基准生命上限为 15 颗心，数值待实机平衡验证。
 
-当前实现使用已固定的 Spice of Life: Carrot Edition `solcarrot-1.21.1-1.16.6.jar`；农业使用 Farmer's Delight 及当前包中的附属。服务端默认配置位于 `defaultconfigs/solcarrot-server.toml`。为兼容已经创建、但仍读到旧默认值的存档，`terra_ascension_t0_survival.js` 会在玩家首次登录时执行一次 10 HP 基线迁移；迁移完成后不再覆盖生命值，后续增加仍由 SOL Carrot 负责。
+当前实现使用固定版本的 Spice of Life: Carrot Edition `solcarrot-1.21.1-1.16.6.jar`，农业使用 Farmer's Delight 及当前包中的附属。SOL Carrot 在原版 20 HP 的属性基值上计算初始五颗心和食物奖励。T0 脚本只处理出生点及怪物。[共享配置](../config/solcarrot-server.toml) · [默认模板](../defaultconfigs/solcarrot-server.toml)
 
 ## 数据语义
 
 | 数据 | 作用域 | 预期行为 |
 | --- | --- | --- |
-| 初始生命基线 | 玩家 | 只建立一次；不能每次登录重置已获奖励 |
+| 生命属性基值 | 玩家 | 正常为原版 20 HP，SOL Carrot 以属性修正量计算实际生命上限 |
 | 已品尝食物集合 | 玩家 UUID | 死亡、重连和服务器重启后保留 |
 | 多样性奖励 | 玩家 | 幂等计算，避免重载叠加属性修饰符 |
 | 临时增益 | 临时状态 | 与永久奖励分开；效果结束不丢失永久生命 |
@@ -39,9 +39,7 @@
 | 创造/冒险进度 | 不计入 |
 | 有害食物 | Rotten Flesh、Spider Eye、Pufferfish、Poisonous Potato 不计入 |
 
-已有存档如果仍显示 10 颗心，先彻底重启游戏/服务端并让每名玩家重新登录一次，让 KubeJS 写入一次性基线；同时确认该存档自己的 `serverconfig/solcarrot-server.toml` 也包含 `baseHearts = 5`。不要只修改 `defaultconfigs` 后继续使用已经生成的旧存档配置。
-
-`defaultconfigs` 只为新世界提供默认值；已有世界若已有 `serverconfig/solcarrot-server.toml`，必须备份后手动迁移配置，并用 `/foodlist clear` 重新开始平衡测试，不能把默认配置当作自动迁移。
+已有存档先备份，再核对生效的共享配置或世界覆盖文件，并保留玩家的食物记录。旧版脚本改过属性基值的玩家需逐人核对。[旧世界迁移和验收步骤](TESTING.md#t0-旧世界生命配置迁移)
 
 ## 验收场景
 

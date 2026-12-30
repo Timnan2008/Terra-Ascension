@@ -18,7 +18,7 @@
 | Spice of Life: Carrot Edition | 食物多样性生命奖励 | 1.21.1 NeoForge；`solcarrot-1.21.1-1.16.6.jar` | 服务端 `solcarrot-server.toml`；默认配置已写入 | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/spice-of-life-carrot-edition/files/7374098) | 已加入元数据；T0 配置待测 |
 | Farmer's Delight | 农业与料理 | 1.21.1 NeoForge；`FarmersDelight-1.21.1-1.3.4.jar` | 食物标签与多样性去重规则待测 | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/8765184) | 已加入元数据；待测 |
 | Farmer's Delight 附属 | 食谱扩展 | 每个附属独立核验；尚未选择 | 不继承主模组兼容性结论 | 尚未选择 | 待选型 |
-| 太空探索模组 | Era 4–5 出发与返航 | 尚未选择 | 维度、世界生成、生命支持、多人同步待查 | 尚未选择 | **核心阻塞** |
+| Stellaris | Era 4–5 出发、天体探索与返航 | 1.21.1 NeoForge；`stellaris-1.21-neoforge-1.4.25.jar` | Architectury、Potentials、内嵌 Sky Aesthetics；双端 | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/stellaris/files/8402909) | 已入分发清单并核固定包数据；起服、返航及多人待测，见[外星入侵](ALIEN_INVASION.md) |
 | 外星敌人与防御模组/自定义实现 | 首次接触与基地防御 | 尚未选择 | 刷怪控制、领地保护、实体性能待查 | 尚未选择 | 待选型 |
 | Avaritia 或兼容实现 | Era 7 完整 Infinity Armor | 1.21.1 NeoForge 待核验；版本待定 | 材料、奇点、四件护甲和许可待查 | 待记录官方文件页 | **核心阻塞，优先核验** |
 

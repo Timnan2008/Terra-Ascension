@@ -24,8 +24,8 @@
 
 以下是本次已实现内容的实际验收入口；当前均待在固定 Minecraft 实例中执行：
 
-1. 新建世界，确认玩家初始最大生命为 10 HP / 五颗心。
-2. 新玩家第一次进入应为 5 颗心 / 10 HP；旧存档玩家第一次重新登录后也应被一次性修正为 10 HP。确认玩家数据写入 `terraAscensionT0HealthBaselineApplied` 后，脚本不再覆盖后续食物奖励。
+1. 确认生效的 SOL Carrot 服务端配置使用 `baseHearts = 5`，再新建世界，确认玩家初始最大生命为 10 HP / 五颗心。
+2. 在完成下方配置迁移的旧测试世界中，用已有食物里程碑的玩家首次登录并重连。生命属性基值应为 20 HP，实际生命上限由 SOL Carrot 按五颗心起点和已达成的里程碑计算。检查 T0 脚本没有写入玩家生命属性或旧迁移标记。
 3. 分别吃同一种食物两次和五种不同食物，确认重复食物不重复奖励，达到里程碑后永久增加 1 颗心。
 4. 死亡、重连和独立服务端重启后确认食物进度与生命上限不丢失；两名玩家的进度不能互相覆盖。
 5. 用至少三个不同种子新建世界，检查世界出生点群系及 Cold Sweat 温度：必须落在脚本固定白名单中的常温陆地群系，不能是雪地、冰原、冻原、海洋、沙漠或高温群系；检查出生点外的寒冷和炎热群系仍按种子存在。记录 `[Terra Ascension][spawn-debug]`、`T0 temperate spawn selected` 日志和耗时，若回退原版出生点则记录原因。
@@ -34,6 +34,16 @@
 8. 等待自然刷怪并用命令验证主世界不出现苦力怕；检查旧区块加载时已有苦力怕是否被阻断。
 9. 卸载/重载区块并重启服务端，确认怪物属性没有重复修改。
 10. 执行 `/ftbquests reload`，确认 T0 章节、中文/英文标题、依赖线、任务提交和个人奖励均可用。
+11. 用新玩家测试开局木材。15 个同类原木、16 块木板和分开的混合树种都不应完成任务。将 16 个同类非橡木原木放入同一格后应解锁，领取火把后原木仍在背包。按铜任务的 JEI 提示装配匠魂镐，实挖并熔炼到 4 个铜锭。
+
+### T0 旧世界生命配置迁移
+
+运行 `python3 scripts/validate.py` 检查共享配置和模板的 T0 设置是否一致。运行 `node --test scripts/test_t0_spawn.js` 离线覆盖登录生命、历史标记、重登、怪物属性和出生点。真实世界重开和 SOL Carrot 的食物记录需按上面的清单单独验收。
+
+1. 停服或退出世界，备份旧世界（含玩家数据）和实例里的共享配置。在项目固定的 NeoForge 21.1.268 上，已有的 `<世界>/serverconfig/solcarrot-server.toml` 优先于实例 `config/solcarrot-server.toml`。世界覆盖文件不存在时，加载器使用实例共享文件。若共享文件也不存在，加载器从 `defaultconfigs` 复制模板到实例配置目录。[NeoForge 21.1.268 服务端加载源码](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-sources.jar) · [FML 4.0.45 配置选择源码](https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/4.0.45/loader-4.0.45-sources.jar)
+2. 仓库的共享配置和模板均为五颗心开局，每个里程碑加一颗心。升级旧实例时，将仓库的 T0 设置合并到实际生效的旧副本，并保留有意设置的个性化配置。改一份世界覆盖文件只影响该世界，改实例共享配置会影响该实例所有没有覆盖文件的世界。保留玩家的食物记录，旧玩家重登时会按新规则重新计算奖励。[共享配置](../config/solcarrot-server.toml) · [默认模板](../defaultconfigs/solcarrot-server.toml)
+3. 重开备份副本后，用 `/attribute <玩家> minecraft:generic.max_health base get` 检查属性基值。原版基值为 20 HP，SOL Carrot 在其上施加属性修正量。如果确认旧 T0 脚本将某位玩家的基值改成了 10 HP，且没有其他机制有意修改该值，则只为该玩家用 `/attribute <玩家> minecraft:generic.max_health base set 20` 恢复基值。旧标记 `terraAscensionT0HealthBaselineApplied` 可以作为核对线索。
+4. 重登后用 `/attribute <玩家> minecraft:generic.max_health get` 检查实际生命上限，并核对食物记录。排除临时效果和其他模组的生命修正时，零、一、两个里程碑分别对应 10、12、14 HP，满十个里程碑为 30 HP。属性基值应一直是 20 HP。[SOL Carrot 1.16.6 生命计算源码](https://github.com/Cazsius/Spice-of-Life-Carrot-Edition/blob/412fa94a07d93f09378fc0e3393de38eb0099824/src/main/java/com/cazsius/solcarrot/tracking/MaxHealthHandler.java#L23-L80)
 
 ## T1/T2 首轮验收清单
 
@@ -42,11 +52,14 @@
 1. 执行 `/reload`，确认没有 T1/T2 KubeJS 脚本错误，并记录每个脚本实际修改的配方数量。
 2. 检查 `tconstruct:melting`、`tconstruct:ore_melting` 和 casting 配方的时间，确认材料量、温度、输出不变。
 3. 建造 T1 的焦黑熔炼炉、冶炼炉和 Tinker Station，确保不依赖 T2 的电力设备。
-4. 新建世界，确认 `immersiveengineering-server.toml` 被复制到世界 `serverconfig`；已有世界只在备份后手动迁移。
+4. 新建世界，确认实际生效的是实例的 `config/immersiveengineering-server.toml`。若同名世界文件已存在，NeoForge 优先使用 `<世界>/serverconfig/` 内的文件。共享文件缺失时才从模板生成共享文件。
 5. 检查 IE 焦炉、高炉和合金炉配方，确认时间倍率分别约为 4x、3x、2x。
-6. 检查 IE 金属冲压机、粉碎机、电弧炉等官方配置倍率，确认时间减半且单次总能耗大致不变。
+6. 在相同世界条件和足量供电下，对比两组各加工一件的耗时与耗能。对照组将目标机器两项倍率都设为 1.0。模板组的冲压机与粉碎机应约为四分之一处理时间、单件总耗能近似相同；电弧炉应约为一半时间、单件总耗能近似相同。固定版的键名反接说明见下面的 T3 验收。
 7. 执行 `/ftbquests reload`，确认 `terra_ascension_t1` 与 `terra_ascension_t2` 的章节、语言、依赖和任务物品均可加载。
 8. 从 T0 最后一项依次完成 T1/T2，确认没有任务奖励直接跳过当前时代的机器或终局材料。
+9. 用风车和动能发电机给低压储能块或设备供电，确认两件设备都能用生存材料合成，并记录实际充电或运转。
+10. 在生存中用工程师锤分别组装冲压机和粉碎机，确认对应任务解锁，并用真实加工产出核对两台设备都能运行。旧测试档先备份，再检查任务进度和已领取奖励是否需迁移。
+11. 在 T2 合金炉任务解锁后，持有 8 块合金炉砖应保持任务未完成。用工程师锤将 2×2×2 实心结构组装成合金炉后，应完成任务。用焦炉或高炉验证不会误触发。用备份副本检查已领取合金炉任务奖励的旧存档仍保留进度；旧存档中已建造但未完成任务的合金炉需重新组装一次。
 
 ## T3 IE → Mekanism 首轮验收
 
@@ -54,7 +67,7 @@
 2. 未制作 IE 钢制工程组件时，确认 Mekanism 基础机器和基础发电机不能合成；完成 IE 钢铁、钢板和工程组件路线后，确认相同配方可以合成。
 3. 检查使用 `mekanism:steel_casing` 的目标配方，确认还需要 `immersiveengineering:heavy_engineering`，不能用普通 Mekanism 钢制外壳直接绕过 IE 重型工程组件。
 4. 新建世界测试 IE 加速：金属冲压机、粉碎机、挤压机、发酵机、自动工作台、灌装机、搅拌机和锯木机应为四分之一时间、四倍每刻能耗；电弧炉应保持二分之一时间。
-5. 对已有世界先备份，再将更新后的 `immersiveengineering-server.toml` 合并到该世界的 `serverconfig`；只更新 `defaultconfigs` 不会覆盖已有世界。
+5. 对已有世界先备份，再在停服时把模板的九个机器节的两项倍率合并到实际生效的文件。已有世界覆盖时用 `<世界>/serverconfig/immersiveengineering-server.toml`，否则用实例的 `config/immersiveengineering-server.toml`，保留世界自身的其他配置。固定版 12.4.2-194 将 `energyModifier` 用于处理时间、`timeModifier` 用于单件总能耗。八台早期机器依次填 0.25 和 1.0，电弧炉依次填 0.5 和 1.0。升级 IE 前重新核对键的语义。只更新 `defaultconfigs` 不会覆盖已有世界。[固定版配置绑定](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/config/IEServerConfig.java#L321-L332) · [配方时间和总耗能](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/api/java/blusunrize/immersiveengineering/api/crafting/MultiblockRecipe.java#L99-L122)
 6. 用 JEI 检查 Mekanism 的工厂升级链仍需先获得基础 Mekanism 机器，不能通过配方替换直接跳到高级工厂。
 
 ## Neo Tinkers 装备兼容首轮验收
@@ -65,7 +78,7 @@
 4. 用钻石、绿宝石、紫水晶和模组宝石对可修改工具执行镶嵌，确认使用的是 Tinkers 钻石词条，不能重复添加第二级。
 5. 用 JEI 检查 Tinkers 木石模板/部件路线、盔甲架等非装备功能配方仍在；对外太空和地牢模组装备分别记录原始属性与 Tinkers 替代品属性差异。
    同时翻工匠书，确认暗钢、导电合金、强化黑曜石等每种材料只出现一条，并核对强化黑曜石仍使用 `tconstruct:refined_obsidian` 的高强度属性。
-6. 在原版地牢、下界要塞/废弃传送门、村庄、Lootr 箱、箱子矿车和外太空/地牢模组结构箱中生成或打开含有原始装备的箱子，确认打开后看到的是 Tinkers 工具/护甲；Avaritia 装备必须保持原样。日志中应出现 `Container ... eligible=..., converted=..., failed=...`；若 `eligible>0` 但 `converted=0`，连同 `Could not create a Tinkers replacement` 或 `Container equipment conversion failed safely` 一起记录。
+6. 在新生成的原版战利品箱和 Lootr 战利品表箱中确认 LootJS 转换装备，Avaritia 装备保持原样。把一把带名称、附魔和磨损的原版装备放入普通箱，双人轮流开箱、等待、重开和重连，确认同一物品及全部属性仍在。另查旧箱及 Lootr 预置箱，已有内容应原样保留。
 7. 召唤携带原始武器或护甲的原版/模组怪物，确认生成后装备已替换、Tinkers 材料属性生效，并确认已替换的 Tinkers 装备不会在区块重载时重复转换。
 8. 与武器匠、工具匠、盔甲匠、制箭师等村民以及流浪商人交易，确认原版剑/斧/镐/锹/弩/弓/护甲报价已替换为对应的 Tinkers 装备，且点击交易实际获得 Tinkers 物品、价格和交易次数正常；旧存档里已生成的村民也需测试。日志中应出现 `merchant entity ... offers=..., eligible=..., converted=..., failed=...`；若 `eligible>0` 但 `converted=0`，连同交易转换错误一起记录。
 
@@ -73,10 +86,10 @@
 
 1. 重启游戏并新建测试世界，确认 KubeJS、Neo Tinkers、Cold Sweat 无数据包或配方加载错误。新材料数据不能只靠 `/reload` 验收。
 2. 在工匠书、工匠砧和 JEI 中核对青铜、钢、锇、强化黑曜石、暗钢、深银和 Unrealium 的头部、护甲板与盾牌。强化黑曜石工具头耐久应为 2500、攻击值为 8、盾牌板耐久至少 1680；锇工具头耐久至少 1024，锇头盔护甲值至少 4；暗钢工具头耐久至少 2000；深银工具头至少 800 耐久和 12 挖掘速度，深银护甲板耐久按靴/腿/胸/盔至少 390/450/480/330；Unrealium 工具头速度至少 15。注意最终成品还会受手柄与工具类型影响。
-3. 制作一件有两个空升级槽的 Neo Tinkers 胸甲，分别用羊毛＋皮革、黏土球＋皮革安装保暖衬层与降温衬层；两个升级应同时保留，且工匠书两条说明和图标完整。重复安装到第 2、3 级，确认每级都占用一个升级槽。
-4. 创造模式靠近篝火，记录裸装体温；穿一级保暖或降温升级后，体温应向 20°C 明显回拉，37°C 的示例应约为 32°C。继续升到二、三级，读数应越来越接近 20°C；脱下护甲后应恢复原来的环境体温。分别在寒冷环境测试，体温也应向 20°C 回升。
-5. 同时安装保暖和降温升级，确认两者的回拉效果叠加；确认该效果直接改变体温读数，而不是只减少受热/受冻扣血。检查日志没有 `ColdSweatEvents`、`ModifierId` 或数据组件错误。
-5. 在独立服务端双人重复升级与温度效果检查，确认客户端书本资源、服务端配方及属性同步正常。
+3. 在有两个空升级槽的 Neo Tinkers 胸甲上分别用羊毛＋皮革、黏土球＋皮革安装一级保暖衬层与降温衬层，确认两条升级共存。另用升级槽充足的护甲逐级验证两种衬层，确认最高 3 级且每级占用 1 个升级槽。分别切换简体中文和英文，在《Puny Smelting》和《Encyclopedia》中核对两条说明与图标，并按住 Shift 检查单件装备的 1/2/3 级提示依次为 75%、93.75%、98.44%。
+4. 在温度稳定的热、冷环境分别测量。先记录无衬层的 Cold Sweat `WORLD` 温度输入，再逐级穿戴对应衬层，检查 `[TA Thermal Debug] APPLIED` 日志的 `before` 与 `eventReadback`。按 `20 + (输入温度 - 20) × 0.25^总等级` 计算预期。输入 37°C 时，降温 1/2/3 级的理论值约为 24.25/21.06/20.27°C。输入 3°C 时，保暖 1/2/3 级约为 15.75/18.94/19.73°C。按日志的 0.1°C 精度比较，以实际记录的输入计算。
+5. 验证保暖衬层只在低于 20°C 时生效，降温衬层只在高于 20°C 时生效。同件共存时按温度方向选用对应升级。同方向升级跨装备相加，例如两件一级降温衬层按总等级 2 计算。脱下后对应修正应消失。体温 HUD 如另行观察，单独记录。检查日志没有 `ColdSweatEvents`、`ModifierId` 或数据组件错误。
+6. 在独立服务端双人重复升级与温度效果检查，确认客户端书本资源、服务端配方及温度行为正常。
 
 Windows 和 macOS 的客户端分别验证；两名玩家连接同一真实独立服务端，不以打开到局域网或纯单人测试代替。
 

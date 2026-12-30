@@ -1,4 +1,4 @@
-// Show the thermal lining's actual body-temperature effect in Neo Tinkers
+// Show the thermal lining's effect on the effective ambient temperature in Neo Tinkers
 // armor tooltips. The value is the temperature-gap reduction for this item
 // by itself; equipped lining levels across all armor pieces stack in-game.
 var TA_THERMAL_TOOLTIP_API = undefined
@@ -43,11 +43,11 @@ function taAddThermalTooltip(event) {
 
   if (heat > 0) {
     var heatPercent = taThermalTooltipPercent(heat)
-    event.lines.add(Text.translate('tooltip.terra_ascension.heat_insulation', '+' + heatPercent + '%'))
+    event.lines.add(Text.translate('tooltip.terra_ascension.heat_insulation', String(heat), heatPercent + '%'))
   }
   if (cold > 0) {
     var coldPercent = taThermalTooltipPercent(cold)
-    event.lines.add(Text.translate('tooltip.terra_ascension.cold_insulation', '+' + coldPercent + '%'))
+    event.lines.add(Text.translate('tooltip.terra_ascension.cold_insulation', String(cold), coldPercent + '%'))
   }
 }
 

@@ -1,11 +1,7 @@
 // Terra Ascension — T0 survival baseline for Minecraft 1.21.1 + NeoForge.
 //
-// Health growth is configured by Spice of Life: Carrot Edition in
-// defaultconfigs/solcarrot-server.toml. The one-time player migration below
-// only repairs the T0 starting value for players created before the server
-// config was applied; after that marker is saved, SOL Carrot owns all growth.
-
-const TA_T0_PLAYER_BASE_HEALTH = 10.0
+// Spice of Life: Carrot Edition owns the player's starting health and food
+// bonuses through its server config. Only mob health is set here.
 
 // Spawn selection is intentionally allowlist-based. These IDs were checked
 // against the biome JSON shipped by the terrain mods in the Terra Ascension
@@ -77,6 +73,8 @@ function taT0Debug(key, message) {
 }
 
 const TA_T0_HEIGHTMAP = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap')
+const TA_T0_DIRECTION = Java.loadClass('net.minecraft.core.Direction')
+const TA_T0_ENTITY_TYPE = Java.loadClass('net.minecraft.world.entity.EntityType')
 
 // Fixed T0 values are deliberately modest. Equipment modifiers are preserved,
 // so an armed mob remains more dangerous than an unarmed one.
@@ -156,12 +154,15 @@ function taT0IsMildBiome(holder) {
   return true
 }
 
-function taT0CanStand(level, surface) {
-  var feet = new BlockPos(surface.x, surface.y + 1, surface.z)
-  var head = new BlockPos(surface.x, surface.y + 2, surface.z)
+function taT0CanStand(level, feet) {
+  var ground = feet.below()
+  var head = feet.above()
+  if (level.isOutsideBuildHeight(ground) || level.isOutsideBuildHeight(head)) return false
 
-  return !level.isWaterAt(surface) &&
-    !level.isWaterAt(feet) &&
+  var support = level.getBlockState(ground)
+  return support.getFluidState().isEmpty() &&
+    support.isFaceSturdy(level, ground, TA_T0_DIRECTION.UP) &&
+    !TA_T0_ENTITY_TYPE.PLAYER.isBlockDangerous(support) &&
     level.isEmptyBlock(feet) &&
     level.isEmptyBlock(head)
 }
@@ -238,15 +239,16 @@ function taT0FindMildSpawn(level) {
     var candidate = candidates[(choice + attempt) % candidates.length]
     var probe = candidate.pos
     try {
-      var surface = level.getHeightmapPos(TA_T0_HEIGHTMAP.Types.MOTION_BLOCKING_NO_LEAVES, probe)
-      var standable = taT0CanStand(level, surface)
-      var surfaceBiome = level.getBiome(surface)
-      var surfaceBiomeId = taT0BiomeId(surfaceBiome)
-      var surfaceMild = taT0IsMildBiome(surfaceBiome)
-      taT0Debug(`probe:${attempt}:${probe.x}:${probe.z}`, `PROBE attempt=${attempt} candidate=${candidate.biomeId} sample=${probe.x},${probe.z} surface=${surface.x},${surface.y},${surface.z} surfaceBiome=${surfaceBiomeId} standable=${standable} whitelistClimate=${surfaceMild}`)
-      if (standable && surfaceMild) {
-        console.info(`[Terra Ascension] T0 temperate spawn selected from ${candidate.biomeId} in ${Date.now() - started} ms.`)
-        return new BlockPos(surface.x, surface.y + 1, surface.z)
+      // In 1.21.1 getHeightmapPos is one block above the top matching block.
+      var feet = level.getHeightmapPos(TA_T0_HEIGHTMAP.Types.MOTION_BLOCKING_NO_LEAVES, probe)
+      var standable = taT0CanStand(level, feet)
+      var feetBiome = level.getBiome(feet)
+      var feetBiomeId = taT0BiomeId(feetBiome)
+      var feetMild = taT0IsMildBiome(feetBiome)
+      taT0Debug(`probe:${attempt}:${probe.x}:${probe.z}`, `PROBE attempt=${attempt} candidate=${candidate.biomeId} sample=${probe.x},${probe.z} feet=${feet.x},${feet.y},${feet.z} feetBiome=${feetBiomeId} standable=${standable} whitelistClimate=${feetMild}`)
+      if (standable && feetMild) {
+        console.info(`[Terra Ascension] T0 temperate spawn selected from ${feetBiomeId} in ${Date.now() - started} ms.`)
+        return feet
       }
     } catch (error) {
       console.warn(`[Terra Ascension] T0 spawn surface probe failed at ${probe.x},${probe.z}: ${error}`)
@@ -258,8 +260,8 @@ function taT0FindMildSpawn(level) {
   return null
 }
 
-// Only initialize once per world. Existing worlds keep their chosen spawn after
-// the first successful T0 initialization instead of moving on every reload.
+// Keep a valid initialized spawn. Legacy or modified worlds with an unsafe
+// spawn can search again when they load.
 LevelEvents.loaded('minecraft:overworld', event => {
   const level = event.level
   const data = level.persistentData
@@ -268,7 +270,7 @@ LevelEvents.loaded('minecraft:overworld', event => {
       taT0Debug('already-initialized', 'SKIP spawn search because the existing spawn is already in the fixed temperate whitelist.')
       return
     }
-    console.warn('[Terra Ascension] Existing T0 spawn is outside the fixed temperate whitelist; searching for a replacement.')
+    console.warn('[Terra Ascension] Existing T0 spawn is unsafe or outside the fixed temperate whitelist; searching for a replacement.')
     taT0Debug('migrate-invalid-spawn', 'MIGRATE existing spawn because it is not a standable fixed-whitelist temperate biome.')
   }
 
@@ -278,31 +280,11 @@ LevelEvents.loaded('minecraft:overworld', event => {
     console.info(`[Terra Ascension] T0 spawn selected at ${spawn.x}, ${spawn.y}, ${spawn.z}.`)
     taT0Debug('selected', `SELECTED finalSpawn=${spawn.x},${spawn.y},${spawn.z}`)
   } else {
-    console.warn('[Terra Ascension] No mild biome found near the existing spawn; keeping the vanilla spawn.')
-    taT0Debug('vanilla-fallback', 'FALLBACK keeping vanilla spawn because no fixed-whitelist surface was usable.')
+    console.warn('[Terra Ascension] No walkable temperate spawn found nearby; keeping the existing spawn.')
+    taT0Debug('existing-spawn-fallback', 'FALLBACK keeping the existing spawn because no fixed-whitelist surface was usable.')
   }
 
   data.putBoolean('terraAscensionT0SpawnInitialized', true)
-})
-
-// Repair players in an existing world whose serverconfig was generated with
-// the old 10-heart default. This is intentionally one-shot: future health
-// increases must come from SOL Carrot's unique-food milestones.
-PlayerEvents.loggedIn(event => {
-  const player = event.player
-  const data = player.persistentData
-  if (data.getBoolean('terraAscensionT0HealthBaselineApplied')) return
-
-  event.server.scheduleInTicks(5, () => {
-    if (!player.isAlive()) return
-
-    player.setMaxHealth(TA_T0_PLAYER_BASE_HEALTH)
-    if (player.health > TA_T0_PLAYER_BASE_HEALTH) {
-      player.setHealth(TA_T0_PLAYER_BASE_HEALTH)
-    }
-    data.putBoolean('terraAscensionT0HealthBaselineApplied', true)
-    console.info(`[Terra Ascension] Applied T0 player baseline health to ${player.name}.`)
-  })
 })
 
 // Stop creepers before natural spawning, and also remove overworld creepers

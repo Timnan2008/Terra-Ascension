@@ -1,7 +1,6 @@
 # Terra Ascension T0 food progression.
-# This file is copied into a new world's serverconfig by NeoForge.
-# Existing worlds need an explicit serverconfig migration; this file does not
-# overwrite a world that already has solcarrot-server.toml.
+# NeoForge 21.1.268 uses this template when the shared config file is absent.
+# An existing world/serverconfig override takes precedence over the shared file.
 
 [milestones]
 

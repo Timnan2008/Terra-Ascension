@@ -2,85 +2,107 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "terra_ascension_t2"
-	group: "A000000000000001"
-	icon: { id: "immersiveengineering:generator" }
-	id: "A000000000000004"
-	images: [ ]
+	group: "6000000000000001"
+	icon: { id: "immersiveengineering:dynamo" }
+	id: "6000000000000004"
+	images: [
+		{
+			alpha: 135
+			height: 11.255981d
+			id: "6000000000000052"
+			image: "terra_ascension:textures/quests/terra_ascension_t2_background.png"
+			position_locked: true
+			width: 20.0d
+			x: 7.5d
+			y: -2.25d
+		}
+		{
+			height: 2.0d
+			id: "6000000000000062"
+			image: "terra_ascension:textures/quests/badges/t2.png"
+			order: 1
+			position_locked: true
+			width: 2.0d
+			x: 0.0d
+			y: -2.25d
+		}
+	]
 	order_index: 2
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["A000000000000207"]
-			id: "A000000000000301"
+			dependencies: ["6000000000000207"]
+			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/coke_oven.png" } }
+			id: "6000000000000301"
 			rewards: [
 				{
-					id: "A000000000006001"
+					id: "6000000000006001"
 					item: { count: 8, id: "minecraft:coal" }
 					type: "item"
 				}
 			]
 			tasks: [
 				{
-					consume_items: false
-					count: 27L
-					id: "A000000000005001"
-					item: { count: 1, id: "immersiveengineering:cokebrick" }
-					type: "item"
+					advancement: "immersiveengineering:main/mb_cokeoven"
+					criterion: "form_multiblock"
+					id: "6000000000005001"
+					type: "advancement"
 				}
 			]
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["A000000000000301"]
-			id: "A000000000000302"
+			dependencies: ["6000000000000301"]
+			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/blast_furnace.png" } }
+			id: "6000000000000302"
 			rewards: [
 				{
-					id: "A000000000006002"
+					id: "6000000000006002"
 					item: { count: 4, id: "minecraft:iron_ingot" }
 					type: "item"
 				}
 			]
 			tasks: [
 				{
-					consume_items: false
-					count: 27L
-					id: "A000000000005002"
-					item: { count: 1, id: "immersiveengineering:blastbrick" }
-					type: "item"
+					advancement: "immersiveengineering:main/mb_blastfurnace"
+					criterion: "form_multiblock"
+					id: "6000000000005002"
+					type: "advancement"
 				}
 			]
-			x: 2.5d
-			y: 0.0d
+			x: 3.75d
+			y: -1.25d
 		}
 		{
-			dependencies: ["A000000000000302"]
-			id: "A000000000000303"
+			dependencies: ["6000000000000301"]
+			icon: { id: "immersiveengineering:alloybrick" }
+			id: "6000000000000303"
 			rewards: [
 				{
-					id: "A000000000006003"
+					id: "6000000000006003"
 					item: { count: 4, id: "minecraft:copper_ingot" }
 					type: "item"
 				}
 			]
 			tasks: [
 				{
-					consume_items: false
-					count: 27L
-					id: "A000000000005003"
-					item: { count: 1, id: "immersiveengineering:alloybrick" }
-					type: "item"
+					advancement: "terra_ascension:progression/t2_form_alloy_kiln"
+					criterion: "form_multiblock"
+					id: "6000000000005003"
+					type: "advancement"
 				}
 			]
-			x: 5.0d
-			y: 0.0d
+			x: 3.75d
+			y: 1.25d
 		}
 		{
-			dependencies: ["A000000000000303"]
-			id: "A000000000000304"
+			dependencies: ["6000000000000302", "6000000000000303"]
+			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/wind_power.png" } }
+			id: "6000000000000304"
 			rewards: [
 				{
-					id: "A000000000006004"
+					id: "6000000000006004"
 					type: "xp_levels"
 					xp_levels: 3
 				}
@@ -89,8 +111,15 @@
 				{
 					consume_items: false
 					count: 1L
-					id: "A000000000005004"
-					item: { count: 1, id: "immersiveengineering:generator" }
+					id: "6000000000005004"
+					item: { count: 1, id: "immersiveengineering:dynamo" }
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "6000000000005009"
+					item: { count: 1, id: "immersiveengineering:windmill" }
 					type: "item"
 				}
 			]
@@ -98,55 +127,55 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["A000000000000304"]
-			id: "A000000000000305"
+			dependencies: ["6000000000000304"]
+			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/metal_press.png" } }
+			id: "6000000000000305"
 			rewards: [
 				{
-					id: "A000000000006005"
+					id: "6000000000006005"
 					item: { count: 8, id: "minecraft:copper_ingot" }
 					type: "item"
 				}
 			]
 			tasks: [
 				{
-					consume_items: false
-					count: 1L
-					id: "A000000000005005"
-					item: { count: 1, id: "immersiveengineering:metal_press" }
-					type: "item"
+					advancement: "immersiveengineering:multiblocks/mb_metalpress"
+					criterion: ""
+					id: "6000000000005005"
+					type: "advancement"
 				}
 			]
 			x: 10.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["A000000000000305"]
-			id: "A000000000000306"
+			dependencies: ["6000000000000305"]
+			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/crusher.png" } }
+			id: "6000000000000306"
 			rewards: [
 				{
-					id: "A000000000006006"
+					id: "6000000000006006"
 					item: { count: 4, id: "minecraft:iron_ingot" }
 					type: "item"
 				}
 			]
 			tasks: [
 				{
-					consume_items: false
-					count: 1L
-					id: "A000000000005006"
-					item: { count: 1, id: "immersiveengineering:crusher" }
-					type: "item"
+					advancement: "immersiveengineering:multiblocks/mb_crusher"
+					criterion: ""
+					id: "6000000000005006"
+					type: "advancement"
 				}
 			]
 			x: 12.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["A000000000000306"]
-			id: "A000000000000307"
+			dependencies: ["6000000000000306"]
+			id: "6000000000000307"
 			rewards: [
 				{
-					id: "A000000000006007"
+					id: "6000000000006007"
 					type: "xp_levels"
 					xp_levels: 5
 				}
@@ -155,14 +184,14 @@
 				{
 					consume_items: false
 					count: 8L
-					id: "A000000000005007"
+					id: "6000000000005007"
 					item: { count: 1, id: "immersiveengineering:ingot_steel" }
 					type: "item"
 				}
 				{
 					consume_items: false
 					count: 2L
-					id: "A000000000005008"
+					id: "6000000000005008"
 					item: { count: 1, id: "immersiveengineering:component_steel" }
 					type: "item"
 				}

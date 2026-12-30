@@ -13,10 +13,13 @@
 
 ## 当前事实
 
+- 箱子转换现限于 LootJS 生成新战利品。玩家存入的装备、已生成的旧箱和 Lootr 预置内容保持原样。交易转换仍保留，待独立服验收。
+- 首轮微调修复 T0–T2 任务 ID，并以 IE 成形进度检测冲压机和粉碎机。旧测试档可能保存了随机生成的任务 ID，迁移待复核。新档和独立服务端验证仍待执行。
 - 项目：Terra Ascension；口号：From Five Hearts to Infinity.
+- 本地 `fix/packwiz-index-integrity` 分支修复 `main@a9d20cb` 的 Packwiz 解析问题，重算分发索引及两个装备脚本哈希。仓库静态检查通过，平台导出和游戏实测待执行。
 - 固定平台：Minecraft 1.21.1、NeoForge、Java 21。
 - 已准备：文档、目录说明、协作模板、仓库检查、Packwiz 元数据和 T0–T2 第一版实现。
-- T0 已加入：`defaultconfigs/solcarrot-server.toml`、主世界重生点/怪物基线 KubeJS 脚本，以及 `config/ftbquests/quests/` 的原始生存任务章节。T0 脚本包含一次性的旧玩家 10 HP 基线迁移；迁移后由 SOL Carrot 接管食物生命成长。
+- T0 的 SOL Carrot 共享配置和默认模板已对齐为五颗心起点，每个里程碑加一颗心。KubeJS 处理主世界重生点和怪物基线，原始生存由 FTB Quests 任务章节引导。旧世界配置与已受影响玩家的属性基值需按迁移说明核对。[旧世界迁移和验收步骤](TESTING.md#t0-旧世界生命配置迁移)
 - 2026-12-23 性能排查：旧装备脚本的 `ItemStack.is(TagKey)` Rhino 重载歧义导致 JEI/创造背包持续报错和超大日志；已改为启动期生成的装备 ID 查询。T0 出生搜索现在使用由测试包地形模组群系 JSON 整理出的固定常温白名单，雪地/冰原等不在名单内；最多对三个候选求地表，并对旧存档不合格出生点执行迁移。运行效果仍需新世界与旧存档实测；配方输出扫描已加入耗时日志。
 - 材料命名空间清理：仓库中旧的 `kubejs/data/terra_ascension/tinkering/materials/` 与 `kubejs/data/tconstruct/tinkering/materials/` 有 53 个同名 JSON；已保留完整且数值更新的 `tconstruct:` 材料，删除旧材料数据。原 `terra_ascension` 语言文件改用于新温度升级。已有工具若保存了 `terra_ascension:` 材料 ID，需要单独验证旧存档迁移。
 - 2026-12-23 装备数值与温度升级：13 种被覆盖材料按当前 Neo Tinkers JAR、Mekanism 配置、Ender IO 暗钢及 Eternal Starlight 深银/Unrealium 原装备数值补齐下限，强化黑曜石工具头固定 2500。新增两条可共存、可升到 3 级的 T1 护甲升级，附中英文工匠书页和图标。
@@ -27,7 +30,7 @@
 - 2026-12-25 装备诊断日志：`terra_ascension_equipment.js` 增加 `[Terra Ascension][debug]` 日志与 `TA_DEBUG` 开关，记录 LootJS 状态、装备识别数量、每件物品的转换/失败原因、容器与村民交易替换明细、以及疑似装备但未被识别列表收录的物品 ID。排查时先在 `latest.log` 中筛选 `[Terra Ascension][debug]`。
 - 2026-12-26 箱子原版装备残留修复：KubeJS 7 的 `Ingredient` 无 `getItemIds()`，导致 `TA_TAGGED_EQUIPMENT` 为空，已改用 `getItems()`；容器槽位判断改为 `instanceof` 排除玩家背包/合成/交易容器，并新增每 5 tick 扫描在线玩家 `containerMenu` 的兜底路径；物品查询改用 `BuiltInRegistries.ITEM`，材料列表用 `MaterialVariant` 构造。待重启后确认日志出现 `Menu opened` 与 `Container ... converted`。
 - 2026-12-27 服务端日志复盘：上一条中的 `getItems()` 在实际运行的原生 `Ingredient` 上也不存在，装备标签只剩 5 个手动列入的 ID；同时 `MaterialNBT.Builder.add(MaterialVariant)` 被 Rhino 错选为 `MaterialVariantId` 重载，导致箱子、怪物和村民装备生成失败。现改用 `Ingredient.test(ItemStack)` 扫描物品注册表，并直接向材料列表加入 `MaterialId`。脚本语法、Packwiz 刷新及仓库离线静态检查已通过；修复版的客户端/独立服务端运行待测；日志分析见 [测试记录](testing/2026-12-27-equipment-conversion-log-analysis.md)。
-- 2026-12-29 装备脚本诊断整理：装备/宝石标签改为一次注册表扫描，`Tag scan` 报告各标签命中数；箱子与交易日志记录 `eligible`、`converted`、`failed`，未变化菜单与疑似漏网 ID 限量输出，材料回退与装备创建异常按原因去重。脚本语法、Packwiz 刷新和仓库离线静态检查通过；仍需在原实例重启后验证标签扫描和实际替换。
+- 2026-12-29 装备脚本诊断整理：装备/宝石标签改为一次注册表扫描，`Tag scan` 报告各标签命中数；村民交易日志记录 `eligible`、`converted`、`failed`，无变化交易与疑似漏网 ID 限量输出，材料回退与装备创建异常按原因去重。最新箱子策略仅在 LootJS 生成新战利品时转换，开箱转换与轮询已移除。仍需在原实例重启后验证标签扫描和实际替换。
 - 2026-12-25 温度事件诊断：运行日志确认 `temperatureChanged` 实际传入 `trait=world`，而前一版只接受 `body`，所以稳定跳过了每次事件；现改为回拉 WORLD 温度输入，并加入限频事件、trait、装备槽/等级与 setter 回读日志。需重启后查看 `[TA Thermal Debug] APPLIED` 验证实际写回。
 - T1 已加入：Neo Tinkers 熔炼/矿石熔炼/浇铸计时脚本与 `terra_ascension_t1` 任务章节。
 - T1 金属兼容已扩展：`terra_ascension_equipment.js` 移除原版与模组工具/武器/护甲配方（木石也改走 Tinkers 模板/部件，Avaritia/Re:Avaritia 除外），补充自定义材料的护甲板/盾牌/弓臂属性并提供宝石镶嵌；行星前缀传统金属矿保留原物品，特殊星空资源保留独立宝石物品。
@@ -38,7 +41,7 @@
 - 装备脚本已完成静态编写，但配方匹配范围、Neo Tinkers 部件注册名、原模组装备属性和实际 JEI/游戏内路径仍待验证。
 - NeoForge 21.1.268 是项目固定基线；它有官方元数据，但不是完整模组集的兼容性结论。
 - Packwiz CLI 已安装到本机忽略目录 `tools/bin/packwiz.exe`，并用真实 `packwiz refresh` 重建了 `index.toml`；尚未做平台导出，具体记录见 [VALIDATION](VALIDATION.md)。
-- 许可证、太空模组、外星实现和终局实现未决定；T0 食物奖励阶梯与怪物曲线已有第一版基线，但仍待游戏平衡测试。
+- 太空探索已固定 Stellaris 1.4.25，天体生态通过静态核对。首次接触和波次接口仍待实现，见[外星入侵](ALIEN_INVASION.md)。项目许可证和终局实现仍未决定；T0 食物奖励阶梯与怪物曲线已有第一版基线，平衡待测。
 - 初始化分支为 `chore/project-initialization`；发布状态见 [VALIDATION](VALIDATION.md)。初始化 PR 合并后才从 `main` 建立 `dev`。
 
 ## 复制给朋友的 Codex
