@@ -1,0 +1,180 @@
+type = fancymenu_layout
+
+layout-meta {
+    identifier = title_screen
+    render_custom_elements_behind_vanilla = true
+    is_enabled = true
+    randommode = false
+    randomgroup = 1
+    randomonlyfirsttime = false
+    layout_index = 0
+}
+
+menu_background {
+    image_path = [source:location]terra_ascension:textures/quests/terra_ascension_t2_background.png
+    slide = false
+    repeat_texture = false
+    parallax = false
+    restart_animated_on_menu_load = false
+    instance_identifier = 2a3a77c1-0e8a-414c-b89b-b062f0b538f6
+    background_type = image
+}
+
+customization {
+    action = backgroundoptions
+    keepaspectratio = true
+}
+
+layout_action_executable_blocks {
+}
+
+element {
+    source = [source:location]terra_ascension:textures/gui/menu/wordmark.png
+    repeat_texture = false
+    element_type = image
+    instance_identifier = 318fc911-f34d-5ff7-b908-0f3b798a7eda
+    anchor_point = mid-left
+    x = 30
+    y = -88
+    width = 176
+    height = 58
+    auto_sizing = false
+    stay_on_screen = true
+}
+
+vanilla_button {
+    element_type = vanilla_button
+    instance_identifier = minecraft_logo_widget
+    anchor_point = vanilla
+    is_hidden = true
+}
+
+vanilla_button {
+    element_type = vanilla_button
+    instance_identifier = minecraft_splash_widget
+    anchor_point = vanilla
+    is_hidden = true
+}
+
+vanilla_button {
+    element_type = vanilla_button
+    instance_identifier = mc_titlescreen_realms_button
+    anchor_point = vanilla
+    is_hidden = true
+}
+
+vanilla_button {
+    element_type = vanilla_button
+    instance_identifier = mc_titlescreen_singleplayer_button
+    navigatable = true
+    anchor_point = mid-left
+    x = 32
+    y = -14
+    width = 166
+    height = 23
+    auto_sizing = false
+    stay_on_screen = true
+    backgroundnormal = [source:location]terra_ascension:textures/gui/menu/primary.png
+    backgroundhovered = [source:location]terra_ascension:textures/gui/menu/primary_hover.png
+    nine_slice_custom_background = true
+    nine_slice_border_x = 6
+    nine_slice_border_y = 5
+}
+
+vanilla_button {
+    element_type = vanilla_button
+    instance_identifier = mc_titlescreen_multiplayer_button
+    navigatable = true
+    anchor_point = mid-left
+    x = 32
+    y = 14
+    width = 166
+    height = 21
+    auto_sizing = false
+    stay_on_screen = true
+    backgroundnormal = [source:location]terra_ascension:textures/gui/menu/secondary.png
+    backgroundhovered = [source:location]terra_ascension:textures/gui/menu/secondary_hover.png
+    nine_slice_custom_background = true
+    nine_slice_border_x = 6
+    nine_slice_border_y = 5
+}
+
+vanilla_button {
+    element_type = vanilla_button
+    instance_identifier = titlescreen_mods_button
+    navigatable = true
+    anchor_point = mid-left
+    x = 32
+    y = 41
+    width = 80
+    height = 20
+    auto_sizing = false
+    stay_on_screen = true
+    backgroundnormal = [source:location]terra_ascension:textures/gui/menu/secondary.png
+    backgroundhovered = [source:location]terra_ascension:textures/gui/menu/secondary_hover.png
+    nine_slice_custom_background = true
+    nine_slice_border_x = 6
+    nine_slice_border_y = 5
+}
+
+vanilla_button {
+    element_type = vanilla_button
+    instance_identifier = mc_titlescreen_options_button
+    navigatable = true
+    anchor_point = mid-left
+    x = 118
+    y = 41
+    width = 80
+    height = 20
+    auto_sizing = false
+    stay_on_screen = true
+    backgroundnormal = [source:location]terra_ascension:textures/gui/menu/secondary.png
+    backgroundhovered = [source:location]terra_ascension:textures/gui/menu/secondary_hover.png
+    nine_slice_custom_background = true
+    nine_slice_border_x = 6
+    nine_slice_border_y = 5
+}
+
+vanilla_button {
+    element_type = vanilla_button
+    instance_identifier = mc_titlescreen_quit_button
+    navigatable = true
+    anchor_point = mid-left
+    x = 32
+    y = 67
+    width = 80
+    height = 20
+    auto_sizing = false
+    stay_on_screen = true
+    backgroundnormal = [source:location]terra_ascension:textures/gui/menu/secondary.png
+    backgroundhovered = [source:location]terra_ascension:textures/gui/menu/secondary_hover.png
+    nine_slice_custom_background = true
+    nine_slice_border_x = 6
+    nine_slice_border_y = 5
+}
+
+vanilla_button {
+    element_type = vanilla_button
+    instance_identifier = mc_titlescreen_language_button
+    navigatable = true
+    anchor_point = mid-left
+    x = 145
+    y = 67
+    width = 22
+    height = 20
+    auto_sizing = false
+    stay_on_screen = true
+}
+
+vanilla_button {
+    element_type = vanilla_button
+    instance_identifier = mc_titlescreen_accessibility_button
+    navigatable = true
+    anchor_point = mid-left
+    x = 176
+    y = 67
+    width = 22
+    height = 20
+    auto_sizing = false
+    stay_on_screen = true
+}

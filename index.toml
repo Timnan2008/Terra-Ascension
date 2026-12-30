@@ -902,7 +902,11 @@ hash = "d0adf4b68c7483991a2645eaeabdaf88b9eb19ee242bda6acb96b6fdfcb76fd1"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
-hash = "3717a8d07421c858287963e9fd616444bbb385c4b3de4114d8e05a54338d520c"
+hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
+
+[[files]]
+file = "config/fancymenu/customization/terra_ascension_title.txt"
+hash = "85ede02c33a15a98251822d007914e25ae3933f795e2ceaef94eb53f81d60b4b"
 
 [[files]]
 file = "config/fancymenu/legacy_checklist.txt"
@@ -910,7 +914,7 @@ hash = "21f7a8f6000d2f3233e256a992176a5d1cc49731ce18cb8ddaf25c31a0803872"
 
 [[files]]
 file = "config/fancymenu/options.txt"
-hash = "c4a9dc998a291a0cd2874ee16773ac0a8aca40d692d422946ba253cc633a5dd3"
+hash = "af03c33eed1c0b9681153930c1414e81e017bb54a5cce5cab227c71e0594a439"
 
 [[files]]
 file = "config/fancymenu/ui_themes/cherry_blossom.json"
@@ -1026,15 +1030,15 @@ hash = "f7ab54a4c72362f91c722081f29fc145fc6b2cc6f4814817243b5d209da2db8c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/terra_ascension_t0.snbt"
-hash = "ba9e884cd3c3012c673a7272ee297f18576280aa8b36b4581120b8dce72bcdaa"
+hash = "abb56c59f52c85d9cb678250163352c078c50f2cc875156ca6577cb6762724dd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/terra_ascension_t1.snbt"
-hash = "990dfd3712ec048ac4ecbfaf80a081ec0de8f119cc7561136cd235d4a3980e94"
+hash = "d43af8b7bb6fc9701e070f20ccb367901d5353ffe4d709977003dc64f4b634f2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/terra_ascension_t2.snbt"
-hash = "b15aeb9a23c3838700343e93b260d77ec81e6bdf33db4bdb9d05f73aef0b4f26"
+hash = "6e9d49502c1f177b9d3c32778dd9f0ac23c8b53b31869c73067d29402d2b785c"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -1226,7 +1230,7 @@ hash = "ed6016561d62f9cb2447362594aa0c5d999eefac429fc29206b5eefb7c7e1dda"
 
 [[files]]
 file = "config/iris.properties"
-hash = "0d3e086143e3305aa7bce60a020dc0e6f155a1b67cf3f9cfb614db741a9b15d1"
+hash = "1ed02bdb9330ed50b9f2c2ef89105ac7d168f663d5705739e204e4394f6f1bff"
 
 [[files]]
 file = "config/itemborders.toml"
@@ -1298,7 +1302,7 @@ hash = "7fde5858fe8036fd15ceabab741ff764ec766d5ccc962229e363a7d6db716944"
 
 [[files]]
 file = "config/jei/client/jei-client.ini"
-hash = "426bbfa22cc41789cc64b83bdc734cf8c64636d80656fa953e19cb7222e3d9a6"
+hash = "e4898f3054c0a3a12d11d2f227181142a3367694013f7b791d850c77b91e551e"
 
 [[files]]
 file = "config/jei/client/recipe-category-sort-order.ini"
@@ -1586,7 +1590,7 @@ hash = "b627c4456e6fa0bc4b5f85e2f1cd949faedae3cb9afdaf2a5f52e6f3b6ae1f01"
 
 [[files]]
 file = "config/sodium-options.json"
-hash = "5e609b49add4cccf1c39c80d41d95db4fd981f02e340c725015aa9b961472bb0"
+hash = "f79be592cb1cc9ba37395defa5ce9feaa18401bd196c8c87030f7a8615185707"
 
 [[files]]
 file = "config/solcarrot-client.toml"
@@ -1805,12 +1809,20 @@ file = "kubejs/README.txt"
 hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
 [[files]]
+file = "kubejs/assets/ftbquests/ftb_quests_theme.txt"
+hash = "efd7d417d3cbceb8f10aeb54cbeeaf3c0496085e3e87e9708c5c575975eb0ee8"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/block/example_block.png"
 hash = "783d78bd1ee61d3b32273670dff9d82c34cd74c5ae899a10f104f473828d5bbc"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/example_item.png"
 hash = "45a5f56eba6066ad05c70988a32b72c50cfeb6e35857739bd582007011ea002b"
+
+[[files]]
+file = "kubejs/assets/minecraft/texts/splashes.txt"
+hash = "5f79c151d2852098611389c9c5e2c12bbc8ed34c3e14817c19145ebd040bfb66"
 
 [[files]]
 file = "kubejs/assets/tconstruct/book/encyclopedia/en_us/upgrades/armor/general/terra_ascension_cold_insulation.json"
@@ -1955,6 +1967,26 @@ hash = "4dec71041fdb2a297c42e7e923eb645370c65cb8636b442bec6e52a3803f7f30"
 [[files]]
 file = "kubejs/assets/terra_ascension/lang/zh_cn.json"
 hash = "97dca71f66ba06d80a8b9f6a3c8fe0384fccf63d7b374117fa916bfa442c4f85"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/gui/menu/primary.png"
+hash = "49805dfb2cc08d4d08e42760592e82d3de15559657b178f034f1ad82e010e973"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/gui/menu/primary_hover.png"
+hash = "1030c62117f2ba62987704d8101cc892c5763b174f7b44e06eb56e28c897b5d2"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/gui/menu/secondary.png"
+hash = "54f5879f53b21fc63f3c1316d3225cb9cc924dc0e240adbfb24ce3b77ed32776"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/gui/menu/secondary_hover.png"
+hash = "ac809999354579e5c3b963d9300a75dec5e682b9e8e844f59ca7f2c3f4885730"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/gui/menu/wordmark.png"
+hash = "3e8cd02676b81e32827dea6fbceac809d355569616ac77866a0d3bebd68dc719"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/textures/gui/modifiers/armor/cold_insulation.png"

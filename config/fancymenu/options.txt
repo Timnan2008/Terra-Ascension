@@ -8,7 +8,7 @@ B:play_vanilla_menu_music = 'true';
 ##[customization]
 
 B:modpack_mode = 'false';
-B:show_customization_overlay = 'true';
+B:show_customization_overlay = 'false';
 B:advanced_customization_mode = 'false';
 
 
@@ -29,7 +29,7 @@ B:game_intro_ignore_animation_loops = 'true';
 B:show_custom_window_icon = 'false';
 S:custom_window_icon_macos = '';
 S:custom_window_icon_32 = '';
-S:custom_window_title = '';
+S:custom_window_title = 'Terra Ascension';
 S:custom_window_icon_16 = '';
 
 
