@@ -1,0 +1,12 @@
+[*]
+chapter_panel_background: #FF18232D
+key_reference_background: #FF1C2934
+
+[6000000000000002]
+background: terra_ascension:textures/quests/terra_ascension_t0_background.png; color=#FF858585
+
+[6000000000000003]
+background: terra_ascension:textures/quests/terra_ascension_t1_background.png; color=#FF858585
+
+[6000000000000004]
+background: terra_ascension:textures/quests/terra_ascension_t2_background.png; color=#FF858585

@@ -3,30 +3,8 @@
 	default_quest_shape: "circle"
 	filename: "terra_ascension_t0"
 	group: "6000000000000001"
-	icon: { id: "minecraft:campfire" }
+	icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/badges/t0.png" } }
 	id: "6000000000000002"
-	images: [
-		{
-			alpha: 135
-			height: 11.255981d
-			id: "6000000000000050"
-			image: "terra_ascension:textures/quests/terra_ascension_t0_background.png"
-			position_locked: true
-			width: 20.0d
-			x: 7.5d
-			y: -2.25d
-		}
-		{
-			height: 2.0d
-			id: "6000000000000060"
-			image: "terra_ascension:textures/quests/badges/t0.png"
-			order: 1
-			position_locked: true
-			width: 2.0d
-			x: 0.0d
-			y: -2.25d
-		}
-	]
 	order_index: 0
 	quest_links: [ ]
 	quests: [
