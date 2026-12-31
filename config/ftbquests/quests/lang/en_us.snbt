@@ -1,7 +1,7 @@
 {
 	chapter_group.6000000000000001.title: "Terra Ascension"
 	chapter.6000000000000002.title: "T0 · Primitive Survival"
-	chapter.6000000000000002.chapter_subtitle: ["Start with five hearts and learn to build a safe loop around temperature, food and nightfall."]
+	chapter.6000000000000002.chapter_subtitle: ["Start with five hearts and learn to build a safe loop around temperature, food and nightfall.", "Map key: circles are main quests, hexagons are optional and diamonds mark chapter ends."]
 	quest.6000000000000101.title: "01 · Find Timber"
 	quest.6000000000000101.quest_subtitle: "Reliable wood is the first shared input for tools, fire, shelter and storage."
 	quest.6000000000000101.quest_desc: [
@@ -21,6 +21,7 @@
 	quest.6000000000000103.title: "03 · Prepare a Campfire"
 	quest.6000000000000103.quest_subtitle: "In a temperature-focused pack, a safe fire is both light and an anchor for the early base."
 	quest.6000000000000103.quest_desc: [
+		"Once the campfire is ready, stay to grow crops and try five foods, or head out for copper. Both routes are required to finish the chapter."
 		"Obtain a campfire and keep the base near the mild starting area."
 		"A campfire helps process food, light the first shelter and give the camp a clear center during the first night."
 		"Tip: camp in a temperate area. Loading an older world can move the world spawn if its previous position is unsafe."
@@ -47,6 +48,7 @@
 	quest.6000000000000106.title: "06 · Find Copper"
 	quest.6000000000000106.quest_subtitle: "Copper is the first bridge from primitive survival to metallurgy."
 	quest.6000000000000106.quest_desc: [
+		"This quest unlocks after the campfire, so you can look for copper while your crops grow."
 		"Obtain 4 copper ingots."
 		"Copper will support T1 smeltery equipment and basic materials; collecting it now prevents the next phase from starting with another trip back to zero."
 		"Tip: find the Tinkers' pickaxe parts and assembly in JEI. Confirm the tool can mine copper ore, then use JEI to find this pack's route from raw copper to ingots."
@@ -55,16 +57,25 @@
 	quest.6000000000000107.title: "07 · T0 Primitive Survival Complete"
 	quest.6000000000000107.quest_subtitle: "Base, food, light and basic resources now form the first survival loop."
 	quest.6000000000000107.quest_desc: [
+		"Finish both the farming and copper routes, then check that your base has safe sleep, light, food and storage."
 		"Confirm that the base has safe sleeping, lighting, food and storage."
 		"This is a phase check, not a request for a mansion: you should be able to survive several day-night cycles with five hearts and temperature pressure."
 		"Review the basics: a safe bed, no hostile spawn points, renewable crops, tracked food variety, and organized wood and copper."
 		"The next phase enters the fuller Tinkers metallurgy route; the reward does not replace the normal tool progression."
 	]
 	task.6000000000001008.title: "Confirm a sustainable base"
+	quest.6000000000000108.title: "Optional · First Bed"
+	quest.6000000000000108.quest_subtitle: "Settle in before you travel farther."
+	quest.6000000000000108.quest_desc: ["A bed of any color works. Sleep in it at night, then collect torches to light your camp."]
+	task.6000000000001009.title: "Sleep in a bed of any color"
+	quest.6000000000000109.title: "Optional · Riverside Fishing"
+	quest.6000000000000109.quest_subtitle: "Use a fishing rod to add another food source."
+	quest.6000000000000109.quest_desc: ["Use a fishing rod to catch cod, salmon, pufferfish, or tropical fish. The cooked cod reward is another food to try."]
+	task.600000000000100A.title: "Catch any of the four fish with a fishing rod"
 	chapter.6000000000000003.title: "T1 · Metallurgical Age"
-	chapter.6000000000000003.chapter_subtitle: ["Understand the order of heat, molten metal, casting and tool parts instead of placing isolated machine blocks."]
+	chapter.6000000000000003.chapter_subtitle: ["Understand the order of heat, molten metal, casting and tool parts instead of placing isolated machine blocks.", "Map key: circles are main quests, hexagons are optional and diamonds mark chapter ends."]
 	chapter.6000000000000004.title: "T2 · Industrial Revolution"
-	chapter.6000000000000004.chapter_subtitle: ["Upgrade hand production into scalable coke, blast-furnace, alloy and electrically powered lines."]
+	chapter.6000000000000004.chapter_subtitle: ["Upgrade hand production into scalable coke, blast-furnace, alloy and electrically powered lines.", "Map key: circles are main quests, hexagons are optional and diamonds mark chapter ends."]
 	quest.6000000000000201.title: "01 · Build the First Melter"
 	quest.6000000000000201.quest_subtitle: "Put heat and metal into one visible, testable production loop."
 	quest.6000000000000201.quest_desc: [
@@ -86,8 +97,8 @@
 	quest.6000000000000203.quest_subtitle: "Melting is only the middle step; production is complete when metal can leave the system safely."
 	quest.6000000000000203.quest_desc: [
 		"Obtain a Seared Faucet and Seared Casting Basin."
-		"The faucet controls the liquid outlet and the basin turns molten metal back into usable ingots or parts; either missing piece leaves the line stuck at its final step."
-		"Tip: test the order with a low-risk metal before committing rare materials, and watch the container capacity and casting target."
+		"Put the faucet on the melter outlet so it pours down into a container. Use a basin for a copper block, or a casting table and ingot cast for individual copper ingots."
+		"Try a single-use sand ingot cast for your first ingot, or make a reusable gold ingot cast for repeated pours. Check the recipe in JEI for materials and fluid amounts."
 	]
 	task.6000000000003003.title: "Obtain a Seared Faucet"
 	task.6000000000003004.title: "Obtain a Seared Casting Basin"
@@ -119,6 +130,7 @@
 	quest.6000000000000207.title: "07 · T1 Metallurgy Complete"
 	quest.6000000000000207.quest_subtitle: "Melting, casting and toolmaking now form a loop that can run repeatedly."
 	quest.6000000000000207.quest_desc: [
+		"Claim the Engineer’s Manual and read the Coke Oven and basic power entries. If you claimed the reward before this update, craft a manual from a book and a lever."
 		"Confirm that the smeltery can sustain tool-part and basic-metal production."
 		"The phase is about understanding the flow: take materials and fuel from storage, melt them, select the correct outlet, then send the result to the station."
 		"Run one complete rehearsal from stock to molten metal, casting, part crafting and tool repair without relying on quest rewards."
@@ -153,13 +165,13 @@
 	quest.6000000000000304.title: "04 · Connect Basic Generation"
 	quest.6000000000000304.quest_subtitle: "Move from hand-fed heat to repeatable electricity for industrial machines."
 	quest.6000000000000304.quest_desc: [
-		"Craft a Windmill and a Kinetic Dynamo."
-		"Follow the Engineer's Manual to attach the Windmill to the Kinetic Dynamo, leaving clearance for the blades."
-		"Connect a low-voltage line to a capacitor or machine. Check that it charges or runs before expanding."
-		"Once you have completed the Windmill and Kinetic Dynamo quest, expand to suit your base. If the Windmill has open space in front, add Windmill Sails made from Tough Fabric. If you have room to channel flowing water, craft a Waterwheel from a steel ingot and Waterwheel Segments and connect it to a second Kinetic Dynamo. See the Engineer's Manual for placement."
+		"Place a Kinetic Dynamo and either a Windmill or a Water Wheel."
+		"A Windmill takes iron and blades and benefits from open space. A Water Wheel takes steel and segments and needs a steady water flow."
+		"Follow the manual to join the rotor shaft to the Dynamo. Use an LV coil and connectors to link it to a capacitor or machine."
+		"Placement is what the quest checks. Confirm power by watching storage charge or running a machine recipe."
 	]
-	task.6000000000005004.title: "Obtain a Kinetic Dynamo"
-	task.6000000000005009.title: "Obtain a Windmill"
+	task.6000000000005004.title: "Place a Kinetic Dynamo"
+	task.6000000000005009.title: "Place a Windmill or Water Wheel"
 	quest.6000000000000305.title: "05 · Build a Metal Press"
 	quest.6000000000000305.quest_subtitle: "Move plates and wires into batch processing instead of relying on manual crafting."
 	quest.6000000000000305.quest_desc: [
@@ -179,6 +191,7 @@
 	quest.6000000000000307.title: "07 · T2 Industrial Revolution Complete"
 	quest.6000000000000307.quest_subtitle: "Steel, mechanical components and basic power now support the next scale of construction."
 	quest.6000000000000307.quest_desc: [
+		"After basic generation, you may form the Metal Press or the Crusher first. Finish both before closing the chapter."
 		"Prepare 8 steel ingots and 2 steel components."
 		"This is not only a material list: steel represents the high-temperature line, while mechanical components represent pressing and industrial processing. Together they show that T2 production is connected."
 		"Review the system: can the coke oven supply fuel, can the blast furnace run continuously, does the alloy kiln have known recipes, and can the power network carry the machine load?"
@@ -186,4 +199,33 @@
 	]
 	task.6000000000005007.title: "Prepare 8 steel ingots"
 	task.6000000000005008.title: "Prepare 2 steel components"
+	quest.6000000000000308.title: "Optional · Use Coke Oven Byproducts"
+	quest.6000000000000308.quest_subtitle: "Turn the leftover oil into industrial supplies."
+	quest.6000000000000308.quest_desc: [
+		"Take Creosote Oil from the Coke Oven in a bucket. One bucket and eight planks make eight Treated Wood Planks."
+		"Claim two LV Wire Connectors to start your first circuit."
+	]
+	task.600000000000500A.title: "Obtain a bucket of Creosote Oil"
+	task.600000000000500B.title: "Obtain Treated Wood Planks"
+	quest.6000000000000309.title: "Optional · Wire Your First Circuit"
+	quest.6000000000000309.quest_subtitle: "Complete the Immersive Engineering wiring advancement."
+	quest.6000000000000309.quest_desc: [
+		"Fit LV Wire Connectors on the correct output and input sides and link them with an LV Wire Coil. Claim a Voltmeter and use it to inspect a machine or capacitor."
+		"A completed connection still needs a source of power. Use the Voltmeter to check that stored energy increases."
+	]
+	task.600000000000500C.title: "Make an Immersive Engineering wire connection"
+	quest.600000000000030A.title: "Optional · First Alloy Batch"
+	quest.600000000000030A.quest_subtitle: "After forming the kiln, try an alloy you have the materials for."
+	quest.600000000000030A.quest_desc: [
+		"Use one copper ingot and one nickel ingot for Constantan, or one gold ingot and one silver ingot for Electrum."
+		"Bring back either alloy sample and collect a little coal for another run."
+	]
+	task.600000000000500D.title: "Obtain Constantan or Electrum"
+	quest.600000000000030B.title: "Optional · First Copper Product"
+	quest.600000000000030B.quest_subtitle: "Form either the Metal Press or the Crusher to unlock this trial."
+	quest.600000000000030B.quest_desc: [
+		"For pressing, fit the plate mold and feed a copper ingot to make a copper plate. For crushing, process raw copper into copper dust."
+		"Bring back either product and collect two conveyor belts to try a short output line. The quest only checks the sample."
+	]
+	task.600000000000500E.title: "Obtain a copper plate or copper dust"
 }

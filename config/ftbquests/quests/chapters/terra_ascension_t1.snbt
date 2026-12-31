@@ -167,6 +167,11 @@
 					item: { count: 4, id: "minecraft:gold_ingot" }
 					type: "item"
 				}
+				{
+					id: "6000000000004008"
+					item: { count: 1, id: "immersiveengineering:manual" }
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -174,6 +179,7 @@
 					type: "checkmark"
 				}
 			]
+			shape: "diamond"
 			x: 15.0d
 			y: 0.0d
 		}

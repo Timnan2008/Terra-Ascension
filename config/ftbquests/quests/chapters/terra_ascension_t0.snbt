@@ -91,7 +91,7 @@
 				}
 			]
 			x: 7.5d
-			y: 0.0d
+			y: -1.25d
 		}
 		{
 			dependencies: ["6000000000000104"]
@@ -121,10 +121,10 @@
 				}
 			]
 			x: 10.0d
-			y: 0.0d
+			y: -1.25d
 		}
 		{
-			dependencies: ["6000000000000105"]
+			dependencies: ["6000000000000103"]
 			id: "6000000000000106"
 			rewards: [
 				{
@@ -142,11 +142,11 @@
 					type: "item"
 				}
 			]
-			x: 12.5d
-			y: 0.0d
+			x: 8.75d
+			y: 1.25d
 		}
 		{
-			dependencies: ["6000000000000106"]
+			dependencies: ["6000000000000105", "6000000000000106"]
 			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/camp_ready.png" } }
 			id: "6000000000000107"
 			rewards: [
@@ -162,8 +162,57 @@
 					type: "checkmark"
 				}
 			]
-			x: 15.0d
+			shape: "diamond"
+			x: 12.5d
 			y: 0.0d
+		}
+		{
+			dependencies: ["6000000000000102"]
+			icon: { id: "minecraft:red_bed" }
+			id: "6000000000000108"
+			optional: true
+			shape: "hexagon"
+			rewards: [
+				{
+					id: "6000000000002008"
+					item: { count: 4, id: "minecraft:torch" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecraft:adventure/sleep_in_bed"
+					criterion: "slept_in_bed"
+					id: "6000000000001009"
+					type: "advancement"
+				}
+			]
+			x: 2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6000000000000103"]
+			icon: { id: "minecraft:fishing_rod" }
+			id: "6000000000000109"
+			optional: true
+			shape: "hexagon"
+			rewards: [
+				{
+					id: "6000000000002009"
+					item: { count: 2, id: "minecraft:cooked_cod" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/fishy_business"
+					criterion: ""
+					id: "600000000000100A"
+					type: "advancement"
+				}
+			]
+			x: 5.0d
+			y: 3.0d
 		}
 	]
 }

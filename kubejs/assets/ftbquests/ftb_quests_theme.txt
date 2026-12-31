@@ -1,6 +1,9 @@
 [*]
 chapter_panel_background: #FF18232D
 key_reference_background: #FF1C2934
+dependency_line_completed_color: #91D0A7
+dependency_line_uncompleted_color: #E6C491
+dependency_line_unavailable_color: #9DA9B4
 
 [6000000000000002]
 background: terra_ascension:textures/quests/terra_ascension_t0_background.png; color=#FF858585

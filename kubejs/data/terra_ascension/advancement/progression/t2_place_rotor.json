@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "windmill": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "immersiveengineering:windmill"
+          }
+        ]
+      }
+    },
+    "watermill": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "immersiveengineering:watermill"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "windmill",
+      "watermill"
+    ]
+  ]
+}

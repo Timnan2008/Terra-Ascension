@@ -1,0 +1,30 @@
+{
+  "criteria": {
+    "plate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/copper"
+          }
+        ]
+      }
+    },
+    "dust": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:dusts/copper"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "plate",
+      "dust"
+    ]
+  ]
+}

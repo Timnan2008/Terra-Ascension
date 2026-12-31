@@ -87,18 +87,16 @@
 			]
 			tasks: [
 				{
-					consume_items: false
-					count: 1L
+					advancement: "immersiveengineering:main/place_dynamo"
+					criterion: "place_block"
 					id: "6000000000005004"
-					item: { count: 1, id: "immersiveengineering:dynamo" }
-					type: "item"
+					type: "advancement"
 				}
 				{
-					consume_items: false
-					count: 1L
+					advancement: "terra_ascension:progression/t2_place_rotor"
+					criterion: ""
 					id: "6000000000005009"
-					item: { count: 1, id: "immersiveengineering:windmill" }
-					type: "item"
+					type: "advancement"
 				}
 			]
 			x: 7.5d
@@ -123,11 +121,11 @@
 					type: "advancement"
 				}
 			]
-			x: 10.0d
-			y: 0.0d
+			x: 11.25d
+			y: -1.25d
 		}
 		{
-			dependencies: ["6000000000000305"]
+			dependencies: ["6000000000000304"]
 			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/crusher.png" } }
 			id: "6000000000000306"
 			rewards: [
@@ -145,11 +143,11 @@
 					type: "advancement"
 				}
 			]
-			x: 12.5d
-			y: 0.0d
+			x: 11.25d
+			y: 1.25d
 		}
 		{
-			dependencies: ["6000000000000306"]
+			dependencies: ["6000000000000305", "6000000000000306"]
 			id: "6000000000000307"
 			rewards: [
 				{
@@ -174,8 +172,112 @@
 					type: "item"
 				}
 			]
+			shape: "diamond"
 			x: 15.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["6000000000000301"]
+			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/treated_supplies.png" } }
+			id: "6000000000000308"
+			optional: true
+			shape: "hexagon"
+			rewards: [
+				{
+					id: "6000000000006008"
+					item: { count: 2, id: "immersiveengineering:connector_lv" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/creosote"
+					criterion: "has_item"
+					id: "600000000000500A"
+					type: "advancement"
+				}
+				{
+					advancement: "immersiveengineering:main/craft_treatedwood"
+					criterion: "has_item"
+					id: "600000000000500B"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6000000000000304"]
+			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/first_circuit.png" } }
+			id: "6000000000000309"
+			optional: true
+			shape: "hexagon"
+			rewards: [
+				{
+					id: "6000000000006009"
+					item: { count: 1, id: "immersiveengineering:voltmeter" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/connect_wire"
+					criterion: "code_trigger"
+					id: "600000000000500C"
+					type: "advancement"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6000000000000303"]
+			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/alloy_sample.png" } }
+			id: "600000000000030A"
+			optional: true
+			shape: "hexagon"
+			rewards: [
+				{
+					id: "600000000000600A"
+					item: { count: 4, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "terra_ascension:progression/t2_alloy_sample"
+					criterion: ""
+					id: "600000000000500D"
+					type: "advancement"
+				}
+			]
+			x: 3.75d
+			y: 3.75d
+		}
+		{
+			dependencies: ["6000000000000305", "6000000000000306"]
+			dependency_requirement: "one_completed"
+			icon: { id: "ftbquests:custom_icon", components: { "ftbquests:icon": "terra_ascension:textures/quests/nodes/copper_product.png" } }
+			id: "600000000000030B"
+			optional: true
+			shape: "hexagon"
+			rewards: [
+				{
+					id: "600000000000600B"
+					item: { count: 2, id: "immersiveengineering:conveyor_basic" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "terra_ascension:progression/t2_copper_sample"
+					criterion: ""
+					id: "600000000000500E"
+					type: "advancement"
+				}
+			]
+			x: 13.5d
+			y: 4.0d
 		}
 	]
 }
