@@ -47,9 +47,15 @@
 
 ### 2026-12-31 独立服版本核对
 
-本次收到的独立服日志仍加载旧版 `terra_ascension_t0_survival.js`（出现 `Applied T0 player baseline health`）和旧版 `terra_ascension_equipment.js`（`LazyMaterial` 转换错误），且没有加载 LootJS。停服备份后，同步仓库当前 `kubejs/server_scripts/`、`kubejs/startup_scripts/`、`config/solcarrot-server.toml` 和 `defaultconfigs/solcarrot-server.toml` 到实例，安装 Packwiz 元数据指定的 `lootjs-neoforge-1.21.1-3.7.0.jar`，并核对旧世界 `serverconfig/solcarrot-server.toml` 的 `baseHearts = 5`。更新客户端和独立服后完整重启；仅使用 `/reload` 不能加载缺失的 JAR。
+独立服使用 Minecraft 1.21.1、NeoForge 21.1.268、Java 21、KubeJS 2101.7.2-build.381、Rhino 2101.2.8-build.91、Neo Tinkers v41-exp 和 SOL Carrot 1.16.6。使用本机模组副本和临时世界复现一次 `ServerEvents.recipes` 提前读取 Mantle 配置、两次 `LevelEvents.loaded` 注册键比较空指针，以及传单个 MaterialId 时的重载歧义。用户截图只有报错数，线上报错内容待核对。
 
-启动日志应出现 `Script loaded: revision=2026-12-31-health-loot, LootJS=true`，不再出现 `Applied T0 player baseline health` 或 `Cannot convert LazyMaterial`。让旧标记玩家重新登录，检查 `Restored legacy player health base` 和 `/attribute <玩家> minecraft:generic.max_health base get`（20 HP）、`get`（未吃里程碑食物时 10 HP）。新生成的奖励箱和有武器报价的村民应分别出现 `LootJS chest loot` 与 `eligible=..., converted=...` 日志；已生成的旧箱物品不会自动改写。
+完整服原模组目录缺少 LootJS。更新脚本后重载完成，KubeJS 服务端日志没有 ERROR，配方处理报告 0 条失败。实测僵尸和骷髅均为 10 HP，分别手持匠魂剑和长弓。T3 的配方审计仍报告 0 个含 IE 组件的结果，尚未实测合成限制。
+
+在另一个带 LootJS 3.7.0 的独立测试服中，用必出铁剑的 CHEST 表向空箱生成战利品，检测到 `tconstruct:sword`。给僵尸铁剑、骷髅弓并读取主手，分别得到匠魂剑和长弓，生命上限均为 10 HP。用原生 MerchantOffer 测试交易转换，输出为匠魂剑。用 NeoForge 测试玩家模拟有旧标记、基值 10、SOL 修正 -10 的存档，执行登录处理后基值为 20、上限和当前生命均为 10。修正后出生点回调能读取平原群系并完成搜索。未用真人客户端完成交易、重连或多人验收。
+
+1. 停服备份，同步新版 `kubejs/server_scripts/`、装备启动脚本、共享及默认 SOL 配置，服务端和客户端安装 `lootjs-neoforge-1.21.1-3.7.0.jar` 后完整重启。核对世界覆盖文件，见上节。
+2. 检查启动日志 `revision=2026-12-31-mob-loot, LootJS=true`。新箱、怪物、村民分别检查 `LootJS chest loot`、`Mob minecraft:`、`eligible=` 和 `converted=`。旧箱不会重写。
+3. 若登录后上限仍是 1 HP，检查 `[Terra Ascension][health]`。缺失迁移标记时，管理员核实基值为 10 且确由旧脚本造成后，可执行 `/attribute <玩家> minecraft:generic.max_health base set 20` 并重登。基值已经为 20 时应检查其他修正来源。
 
 ## T1/T2 首轮验收清单
 

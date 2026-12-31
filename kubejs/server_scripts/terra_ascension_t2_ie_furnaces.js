@@ -10,11 +10,11 @@ const TA_T2_RECIPE_PROFILES = [
 
 function taT2ScaleRecipe(recipe, multiplier) {
   try {
-    const time = recipe.json.get('time')
+    var time = recipe.json.get('time')
     if (time !== null && (!time.isJsonPrimitive() || !time.getAsJsonPrimitive().isNumber())) return false
 
     // All three pinned IE serializers use 200 ticks when time is omitted.
-    const current = time === null ? 200 : Number(time.getAsInt())
+    var current = time === null ? 200 : Number(time.getAsInt())
     if (current <= 1) return false
 
     // JSON merging also works for machines without a registered KubeJS schema.

@@ -53,6 +53,8 @@ function list(items) {
 function loadEquipment({ lootJs = true, tinkers = true } = {}) {
   const nativeEvents = new Map()
   const tickEvents = []
+  const spawnEvents = []
+  const slots = Object.fromEntries(['MAINHAND', 'OFFHAND', 'HEAD', 'CHEST', 'LEGS', 'FEET'].map(name => [name, Symbol(name)]))
   const modifiers = []
   const warnings = []
   const sword = { getToolDefinition: () => 'sword definition' }
@@ -62,7 +64,7 @@ function loadEquipment({ lootJs = true, tinkers = true } = {}) {
       ITEM: { containsKey: id => items.has(id), get: id => items.get(id) }
     }],
     ['net.minecraft.resources.ResourceLocation', { tryParse: value => value }],
-    ['net.minecraft.world.entity.EquipmentSlot', {}],
+    ['net.minecraft.world.entity.EquipmentSlot', slots],
     ['net.minecraft.world.InteractionHand', { MAIN_HAND: 'main_hand' }],
     ['net.minecraft.world.item.ItemStack', { EMPTY: new ItemStack('minecraft:air', 0) }],
     ['net.neoforged.neoforge.common.util.TriState', { FALSE: false }],
@@ -74,10 +76,13 @@ function loadEquipment({ lootJs = true, tinkers = true } = {}) {
         return { createStack: () => new ItemStack(tinkersSword, 1, { materials }) }
       }
     }],
+    ['java.util.Collections', { nCopies: (count, id) => Array(count).fill(id) }],
     ['slimeknights.tconstruct.library.tools.nbt.MaterialNBT', {
       builder: () => {
-        const materials = []
-        return { add: id => materials.push(id), build: () => materials }
+        return { add(ids) {
+          if (!Array.isArray(ids)) throw Error('Rhino cannot choose add(MaterialVariantId) or add(List)')
+          return { build: () => ids }
+        } }
       }
     }],
     ['slimeknights.tconstruct.library.materials.MaterialRegistry', {
@@ -120,7 +125,7 @@ function loadEquipment({ lootJs = true, tinkers = true } = {}) {
     },
     ServerEvents: { recipes() {}, tick: handler => tickEvents.push(handler) },
     PlayerEvents: { tick() {} },
-    EntityEvents: { spawned() {} },
+    EntityEvents: { spawned: handler => spawnEvents.push(handler) },
     ItemEvents: { rightClicked() {}, entityInteracted() {} },
     console: { info() {}, warn: warning => warnings.push(warning) }
   }
@@ -145,6 +150,10 @@ function loadEquipment({ lootJs = true, tinkers = true } = {}) {
 
   return {
     warnings,
+    slots,
+    spawn(entity) {
+      for (const handler of spawnEvents) handler({ entity })
+    },
     open: (player, menu) => {
       player.containerMenu = menu
       post(openEvent, { getContainer: () => menu, getEntity: () => player })
@@ -296,6 +305,27 @@ test('new loot retains Avaritia, restored equipment, and a sword with no replace
   const original = storedSword()
   assert.equal(loadEquipment({ tinkers: false }).generateLoot(original), original)
   assert.deepEqual(original, storedSword())
+})
+
+test('a mob converts both hands once, independently of LootJS and without touching players', () => {
+  const game = loadEquipment({ lootJs: false })
+  const hands = new Map([[game.slots.MAINHAND, storedSword()], [game.slots.OFFHAND, storedSword()]])
+  const writes = []
+  const entity = {
+    type: 'minecraft:player',
+    getItemBySlot: slot => hands.get(slot),
+    setItemSlot(slot, stack) {
+      hands.set(slot, stack)
+      writes.push(slot)
+    }
+  }
+  game.spawn(entity)
+  assert.deepEqual(writes, [])
+  entity.type = 'minecraft:zombie'
+  game.spawn(entity)
+  game.spawn(entity)
+  assert.deepEqual(writes, [game.slots.MAINHAND, game.slots.OFFHAND])
+  for (const stack of hands.values()) assert.equal(stack.id, tinkersSword)
 })
 
 function swordOffer() {

@@ -104,10 +104,11 @@ function taT0IsOverworld(level) {
 }
 
 function taT0BiomeId(holder) {
-  if (holder === null || holder === undefined) return null
+  if (!holder) return null
   try {
     var key = holder.unwrapKey().orElse(null)
-    if (key === null) return null
+    // Rhino calls ResourceKey.specialEquals even for a strict null comparison.
+    if (!key) return null
     try {
       return String(key.location())
     } catch (ignored) {
@@ -131,7 +132,7 @@ function taT0ClimateText(biome) {
 }
 
 function taT0IsMildBiome(holder) {
-  if (holder === null || holder === undefined) return false
+  if (!holder) return false
   var biomeId = taT0BiomeId(holder)
   var biome = holder.value()
   if (biomeId === null) {
@@ -289,8 +290,6 @@ LevelEvents.loaded('minecraft:overworld', event => {
   data.putBoolean('terraAscensionT0SpawnInitialized', true)
 })
 
-// Stop creepers before natural spawning, and also remove overworld creepers
-// that may already exist in a world created before this script was installed.
 // The retired login script set the player's attribute base to 10 HP. SOL Carrot
 // applies its five-heart modifier against the vanilla 20 HP base, which can
 // leave these players at the minimum health. Repair only players carrying that
@@ -298,8 +297,9 @@ LevelEvents.loaded('minecraft:overworld', event => {
 PlayerEvents.loggedIn(event => {
   const player = event.player
   const data = player.persistentData
-  if (!data.getBoolean('terraAscensionT0HealthBaselineApplied') ||
-      data.getBoolean('terraAscensionT0HealthBaseRestored')) return
+  const legacy = data.getBoolean('terraAscensionT0HealthBaselineApplied')
+  const restored = data.getBoolean('terraAscensionT0HealthBaseRestored')
+  if ((!legacy || restored) && player.maxHealth > 1) return
 
   event.server.scheduleInTicks(5, () => {
     if (!player.isAlive()) return
@@ -309,6 +309,12 @@ PlayerEvents.loggedIn(event => {
       return
     }
     const base = attribute.getBaseValue()
+    if (!legacy || restored) {
+      if (player.maxHealth <= 1) {
+        console.warn(`[Terra Ascension][health] ${player.name} base=${base} max=${player.maxHealth} current=${player.health} legacy=${legacy} restored=${restored}`)
+      }
+      return
+    }
     if (base === 10) {
       attribute.setBaseValue(20)
       player.setHealth(player.maxHealth)
@@ -320,6 +326,7 @@ PlayerEvents.loggedIn(event => {
   })
 })
 
+// Block both new creepers and existing ones loaded from old overworld chunks.
 EntityEvents.checkSpawn('minecraft:creeper', event => {
   if (taT0IsOverworld(event.level)) event.cancel()
 })

@@ -67,23 +67,23 @@ const TA_MEKANISM_GENERATOR_MACHINES = [
 
 const TA_MEKANISM_GATED_OUTPUTS = TA_MEKANISM_BASE_MACHINES.concat(TA_MEKANISM_GENERATOR_MACHINES)
 
-function taGateMekanismIronInputs(event, outputs) {
+function taGateMekanismIronInputs(event, filter) {
   // Mekanism's generated crafting recipes use both common iron tags and the
   // vanilla item directly across the machine families. exact=true prevents a
   // broad replacement from touching unrelated ingredients that merely happen
   // to be accepted by an iron tag.
   event.replaceInput(
-    { output: outputs },
+    filter,
     { match: '#c:ingots/iron', exact: true },
     TA_IE_MACHINE_GATE
   )
   event.replaceInput(
-    { output: outputs },
+    filter,
     { match: '#forge:ingots/iron', exact: true },
     TA_IE_MACHINE_GATE
   )
   event.replaceInput(
-    { output: outputs },
+    filter,
     { match: 'minecraft:iron_ingot', exact: true },
     TA_IE_MACHINE_GATE
   )
@@ -95,14 +95,31 @@ ServerEvents.recipes(event => {
     return
   }
 
-  taGateMekanismIronInputs(event, TA_MEKANISM_BASE_MACHINES)
-  taGateMekanismIronInputs(event, TA_MEKANISM_GENERATOR_MACHINES)
+  // A global output filter calls getResultItem on casting recipes before
+  // Mantle's server config exists. Match serialized machine results first.
+  var ids = []
+  event.forEachRecipe('*', recipe => {
+    var json = recipe.json || recipe.originalJson
+    if (!json) return
+    var result = json.get('result')
+    if (!result || !result.isJsonObject()) return
+    var id = result.getAsJsonObject().get('id')
+    if (id && id.isJsonPrimitive() && TA_MEKANISM_GATED_OUTPUTS.indexOf(String(id.getAsString())) !== -1) {
+      ids.push(String(recipe.id).replace(/\./g, '\\.'))
+    }
+  })
+  if (ids.length === 0) {
+    console.warn('[Terra Ascension] No Mekanism machine recipes matched the IE gate.')
+    return
+  }
+  var filter = { id: new RegExp('^(' + ids.join('|') + ')$') }
+  taGateMekanismIronInputs(event, filter)
 
   // Late Mekanism structures that use a steel casing are gated by IE's heavy
   // engineering component as well. Base machines remain the main entry gate;
   // this prevents a casing-heavy shortcut around the IE stage.
   event.replaceInput(
-    { output: TA_MEKANISM_GATED_OUTPUTS },
+    filter,
     { match: 'mekanism:steel_casing', exact: true },
     TA_IE_ADVANCED_GATE
   )
@@ -111,7 +128,7 @@ ServerEvents.recipes(event => {
   // in code, so this catches a future recipe-shape change instead of silently
   // letting one machine bypass the IE stage.
   var audited = 0
-  event.forEachRecipe({ output: TA_MEKANISM_GATED_OUTPUTS }, recipe => {
+  event.forEachRecipe(filter, recipe => {
     var raw = String(recipe.json)
     if (raw.indexOf(TA_IE_MACHINE_GATE) !== -1 || raw.indexOf(TA_IE_ADVANCED_GATE) !== -1) {
       audited++

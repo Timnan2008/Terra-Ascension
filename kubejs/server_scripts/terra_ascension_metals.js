@@ -667,7 +667,7 @@ if (typeof LootJS !== 'undefined') {
   LootJS.modifiers(event => {
     var disabled = taDisabledSecondaryRawItems()
     disabled.forEach(id => {
-      event.addLootTableModifier(/.*/).removeLoot(id)
+      event.addTableModifier(/.*/).removeLoot(id)
     })
   })
 }

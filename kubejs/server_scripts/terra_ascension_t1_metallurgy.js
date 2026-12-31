@@ -12,12 +12,12 @@ const TA_T1_RECIPE_PROFILES = [
 
 function taT1ScaleRecipe(recipe, key, multiplier) {
   try {
-    const duration = recipe.json.get(key)
+    var duration = recipe.json.get(key)
     if (duration === null || !duration.isJsonPrimitive() || !duration.getAsJsonPrimitive().isNumber()) return false
-    const current = Number(duration.getAsInt())
-    const adjusted = Math.max(1, Math.floor(current * multiplier))
+    var current = Number(duration.getAsInt())
+    var adjusted = Math.max(1, Math.floor(current * multiplier))
     if (adjusted >= current) return false
-    const patch = {}
+    var patch = {}
     patch[key] = adjusted
     recipe.merge(patch)
     return true

@@ -2478,27 +2478,27 @@ hash = "dae099ae3be7f033c0c190ee8c3b023b42f6b235d9d0591be5926e8435dbd67f"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_equipment.js"
-hash = "95ccface502c9a558f311636d1bab15d8aeb349fb8c6eec901d1bb54ca988583"
+hash = "d596229f918f4fbe72d22d2aee1daf96e2945729d5bfc315e2e2f2d10641c34a"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_metals.js"
-hash = "8505ed773742133fbeee075223011394ba3efc4124f842161ee8f566e471890b"
+hash = "df0203f903422ed9fdf12696a3d563d97e1cfceea890b44c91b7d83b7e916acc"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_t0_survival.js"
-hash = "107d3212f9d0237f4a2c2339bc4edf6f4441812b30f5724a1c4ac441988e4ab4"
+hash = "797cf146e1d463233e3ac1fb4b5c20950be902b656a66d6eb7c7695c6133a80c"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_t1_metallurgy.js"
-hash = "8a5e6b0e56eb1da1a0314572b3bb451f059b25808f4072ef7c0af24a078550f7"
+hash = "5627cee961385fde41cbc8d651e543553d80f00e72ad1058c050c58b735a4460"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_t2_ie_furnaces.js"
-hash = "e145262db2e1c655249d4a8cef2236fbdb600d504e27bcace4b81be489a98cbb"
+hash = "25ee2f5d0ece8136e14063824c068a9e2909ea952e9047e904301c0c787a7db0"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_t3_mekanism_gate.js"
-hash = "373df3451ac67b0f49c3b077b8a1f1877cd35742f51a1d0041430d00a739ba26"
+hash = "e26509bd9d7ce1c1f9e7f3a37cfc48598bc657b99169329ba822fbe9e5358333"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_temperature_modifier.js"

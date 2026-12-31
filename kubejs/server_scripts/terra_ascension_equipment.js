@@ -21,7 +21,8 @@ var TA_GEM_FALLBACKS = [
   'biomesoplenty:amber'
 ]
 
-var TA_EQUIPMENT_SLOTS = ['mainhand', 'offhand', 'head', 'chest', 'legs', 'feet']
+var TA_EQUIPMENT_SLOTS = ['MAINHAND', 'OFFHAND', 'HEAD', 'CHEST', 'LEGS', 'FEET']
+var TA_MOB_LOGGED = Object.create(null)
 
 // Longest names must be checked first so conductive_iron does not become iron.
 var TA_MATERIAL_ALIASES = [
@@ -206,6 +207,7 @@ function taTinkersApi() {
   try {
     TA_TINKERS_API = {
       ToolStack: Java.loadClass('slimeknights.tconstruct.library.tools.nbt.ToolStack'),
+      Collections: Java.loadClass('java.util.Collections'),
       MaterialNBT: Java.loadClass('slimeknights.tconstruct.library.tools.nbt.MaterialNBT'),
       MaterialRegistry: Java.loadClass('slimeknights.tconstruct.library.materials.MaterialRegistry'),
       MaterialId: Java.loadClass('slimeknights.tconstruct.library.materials.definition.MaterialId'),
@@ -243,13 +245,10 @@ function taMaterial(api, token) {
 }
 
 function taMaterialNBT(api, material, count) {
-  // Rhino can select Builder.add(MaterialVariantId) for a MaterialVariant,
-  // then fail to convert the LazyMaterial. MaterialId already implements
-  // MaterialVariantId, so pass the identifier without a wrapper.
-  var builder = api.MaterialNBT.builder()
-  var materialId = material.getIdentifier()
-  for (var i = 0; i < count; i++) builder.add(materialId)
-  return builder.build()
+  // Rhino also treats a single MaterialId as convertible to List. Supply
+  // the complete Java list so Builder.add(List) is the exact match.
+  var ids = api.Collections.nCopies(count, material.getIdentifier())
+  return api.MaterialNBT.builder().add(ids).build()
 }
 
 function taToolSpec(itemId) {
@@ -386,7 +385,8 @@ function taTaggedItemIds(tags) {
         }
       }
     }
-    taDebugInfo(`Tag scan: items=${scanned}; ${tags.map(tag => `${tag}=${matches[tag].length}`).join(', ')}`)
+    var summary = tags.map(tag => tag + '=' + matches[tag].length)
+    taDebugInfo('Tag scan: items=' + scanned + '; ' + summary.join(', '))
   } catch (error) {
     console.warn(`[Terra Ascension] Item tag scan failed: ${taErrorText(error)}`)
   }
@@ -595,15 +595,26 @@ function taReplaceEntityEquipment(entity) {
   if (String(entity.type) === 'minecraft:player') return 0
 
   var replaced = 0
-  TA_EQUIPMENT_SLOTS.forEach(slot => {
-    var stack = entity.getItemBySlot(slot)
-    var itemId = taStackId(stack)
-    if (!taIsOriginalEquipmentId(itemId)) return
-
-    var replacement = taCreateTinkerEquipment(itemId)
-    if (replacement === null) return
-    entity.setItemSlot(slot, replacement)
-    replaced++
+  TA_EQUIPMENT_SLOTS.forEach(name => {
+    try {
+      var slot = TA_ARMOR_SLOTS[name]
+      var stack = entity.getItemBySlot(slot)
+      var itemId = taStackId(stack)
+      if (!taIsOriginalEquipmentId(itemId)) return
+      var replacement = taCreateTinkerEquipment(itemId)
+      if (replacement === null) return
+      entity.setItemSlot(slot, replacement)
+      replaced++
+      if (TA_DEBUG && !TA_MOB_LOGGED[itemId]) {
+        TA_MOB_LOGGED[itemId] = true
+        taDebugInfo(`Mob ${entity.type} ${name}: ${itemId} -> ${taStackId(entity.getItemBySlot(slot))}`)
+      }
+    } catch (error) {
+      var key = 'slot|' + name
+      if (TA_DEBUG_FAILED[key]) return
+      TA_DEBUG_FAILED[key] = true
+      console.warn(`[Terra Ascension] Mob ${entity.type} ${name}: ${taErrorText(error)}`)
+    }
   })
   return replaced
 }
@@ -639,7 +650,7 @@ if (typeof LootJS !== 'undefined') {
     })
   })
 } else {
-  console.warn('[Terra Ascension] LootJS is missing; new chest loot equipment will remain unchanged.')
+  console.warn('[Terra Ascension] LootJS is missing; new chest loot equipment will remain unchanged. Install lootjs-neoforge-1.21.1-3.7.0.jar and restart.')
 }
 
 // Villager and wandering trader offers are MerchantOffer objects stored on
@@ -790,4 +801,4 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainer
   }
 })
 
-taDebugInfo(`Script loaded: revision=2026-12-31-health-loot, LootJS=${typeof LootJS !== 'undefined'}, disabledEquipment=${Object.keys(TA_DISABLED_EQUIPMENT).length}, debug=${TA_DEBUG}`)
+taDebugInfo(`Script loaded: revision=2026-12-31-mob-loot, LootJS=${typeof LootJS !== 'undefined'}, disabledEquipment=${Object.keys(TA_DISABLED_EQUIPMENT).length}, debug=${TA_DEBUG}`)
