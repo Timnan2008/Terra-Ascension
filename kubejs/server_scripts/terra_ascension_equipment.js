@@ -790,4 +790,4 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainer
   }
 })
 
-taDebugInfo(`Script loaded: LootJS=${typeof LootJS !== 'undefined'}, disabledEquipment=${Object.keys(TA_DISABLED_EQUIPMENT).length}, debug=${TA_DEBUG}`)
+taDebugInfo(`Script loaded: revision=2026-12-31-health-loot, LootJS=${typeof LootJS !== 'undefined'}, disabledEquipment=${Object.keys(TA_DISABLED_EQUIPMENT).length}, debug=${TA_DEBUG}`)

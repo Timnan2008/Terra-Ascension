@@ -6,7 +6,7 @@
 
 新玩家初始最大生命为五颗心，即 10 生命值。首次吃到足够多种有效食物后永久增加最大生命。相同食物重复食用不重复贡献多样性。本阶段每达成一个里程碑增加 1 颗心，第一个里程碑需 5 种有效食物，最后一个需 90 种。T0 基准生命上限为 15 颗心，数值待实机平衡验证。
 
-当前实现使用固定版本的 Spice of Life: Carrot Edition `solcarrot-1.21.1-1.16.6.jar`，农业使用 Farmer's Delight 及当前包中的附属。SOL Carrot 在原版 20 HP 的属性基值上计算初始五颗心和食物奖励。T0 脚本只处理出生点及怪物。[共享配置](../config/solcarrot-server.toml) · [默认模板](../defaultconfigs/solcarrot-server.toml)
+当前实现使用固定版本的 Spice of Life: Carrot Edition `solcarrot-1.21.1-1.16.6.jar`，农业使用 Farmer's Delight 及当前包中的附属。SOL Carrot 在原版 20 HP 的属性基值上计算初始五颗心和食物奖励。T0 脚本处理出生点、怪物和旧脚本误写入玩家 10 HP 基值的一次性迁移；正常生命成长只由 SOL Carrot 控制。[共享配置](../config/solcarrot-server.toml) · [默认模板](../defaultconfigs/solcarrot-server.toml)
 
 ## 数据语义
 

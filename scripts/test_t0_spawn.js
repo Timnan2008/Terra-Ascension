@@ -47,7 +47,8 @@ function world({
   const classes = {
     'net.minecraft.world.level.levelgen.Heightmap': { Types: { MOTION_BLOCKING_NO_LEAVES: 'surface' } },
     'net.minecraft.core.Direction': { UP: 'up' },
-    'net.minecraft.world.entity.EntityType': { PLAYER: { isBlockDangerous: state => state.dangerous } }
+    'net.minecraft.world.entity.EntityType': { PLAYER: { isBlockDangerous: state => state.dangerous } },
+    'net.minecraft.world.entity.ai.attributes.Attributes': { MAX_HEALTH: 'max_health' }
   }
 
   const scope = vm.createContext({
@@ -200,6 +201,16 @@ function livingEntity(type, { baseHealth, health, modifier = 0, flags = {} }) {
       putBoolean: (key, value) => savedFlags.set(key, value)
     },
     isAlive: () => true,
+    getAttribute(attribute) {
+      assert.equal(attribute, 'max_health')
+      return {
+        getBaseValue: () => this.baseHealth,
+        setBaseValue: value => {
+          this.baseHealth = value
+          writes.push(['maxHealthBase', value])
+        }
+      }
+    },
     setMaxHealth(value) {
       this.baseHealth = value
       writes.push(['maxHealthBase', value])
@@ -224,7 +235,7 @@ for (const [name, baseHealth, modifier, health, marked] of [
   ['a five-heart new player', 20, -10, 10, false],
   ['a player with two food milestones', 20, -6, 13, false],
   ['a player in an unmigrated world with food rewards', 20, 4, 23, false],
-  ['a player already written by the old script', 10, -6, 4, true]
+  ['an unmarked player with a custom health base', 10, -6, 4, false]
 ]) {
   test(`preserves the health and save data of ${name} on login and reconnect`, () => {
     const flags = marked ? { [oldHealthMarker]: true } : {}
@@ -242,6 +253,31 @@ for (const [name, baseHealth, modifier, health, marked] of [
     }
   })
 }
+
+test('repairs only the exact legacy player health base once', () => {
+  const player = livingEntity('minecraft:player', {
+    baseHealth: 10, modifier: -10, health: 1,
+    flags: { [oldHealthMarker]: true }
+  })
+  const session = world()
+  assert.equal(session.login(player), 1)
+  assert.deepEqual([player.baseHealth, player.maxHealth, player.health], [20, 10, 10])
+  assert.deepEqual(player.writes, [['maxHealthBase', 20], ['health', 10]])
+  assert.equal(player.savedFlags.get('terraAscensionT0HealthBaseRestored'), true)
+  player.writes.length = 0
+  assert.equal(session.login(player), 0)
+  assert.deepEqual(player.writes, [])
+})
+
+test('preserves a marked player whose health base was already changed', () => {
+  const player = livingEntity('minecraft:player', {
+    baseHealth: 20, modifier: -10, health: 6,
+    flags: { [oldHealthMarker]: true }
+  })
+  assert.equal(world().login(player), 1)
+  assert.deepEqual(player.writes, [])
+  assert.equal(player.savedFlags.get('terraAscensionT0HealthBaseRestored'), true)
+})
 
 for (const [mob, hp, damage] of [
   ['zombie', 10, 2], ['husk', 10, 2], ['drowned', 10, 2],

@@ -2450,7 +2450,7 @@ hash = "dae099ae3be7f033c0c190ee8c3b023b42f6b235d9d0591be5926e8435dbd67f"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_equipment.js"
-hash = "ca6e5dd0f3369934bd6c09d472624c6769b74304ee85a28406dc334d9f0eb894"
+hash = "95ccface502c9a558f311636d1bab15d8aeb349fb8c6eec901d1bb54ca988583"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_metals.js"
@@ -2458,7 +2458,7 @@ hash = "8505ed773742133fbeee075223011394ba3efc4124f842161ee8f566e471890b"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_t0_survival.js"
-hash = "89a04d0abb4c080934b7379b4ebda8979436bb32457d30b34d933172e118ff51"
+hash = "107d3212f9d0237f4a2c2339bc4edf6f4441812b30f5724a1c4ac441988e4ab4"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_t1_metallurgy.js"

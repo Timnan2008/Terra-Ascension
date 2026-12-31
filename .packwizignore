@@ -26,6 +26,7 @@
 **/*.jar
 **/*.jar.disabled
 config/jei/world/local/**
+config/almostunified/debug.json
 
 # Local trading state and script backups.
 config/inventoryprofilesnext/**/villager-trading-config-v2.json

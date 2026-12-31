@@ -22,8 +22,8 @@
 
 ## T0 实现边界
 
-- 玩家初始生命由 Spice of Life: Carrot Edition 的服务端配置控制，KubeJS 不得再次写入玩家最大生命值，避免永久奖励被覆盖或重复叠加。
-- `kubejs/server_scripts/terra_ascension_t0_survival.js` 只处理主世界的 T0 重生点选择、固定怪物基线和主世界苦力怕生成阻断；动态世界年龄成长属于后续阶段。
+- 玩家初始生命由 Spice of Life: Carrot Edition 的服务端配置控制，KubeJS 不得在正常成长流程写入玩家最大生命值。唯一例外是旧 T0 脚本已标记且属性基值仍为 10 HP 的玩家的一次性修复，恢复原版 20 HP 基值，避免与食物奖励重复叠加。
+- `kubejs/server_scripts/terra_ascension_t0_survival.js` 处理主世界的 T0 重生点选择、固定怪物基线、主世界苦力怕生成阻断和上述旧玩家生命迁移；动态世界年龄成长属于后续阶段。
 - 怪物属性修改必须使用实体持久化标记，区块重载、重启和多人场景不得重复应用。
 - FTB Quests 定义放在 `config/ftbquests/quests/`，只提交任务定义，不提交世界中的玩家任务进度。
 

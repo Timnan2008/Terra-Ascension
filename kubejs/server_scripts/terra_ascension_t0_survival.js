@@ -1,13 +1,15 @@
 // Terra Ascension — T0 survival baseline for Minecraft 1.21.1 + NeoForge.
 //
 // Spice of Life: Carrot Edition owns the player's starting health and food
-// bonuses through its server config. Only mob health is set here.
+// bonuses through its server config. The only player health write below repairs
+// the exact 10 HP base left by an older T0 script on marked existing players.
 
 // Spawn selection is intentionally allowlist-based. These IDs were checked
 // against the biome JSON shipped by the terrain mods in the Terra Ascension
 // 1.21.1 test pack. Do not replace this with a runtime registry scan: the
 // whitelist makes snowy, frozen, oceanic and hot biomes fail closed.
 const TA_T0_SPAWN_DEBUG = true
+const TA_T0_MAX_HEALTH = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes').MAX_HEALTH
 const TA_T0_TEMPERATE_BIOMES = [
   // Vanilla IDs used by vanilla generation and Terralith overlays.
   'minecraft:plains',
@@ -289,6 +291,35 @@ LevelEvents.loaded('minecraft:overworld', event => {
 
 // Stop creepers before natural spawning, and also remove overworld creepers
 // that may already exist in a world created before this script was installed.
+// The retired login script set the player's attribute base to 10 HP. SOL Carrot
+// applies its five-heart modifier against the vanilla 20 HP base, which can
+// leave these players at the minimum health. Repair only players carrying that
+// script's marker and still having its exact base value.
+PlayerEvents.loggedIn(event => {
+  const player = event.player
+  const data = player.persistentData
+  if (!data.getBoolean('terraAscensionT0HealthBaselineApplied') ||
+      data.getBoolean('terraAscensionT0HealthBaseRestored')) return
+
+  event.server.scheduleInTicks(5, () => {
+    if (!player.isAlive()) return
+    const attribute = player.getAttribute(TA_T0_MAX_HEALTH)
+    if (attribute === null || attribute === undefined) {
+      console.warn('[Terra Ascension] Legacy player health repair skipped: max health attribute unavailable.')
+      return
+    }
+    const base = attribute.getBaseValue()
+    if (base === 10) {
+      attribute.setBaseValue(20)
+      player.setHealth(player.maxHealth)
+      console.info(`[Terra Ascension] Restored legacy player health base from 10 to 20 HP for ${player.name}; effective max=${player.maxHealth} HP.`)
+    } else {
+      console.info(`[Terra Ascension] Legacy player health repair skipped for ${player.name}: base=${base} HP.`)
+    }
+    data.putBoolean('terraAscensionT0HealthBaseRestored', true)
+  })
+})
+
 EntityEvents.checkSpawn('minecraft:creeper', event => {
   if (taT0IsOverworld(event.level)) event.cancel()
 })

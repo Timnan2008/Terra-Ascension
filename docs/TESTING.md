@@ -25,7 +25,7 @@
 以下是本次已实现内容的实际验收入口；当前均待在固定 Minecraft 实例中执行：
 
 1. 确认生效的 SOL Carrot 服务端配置使用 `baseHearts = 5`，再新建世界，确认玩家初始最大生命为 10 HP / 五颗心。
-2. 在完成下方配置迁移的旧测试世界中，用已有食物里程碑的玩家首次登录并重连。生命属性基值应为 20 HP，实际生命上限由 SOL Carrot 按五颗心起点和已达成的里程碑计算。检查 T0 脚本没有写入玩家生命属性或旧迁移标记。
+2. 在完成下方配置迁移的旧测试世界中，用已有食物里程碑的玩家首次登录并重连。生命属性基值应为 20 HP，实际生命上限由 SOL Carrot 按五颗心起点和已达成的里程碑计算。检查只有旧脚本已标记且基值仍为 10 HP 的玩家触发一次性修复；其他玩家无生命属性写入。
 3. 分别吃同一种食物两次和五种不同食物，确认重复食物不重复奖励，达到里程碑后永久增加 1 颗心。
 4. 死亡、重连和独立服务端重启后确认食物进度与生命上限不丢失；两名玩家的进度不能互相覆盖。
 5. 用至少三个不同种子新建世界，检查世界出生点群系及 Cold Sweat 温度：必须落在脚本固定白名单中的常温陆地群系，不能是雪地、冰原、冻原、海洋、沙漠或高温群系；检查出生点外的寒冷和炎热群系仍按种子存在。记录 `[Terra Ascension][spawn-debug]`、`T0 temperate spawn selected` 日志和耗时，若回退原版出生点则记录原因。
@@ -42,8 +42,14 @@
 
 1. 停服或退出世界，备份旧世界（含玩家数据）和实例里的共享配置。在项目固定的 NeoForge 21.1.268 上，已有的 `<世界>/serverconfig/solcarrot-server.toml` 优先于实例 `config/solcarrot-server.toml`。世界覆盖文件不存在时，加载器使用实例共享文件。若共享文件也不存在，加载器从 `defaultconfigs` 复制模板到实例配置目录。[NeoForge 21.1.268 服务端加载源码](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-sources.jar) · [FML 4.0.45 配置选择源码](https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/4.0.45/loader-4.0.45-sources.jar)
 2. 仓库的共享配置和模板均为五颗心开局，每个里程碑加一颗心。升级旧实例时，将仓库的 T0 设置合并到实际生效的旧副本，并保留有意设置的个性化配置。改一份世界覆盖文件只影响该世界，改实例共享配置会影响该实例所有没有覆盖文件的世界。保留玩家的食物记录，旧玩家重登时会按新规则重新计算奖励。[共享配置](../config/solcarrot-server.toml) · [默认模板](../defaultconfigs/solcarrot-server.toml)
-3. 重开备份副本后，用 `/attribute <玩家> minecraft:generic.max_health base get` 检查属性基值。原版基值为 20 HP，SOL Carrot 在其上施加属性修正量。如果确认旧 T0 脚本将某位玩家的基值改成了 10 HP，且没有其他机制有意修改该值，则只为该玩家用 `/attribute <玩家> minecraft:generic.max_health base set 20` 恢复基值。旧标记 `terraAscensionT0HealthBaselineApplied` 可以作为核对线索。
+3. 重开备份副本后，用 `/attribute <玩家> minecraft:generic.max_health base get` 检查属性基值。原版基值为 20 HP，SOL Carrot 在其上施加属性修正量。新版 T0 脚本在旧标记 `terraAscensionT0HealthBaselineApplied` 存在且基值恰好是 10 HP 时，一次性恢复为 20 HP 并补满当前生命，日志会出现 `Restored legacy player health base`。其他基值不会自动修改；如仍异常，核对其他属性来源后再手动迁移。
 4. 重登后用 `/attribute <玩家> minecraft:generic.max_health get` 检查实际生命上限，并核对食物记录。排除临时效果和其他模组的生命修正时，零、一、两个里程碑分别对应 10、12、14 HP，满十个里程碑为 30 HP。属性基值应一直是 20 HP。[SOL Carrot 1.16.6 生命计算源码](https://github.com/Cazsius/Spice-of-Life-Carrot-Edition/blob/412fa94a07d93f09378fc0e3393de38eb0099824/src/main/java/com/cazsius/solcarrot/tracking/MaxHealthHandler.java#L23-L80)
+
+### 2026-12-31 独立服版本核对
+
+本次收到的独立服日志仍加载旧版 `terra_ascension_t0_survival.js`（出现 `Applied T0 player baseline health`）和旧版 `terra_ascension_equipment.js`（`LazyMaterial` 转换错误），且没有加载 LootJS。停服备份后，同步仓库当前 `kubejs/server_scripts/`、`kubejs/startup_scripts/`、`config/solcarrot-server.toml` 和 `defaultconfigs/solcarrot-server.toml` 到实例，安装 Packwiz 元数据指定的 `lootjs-neoforge-1.21.1-3.7.0.jar`，并核对旧世界 `serverconfig/solcarrot-server.toml` 的 `baseHearts = 5`。更新客户端和独立服后完整重启；仅使用 `/reload` 不能加载缺失的 JAR。
+
+启动日志应出现 `Script loaded: revision=2026-12-31-health-loot, LootJS=true`，不再出现 `Applied T0 player baseline health` 或 `Cannot convert LazyMaterial`。让旧标记玩家重新登录，检查 `Restored legacy player health base` 和 `/attribute <玩家> minecraft:generic.max_health base get`（20 HP）、`get`（未吃里程碑食物时 10 HP）。新生成的奖励箱和有武器报价的村民应分别出现 `LootJS chest loot` 与 `eligible=..., converted=...` 日志；已生成的旧箱物品不会自动改写。
 
 ## T1/T2 首轮验收清单
 
