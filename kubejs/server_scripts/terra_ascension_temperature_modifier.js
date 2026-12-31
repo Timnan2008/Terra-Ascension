@@ -1,6 +1,6 @@
 // Direct Cold Sweat WORLD temperature correction for Neo Tinkers armor.
-// This instruments every link in the chain, but limits routine output to one
-// summary per 10 seconds so the game log remains usable.
+// Set this to true only when tracing Cold Sweat event handling.
+var TA_THERMAL_DEBUG = false
 
 var TA_THERMAL_API = undefined
 var TA_THERMAL_DIAG = {
@@ -27,7 +27,7 @@ function taThermalLogEvery(field, intervalMs) {
 
 function taThermalError(stage, error) {
   if (taThermalLogEvery('lastErrorLog', 2000)) {
-    console.error('[TA Thermal Debug] ERROR at ' + stage + ': ' + String(error && error.stack ? error.stack : error))
+    console.error('[Terra Ascension][thermal] ERROR at ' + stage + ': ' + String(error && error.stack ? error.stack : error))
   }
 }
 
@@ -41,7 +41,7 @@ function taThermalApi() {
       coldId: new modifierId('terra_ascension:cold_insulation'),
       heatId: new modifierId('terra_ascension:heat_insulation')
     }
-    console.info('[TA Thermal Debug] Neo Tinkers API loaded; modifier IDs cold=' + TA_THERMAL_API.coldId + ', heat=' + TA_THERMAL_API.heatId)
+    if (TA_THERMAL_DEBUG) console.info('[TA Thermal Debug] Neo Tinkers API loaded; modifier IDs cold=' + TA_THERMAL_API.coldId + ', heat=' + TA_THERMAL_API.heatId)
   } catch (error) {
     TA_THERMAL_API = null
     taThermalError('loading Neo Tinkers API', error)
@@ -87,33 +87,31 @@ function taThermalTemperatureC(value, scale) {
 
 function taHandleThermalTemperatureChanged(event) {
   TA_THERMAL_DIAG.eventCount++
-  var now = taThermalNow()
-
   try {
     var player = event.getEntity()
     var entityType = player === null || player === undefined ? String(player) : String(player.type)
     var trait = String(event.getTrait())
     var current = event.getTemperature()
 
-    if (TA_THERMAL_DIAG.eventCount <= 8 || taThermalLogEvery('lastEventLog', 10000)) {
+    if (TA_THERMAL_DEBUG && (TA_THERMAL_DIAG.eventCount <= 8 || taThermalLogEvery('lastEventLog', 10000))) {
       console.info('[TA Thermal Debug] event #' + TA_THERMAL_DIAG.eventCount + ': entityType=' + entityType + ', trait=' + trait + ', rawTemperature=' + current + ', rawTemperatureC=' + taThermalTemperatureC(current, 'mc'))
     }
 
     if (player === null || player === undefined) {
-      if (taThermalLogEvery('lastFilterLog', 10000)) console.info('[TA Thermal Debug] SKIP: event entity is null/undefined.')
+      if (TA_THERMAL_DEBUG && taThermalLogEvery('lastFilterLog', 10000)) console.info('[TA Thermal Debug] SKIP: event entity is null/undefined.')
       return
     }
     if (entityType !== 'minecraft:player') {
-      if (taThermalLogEvery('lastFilterLog', 10000)) console.info('[TA Thermal Debug] SKIP: entity type did not match minecraft:player; got ' + entityType)
+      if (TA_THERMAL_DEBUG && taThermalLogEvery('lastFilterLog', 10000)) console.info('[TA Thermal Debug] SKIP: entity type did not match minecraft:player; got ' + entityType)
       return
     }
     if (trait.toLowerCase().indexOf('world') < 0) {
-      if (taThermalLogEvery('lastFilterLog', 10000)) console.info('[TA Thermal Debug] SKIP: trait did not contain WORLD; got ' + trait)
+      if (TA_THERMAL_DEBUG && taThermalLogEvery('lastFilterLog', 10000)) console.info('[TA Thermal Debug] SKIP: trait did not contain WORLD; got ' + trait)
       return
     }
 
     var comfort = coldsweat.convertTemperature(20, 'c', 'mc', true)
-    if (TA_THERMAL_DIAG.eventCount <= 8 || taThermalLogEvery('lastFilterLog', 10000)) {
+    if (TA_THERMAL_DEBUG && (TA_THERMAL_DIAG.eventCount <= 8 || taThermalLogEvery('lastFilterLog', 10000))) {
       console.info('[TA Thermal Debug] WORLD accepted: player=' + String(player.getName().getString()) + ', current=' + current + ' (' + taThermalTemperatureC(current, 'mc') + ' C), comfort=' + comfort + ' (' + taThermalTemperatureC(comfort, 'mc') + ' C)')
     }
 
@@ -122,7 +120,7 @@ function taHandleThermalTemperatureChanged(event) {
 
     var levels = taThermalLevels(player, api)
     if (levels.cold <= 0 && levels.heat <= 0) {
-      if (taThermalLogEvery('lastLevelsLog', 10000)) {
+      if (TA_THERMAL_DEBUG && taThermalLogEvery('lastLevelsLog', 10000)) {
         console.info('[TA Thermal Debug] NO LINING LEVELS: player=' + String(player.getName().getString()) + ', totals cold=' + levels.cold + ', heat=' + levels.heat + '; slots: ' + levels.slots)
       }
       return
@@ -131,7 +129,7 @@ function taHandleThermalTemperatureChanged(event) {
     var isHot = current > comfort
     var level = isHot ? levels.heat : levels.cold
     if (level <= 0) {
-      if (taThermalLogEvery('lastLevelsLog', 10000)) {
+      if (TA_THERMAL_DEBUG && taThermalLogEvery('lastLevelsLog', 10000)) {
         console.info('[TA Thermal Debug] LINING FOUND BUT WRONG DIRECTION: current=' + (isHot ? 'hot' : 'cold') + ', totals cold=' + levels.cold + ', heat=' + levels.heat + '; slots: ' + levels.slots)
       }
       return
@@ -140,9 +138,9 @@ function taHandleThermalTemperatureChanged(event) {
     var remainingGap = Math.pow(0.25, level)
     var corrected = comfort + (current - comfort) * remainingGap
     event.setTemperature(corrected)
-    var afterSet = event.getTemperature()
+    var afterSet = TA_THERMAL_DEBUG ? event.getTemperature() : null
 
-    if (taThermalLogEvery('lastCorrectionLog', 5000)) {
+    if (TA_THERMAL_DEBUG && taThermalLogEvery('lastCorrectionLog', 5000)) {
       console.info('[TA Thermal Debug] APPLIED ' + (isHot ? 'HEAT' : 'COLD') + ' correction to WORLD input: level=' + level + ', gapMultiplier=' + remainingGap + ', before=' + taThermalTemperatureC(current, 'mc') + ' C, target=' + taThermalTemperatureC(corrected, 'mc') + ' C, eventReadback=' + taThermalTemperatureC(afterSet, 'mc') + ' C, coldTotal=' + levels.cold + ', heatTotal=' + levels.heat + '; slots: ' + levels.slots)
     }
   } catch (error) {
@@ -152,12 +150,12 @@ function taHandleThermalTemperatureChanged(event) {
 
 try {
   if (typeof ColdSweatEvents === 'undefined') {
-    console.error('[TA Thermal Debug] ColdSweatEvents is undefined; temperature handler was NOT registered.')
+    console.error('[Terra Ascension][thermal] ColdSweatEvents is undefined; temperature handler was NOT registered.')
   } else if (typeof ColdSweatEvents.temperatureChanged !== 'function') {
-    console.error('[TA Thermal Debug] ColdSweatEvents.temperatureChanged is not a function; available API type=' + typeof ColdSweatEvents)
+    console.error('[Terra Ascension][thermal] ColdSweatEvents.temperatureChanged is not a function; available API type=' + typeof ColdSweatEvents)
   } else {
     ColdSweatEvents.temperatureChanged(taHandleThermalTemperatureChanged)
-    console.info('[TA Thermal Debug] Handler registered successfully; waiting for WORLD temperatureChanged events.')
+    if (TA_THERMAL_DEBUG) console.info('[TA Thermal Debug] Handler registered successfully; waiting for WORLD temperatureChanged events.')
   }
 } catch (error) {
   taThermalError('registering temperatureChanged handler', error)

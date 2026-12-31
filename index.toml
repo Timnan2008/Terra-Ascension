@@ -2094,7 +2094,7 @@ hash = "98aca43e9a3dba6e09787a224137bf009e4925ccffbbb07a644c169c5847a0cb"
 
 [[files]]
 file = "kubejs/client_scripts/terra_ascension_temperature_tooltip.js"
-hash = "5551d3b527fea1892fa07ed455c056e615f450a3091de6e7015e5cf038e5a909"
+hash = "55123366956ab49b8a0b9c4766ff099257d825254f2d9ef0025e4e0cacf4795d"
 
 [[files]]
 file = "kubejs/config/client.json"
@@ -2474,7 +2474,7 @@ hash = "373df3451ac67b0f49c3b077b8a1f1877cd35742f51a1d0041430d00a739ba26"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_temperature_modifier.js"
-hash = "39611e4ce39cd8b54c02b1af4be1b6a1c4b3784f4079a88cc5da5cbdec68c15b"
+hash = "55e7cba6dc646429cd7fbe05aa6064bed0563faaeb98756fbd3fe9083b51295e"
 
 [[files]]
 file = "kubejs/startup_scripts/main.js"

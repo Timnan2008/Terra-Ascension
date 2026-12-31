@@ -2,6 +2,7 @@
 // armor tooltips. The value is the temperature-gap reduction for this item
 // by itself; equipped lining levels across all armor pieces stack in-game.
 var TA_THERMAL_TOOLTIP_API = undefined
+var TA_THERMAL_TOOLTIP_DEBUG = false
 var TA_THERMAL_TOOLTIP_DEBUGGED = {}
 
 function taThermalTooltipApi() {
@@ -34,11 +35,13 @@ function taAddThermalTooltip(event) {
   var heat = api.modifierUtil.getModifierLevel(event.item, api.heatId)
   if (cold <= 0 && heat <= 0) return
 
-  var stackId = String(event.item.id)
-  var debugKey = stackId + ':' + cold + ':' + heat
-  if (!TA_THERMAL_TOOLTIP_DEBUGGED[debugKey]) {
-    TA_THERMAL_TOOLTIP_DEBUGGED[debugKey] = true
-    console.info('[TA Thermal Debug][client] Shift tooltip found ' + stackId + ' with cold=' + cold + ', heat=' + heat)
+  if (TA_THERMAL_TOOLTIP_DEBUG) {
+    var stackId = String(event.item.id)
+    var debugKey = stackId + ':' + cold + ':' + heat
+    if (!TA_THERMAL_TOOLTIP_DEBUGGED[debugKey]) {
+      TA_THERMAL_TOOLTIP_DEBUGGED[debugKey] = true
+      console.info('[TA Thermal Debug][client] Shift tooltip found ' + stackId + ' with cold=' + cold + ', heat=' + heat)
+    }
   }
 
   if (heat > 0) {
@@ -58,4 +61,4 @@ function taAddThermalTooltip(event) {
   'tconstruct:plate_boots'
 ].forEach(itemId => ItemEvents.dynamicTooltips(itemId, taAddThermalTooltip))
 
-console.info('[TA Thermal Debug][client] Dynamic thermal tooltip handlers registered for the four Neo Tinkers plate armor items.')
+if (TA_THERMAL_TOOLTIP_DEBUG) console.info('[TA Thermal Debug][client] Dynamic thermal tooltip handlers registered for the four Neo Tinkers plate armor items.')
