@@ -335,6 +335,27 @@ EntityEvents.spawned('minecraft:creeper', event => {
   if (taT0IsOverworld(event.level)) event.cancel()
 })
 
+// Delay the fast baby hostile variants until seven full days of server world
+// time have elapsed. Game time is persistent and does not jump when players
+// sleep or use /time set. Mekanism Additions uses separate entity IDs for its
+// baby skeleton and creeper; vanilla baby zombies share their adult ID.
+const TA_T0_BABY_UNLOCK_TICKS = 7 * 24000
+const TA_T0_BABY_ENTITY_IDS = new Set([
+  'mekanismadditions:baby_creeper',
+  'mekanismadditions:baby_skeleton'
+])
+const TA_T0_ZOMBIE_ENTITY_IDS = new Set([
+  'minecraft:zombie', 'minecraft:husk', 'minecraft:drowned',
+  'minecraft:zombie_villager'
+])
+
+EntityEvents.spawned(event => {
+  if (event.level.getGameTime() >= TA_T0_BABY_UNLOCK_TICKS) return
+  const type = String(event.entity.type)
+  if (TA_T0_BABY_ENTITY_IDS.has(type) ||
+      (TA_T0_ZOMBIE_ENTITY_IDS.has(type) && event.entity.isBaby())) event.cancel()
+})
+
 // spawned also runs when saved entities are loaded. The persistent marker makes
 // this idempotent and prevents repeated attribute changes after chunk reloads.
 EntityEvents.spawned(event => {

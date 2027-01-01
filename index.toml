@@ -2478,7 +2478,7 @@ hash = "dae099ae3be7f033c0c190ee8c3b023b42f6b235d9d0591be5926e8435dbd67f"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_equipment.js"
-hash = "d596229f918f4fbe72d22d2aee1daf96e2945729d5bfc315e2e2f2d10641c34a"
+hash = "e1d7a7918ac38706777469545ad55a8361ba6c04bab0f2441e25ffcce336b2a7"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_metals.js"
@@ -2486,7 +2486,7 @@ hash = "df0203f903422ed9fdf12696a3d563d97e1cfceea890b44c91b7d83b7e916acc"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_t0_survival.js"
-hash = "797cf146e1d463233e3ac1fb4b5c20950be902b656a66d6eb7c7695c6133a80c"
+hash = "ebd18f6119e2c610151945597381c98628c33bd63257507155de746ccf8eb2f0"
 
 [[files]]
 file = "kubejs/server_scripts/terra_ascension_t1_metallurgy.js"
@@ -2510,7 +2510,7 @@ hash = "5c4659e7bb368960801ccfce24ac3493fa14aae88a7e17b2a9cdfe1931985ffe"
 
 [[files]]
 file = "kubejs/startup_scripts/terra_ascension_disabled_equipment.js"
-hash = "1131bbc5d63c6cee3c78ff6ea30215b6977184c7f1a44760eceaed35716d9f66"
+hash = "18dea9c786dcf57ad64ac6087bbd29e93e50927076870821896d0a459af999d7"
 
 [[files]]
 file = "kubejs/startup_scripts/terra_ascension_molten_fluids.js"
@@ -2809,11 +2809,6 @@ metafile = true
 [[files]]
 file = "mods/enhanced-celestials-2-core.pw.toml"
 hash = "df66e4f0cdd5b90fba300daec3a20d6a0e91bbe639f1a338ef8c0bfd22fff024"
-metafile = true
-
-[[files]]
-file = "mods/enhanced-celestials-2-default-lunar-events.pw.toml"
-hash = "cc0734b7cd2baea860c68dff1efed50b4d509e24f84d0760b0a7932775e7b9ac"
 metafile = true
 
 [[files]]

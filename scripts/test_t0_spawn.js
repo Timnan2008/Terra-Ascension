@@ -33,7 +33,8 @@ function world({
   support = 'stone',
   obstructionY,
   existingBiome = 'minecraft:plains',
-  candidateX = 0
+  candidateX = 0,
+  gameTime = 0
 } = {}) {
   let loaded
   let heightmapReads = 0
@@ -117,7 +118,7 @@ function world({
   }
   function emitSpawn(entity, dimension, handlers = spawnedHandlers) {
     let cancelled = false
-    const event = { level: { dimension }, entity, cancel: () => { cancelled = true } }
+    const event = { level: { dimension, getGameTime: () => gameTime }, entity, cancel: () => { cancelled = true } }
     for (const { type, callback } of handlers) {
       if (type === undefined || type === entity.type) callback(event)
     }
@@ -195,6 +196,7 @@ function livingEntity(type, { baseHealth, health, modifier = 0, flags = {} }) {
   const writes = []
   return {
     type, baseHealth, health, modifier, savedFlags, writes,
+    isBaby: () => false,
     get maxHealth() { return Math.max(1, this.baseHealth + this.modifier) },
     persistentData: {
       getBoolean: key => savedFlags.get(key) === true,
@@ -322,4 +324,19 @@ test('blocks new and existing creepers only in the overworld', () => {
   assert.equal(session.spawn(creeper, overworld), true)
   assert.equal(session.checkSpawn(creeper, 'minecraft:the_nether'), false)
   assert.equal(session.spawn(creeper, 'minecraft:the_nether'), false)
+})
+
+test('delays baby hostile mobs for seven world days', () => {
+  const early = world({ gameTime: 167999 })
+  const unlocked = world({ gameTime: 168000 })
+  const babyZombie = { type: 'minecraft:zombie', isBaby: () => true,
+    persistentData: { getBoolean: () => true } }
+  const adultZombie = { ...babyZombie, isBaby: () => false }
+  for (const type of ['mekanismadditions:baby_skeleton', 'mekanismadditions:baby_creeper']) {
+    assert.equal(early.spawn({ type }, overworld), true)
+    assert.equal(unlocked.spawn({ type }, overworld), false)
+  }
+  assert.equal(early.spawn(babyZombie, overworld), true)
+  assert.equal(unlocked.spawn(babyZombie, overworld), false)
+  assert.equal(early.spawn(adultZombie, overworld), false)
 })

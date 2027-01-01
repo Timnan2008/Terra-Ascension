@@ -9,9 +9,17 @@ var taEquipmentBaseTypes = [
 var taEquipmentBlockItem = Java.loadClass('net.minecraft.world.item.BlockItem')
 var taEquipmentName = /(?:^|_)(?:sword|axe|pickaxe|shovel|hoe|dagger|knife|mace|hammer|spear|javelin|staff|wand|bow|crossbow|trident|scythe|katana|rapier|cleaver|chakram|glaive|halberd|flail|gun|blaster|rifle|drill|chainsaw|excavator|paxel|multitool|saw|helmet|chestplate|leggings|boots|greaves|cuirass|spacesuit|shield|armor|armour)(?:$|_)/
 var taEquipmentExempt = /^(?:tconstruct|terra_ascension|avaritia|reavaritia|ultimate_avaritia|ultimateavaritia|ultimateavaritiaadditions):/
-// Explicit pre-Infinity armor, rare vanilla weapons and selected firearms/ammunition whitelist.
+// Mekanism's powered/protective suits and Mekanism Tools armor keep their
+// native energy, radiation and armor behavior.
+function taIsProtectedMekanismArmor(id) {
+  return /^mekanism:(?:mekasuit_(?:helmet|bodyarmor|pants|boots)|hazmat_(?:mask|gown|pants|boots)|scuba_(?:mask|tank)|free_runners|(?:armored_)?jetpack)$/.test(id) ||
+    /^mekanismtools:[a-z0-9_]+_(?:helmet|chestplate|leggings|boots)$/.test(id)
+}
+// Explicit pre-Infinity armor and selected firearms/ammunition whitelist.
 global.taRestoredEquipmentIds = [
-  'minecraft:trident', 'minecraft:mace', 'minecraft:elytra',
+  'minecraft:elytra',
+  'mekanism:mekasuit_helmet', 'mekanism:mekasuit_bodyarmor',
+  'mekanism:mekasuit_pants', 'mekanism:mekasuit_boots',
   'advanced_ae:quantum_helmet', 'advanced_ae:quantum_chestplate',
   'advanced_ae:quantum_leggings', 'advanced_ae:quantum_boots',
   'ae2:matter_cannon', 'ae2:matter_ball',
@@ -38,12 +46,26 @@ global.taTinkersDaggerSourceIds.forEach(id => { taEquipmentTinkersDaggerLookup[i
 var taEquipmentRestoredLookup = Object.create(null)
 global.taRestoredEquipmentIds.forEach(id => { taEquipmentRestoredLookup[id] = true })
 var taEquipmentDisabledLookup = Object.create(null)
+var taVanillaEquipmentLookup = Object.create(null)
+;['wooden', 'stone', 'iron', 'golden', 'diamond', 'netherite'].forEach(material => {
+  ;['sword', 'axe', 'pickaxe', 'shovel', 'hoe'].forEach(tool => {
+    taVanillaEquipmentLookup[`minecraft:${material}_${tool}`] = true
+  })
+})
+;['leather', 'chainmail', 'iron', 'golden', 'diamond', 'netherite'].forEach(material => {
+  ;['helmet', 'chestplate', 'leggings', 'boots'].forEach(piece => {
+    taVanillaEquipmentLookup[`minecraft:${material}_${piece}`] = true
+  })
+})
+;['bow', 'crossbow', 'shield', 'trident', 'mace'].forEach(name => {
+  taVanillaEquipmentLookup[`minecraft:${name}`] = true
+})
 
 global.taDisabledEquipmentIds = []
 global.taIsDisabledEquipmentStack = stack => {
   if (stack === null || stack === undefined || stack.isEmpty()) return false
   var id = String(taEquipmentRegistry.getKey(stack.getItem()))
-  if (taEquipmentExempt.test(id) || taEquipmentRestoredLookup[id] === true || id === 'minecraft:barrier' || id === 'minecraft:armor_stand') return false
+  if (taEquipmentExempt.test(id) || taIsProtectedMekanismArmor(id) || taEquipmentRestoredLookup[id] === true || id === 'minecraft:barrier' || id === 'minecraft:armor_stand') return false
   // This runs during JEI's item scan. Avoid Java overload resolution and tag
   // lookups for every stack; the registry scan below builds the lookup once.
   return taEquipmentDisabledLookup[id] === true
@@ -54,12 +76,13 @@ ItemEvents.modification(event => {
   var keys = taEquipmentRegistry.keySet().toArray()
   for (var i = 0; i < keys.length; i++) {
     var id = String(keys[i])
-    if (taEquipmentExempt.test(id) || taEquipmentRestoredLookup[id] === true) continue
+    if (taEquipmentExempt.test(id) || taIsProtectedMekanismArmor(id) || taEquipmentRestoredLookup[id] === true) continue
     var item = taEquipmentRegistry.get(keys[i])
     if (item instanceof taEquipmentBlockItem) continue
     try {
       var stack = item.getDefaultInstance()
-      var matches = taEquipmentTinkersDaggerLookup[id] === true ||
+      var matches = taVanillaEquipmentLookup[id] === true ||
+        taEquipmentTinkersDaggerLookup[id] === true ||
         stack.has(taEquipmentComponents.TOOL) ||
         taEquipmentBaseTypes.some(type => item instanceof type) ||
         (stack.isDamageableItem() && taEquipmentName.test(id.substring(id.indexOf(':') + 1)))

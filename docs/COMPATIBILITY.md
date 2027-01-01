@@ -56,8 +56,9 @@ KubeJS 1.21.1 文档支持 `EntityEvents.checkSpawn`、`EntityEvents.spawned`、
 | Neo Tinkers' 装备数据 | 金属部件、护甲板、盾牌、弓臂和宝石镶嵌 | 使用 Neo Tinkers 的 Tinkers 3 数据格式；`plating_boots` 等注册名、配方输出匹配和原模组装备属性仍需游戏内验证 |
 | Neo Tinkers' 材料平衡 | 被覆盖的原生材料及 Mekanism 青铜、锇、钢、强化黑曜石，Ender IO 暗钢，Eternal Starlight 深银和 Unrealium | `scripts/rebalance_tinkers_materials.py` 对照本地 Neo Tinkers JAR、Mekanism 生成配置及其余两模组 JAR 的装备数值，保持耐久、速度、攻击、护甲、韧性等不低于原值；强化黑曜石工具头按整合包目标固定 2500；流明、信素、灵魂金属、末影锭、日辉金属使用已注册的主题词条；游戏内最终成品数值待测 |
 | Neo Tinkers' + Cold Sweat | T1 保暖与降温护甲升级 | `terra_ascension:cold_insulation`、`terra_ascension:heat_insulation` 各占 1 个升级槽，可同件共存并升到 3 级；KubeJS 监听 Cold Sweat 2.4.5 `temperatureChanged` 的 `world` trait，回拉热源/冷源汇总后的环境温度输入；抗热和抗冷分别作用于高于/低于 20°C 的温度，等级 1/2/3 分别消除 75%/93.75%/98.44% 温差；Shift 提示显示该件装备自身对应的回拉比例，多个装备的等级仍会在实际效果中累积 |
-| LootJS | 奖励箱装备替换 | 使用 LootJS 3.7.0 的战利品生成回调。已生成的容器内容不再自动改写。LootJS 缺失时保留新战利品的原始装备，独立服仍待实测。 |
-| 村民 / 流浪商人 | 交易物品替换 | 监听 `PlayerInteractEvent.EntityInteract` 与 `PlayerContainerEvent.Open`，在交易前重建 `MerchantOffer`，把原版/模组装备结果替换为对应 Neo Tinkers 装备；依赖 `MerchantOffer(ItemCost, Optional<ItemCost>, ItemStack, int, int, float)` 构造函数，若 1.21.1 版本变动需复核 |
+| LootJS | 奖励箱装备替换 | 使用 LootJS 3.7.0 的战利品生成回调，并在存储菜单打开和下一 tick 复查。旧箱和玩家存入的原版装备也会转换，且仅复制名称、说明、附魔等非工具属性；磨损值与匠魂成品的数值对应仍需游戏核对。玩家背包和交易输入槽不应被修改。 |
+| 村民 / 流浪商人 | 交易物品替换 | 监听 `PlayerInteractEvent.EntityInteract` 与 `PlayerContainerEvent.Open`，交易界面打开期间每秒复查新报价，重建原版装备的 `MerchantOffer`；价格、次数、经验和折扣保留。报价改变时发送 `ClientboundMerchantOffersPacket` 同步当前界面；实际 trade cycle 仍待游戏验收。 |
+| 原版装备与 Mekanism 护甲 | 替换范围 | 原版木、石、铁、金、钻石、下界合金工具及皮革、锁链、铁、金、钻石、下界合金盔甲用明确 ID 保底识别，不依赖启动扫描或装备标签。[MekaSuit 四件](https://wiki.aidancbrady.com/wiki/Mekasuit)（[注册 ID 例](https://www.mcmod.cn/item/345798.html?jump=345801)）、Mekanism 防护/潜水装备及 Mekanism Tools 护甲保留原生属性和配方，不参与箱子或交易转换；固定版本运行待测。 |
 | KubeJS Ingredient / Neo Tinkers 材料列表 | 装备标签和替换物品构造 | 2026-12-27 独立服务端日志确认当前 `Ingredient` 没有 `getItems()`，且 `MaterialNBT.Builder.add(MaterialVariant)` 在 Rhino 中误选重载；脚本现用 `Ingredient.test(ItemStack)` 和 `Builder.add(MaterialId)`，修复版仍待游戏内验证 |
 | Immersive Engineering | T2 焦炉、高炉、合金炉和电力多方块 | 1.21.1 分支源码确认 `immersiveengineering:coke_oven`、`blast_furnace`、`alloy` 配方类型及 `machines.*` 服务端倍率键；脚本/配置未运行 |
 | Immersive Petroleum | T2 石油路线的模组元数据前置 | 当前 `.pw.toml` 固定 1.21.1 文件；本轮未修改其配方，石油加工仍待后续阶段验证 |
