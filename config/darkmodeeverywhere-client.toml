@@ -17,7 +17,7 @@ METHOD_SHADER_DUMP = false
 	# Range: > 0
 	Y = 2
 	#Enabled
-	SHOW = true
+	SHOW = false
 
 ["Main Menu Button"]
 	#Enabled

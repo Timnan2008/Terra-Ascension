@@ -606,7 +606,7 @@ hash = "f94230daa18c1b136ab70564a32c5af80d9da97390ac80230a12e47f8b04096a"
 
 [[files]]
 file = "config/coldsweat/client.toml"
-hash = "2a52489297ded1a46f03bb8c9b41d6d07b15e8ff59a3a6d20ad2260bade736c0"
+hash = "67d4e19a46c46035984a3926e7559a40385f1747f6a1e45c4d2b9e89d38fb882"
 
 [[files]]
 file = "config/coldsweat/disabled_mods.txt"
@@ -706,7 +706,7 @@ hash = "3c34cf9f7918c6a9ec15b14a87aa4570a751c1688f8ac01cb2e9acfb9392a734"
 
 [[files]]
 file = "config/darkmodeeverywhere-client.toml"
-hash = "2b66ad08f40f57513235dc21b9f854fdbe636f31de9f4dfc8214fb2e862f78c7"
+hash = "65ec0c5042e081b455f729c5bbac9b1ae73894c0bd79cd2cb6981b0f8bd324a3"
 
 [[files]]
 file = "config/darkmodeeverywhereshaders.json"
@@ -1018,7 +1018,7 @@ hash = "7881183be7842bcdf35f131782f0f4eb1f603809cf882b3d11ef5b9700f9483c"
 
 [[files]]
 file = "config/ftblibrary-client.snbt"
-hash = "e4b595d6d0558bc52bd49273f7199484921a06a0e340ba29d6116aac3464f597"
+hash = "1a436454bee559d53137136dca5174faf1a84fe8ef9d3ba0bb2de7ef369696ec"
 
 [[files]]
 file = "config/ftbquests-client.snbt"
@@ -1222,7 +1222,7 @@ hash = "78fd5ea9b57395a865e0daeb476ebd465144a0aeee7c50d792c083dbd1bcb312"
 
 [[files]]
 file = "config/inventoryprofilesnext/inventoryprofiles.json"
-hash = "8e3a6ab15de61622ee33f6a3ed33ca14888b8f4ef39f2a78d9372e4f1d0d3192"
+hash = "7093e7fb3d575a89218f416e26979d364962fef081dd14ebd990adb7ea6adafd"
 
 [[files]]
 file = "config/iris-excluded.json"
@@ -1809,8 +1809,356 @@ file = "kubejs/README.txt"
 hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
 [[files]]
+file = "kubejs/assets/enderio/models/item/conductive_alloy_ingot.json"
+hash = "9ef6e773db19bd4cf74b9939bd2364c86f90f17964ffb9c28118baca55e6894a"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/conductive_alloy_nugget.json"
+hash = "5339d1533a6e58950e5d7389bebc45ac1d957a3b8684b4ea4b7a034ae7e7d8f1"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/dark_steel_ingot.json"
+hash = "bb555132411797591be0b9dcee9f94e8b5013279dbcb1505f9c3bc335c555eb8"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/dark_steel_nugget.json"
+hash = "73e90b6032f1c57bedaa40582387f3955d3f15bd56bd22395b3452e160d902f1"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/end_steel_ingot.json"
+hash = "bb50a7c3312f5e884d2c610bfba7073d5770dc000afe0b9b6fd801d232c1d7d4"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/end_steel_nugget.json"
+hash = "b84fa3c39359ff761b3a22f14a4942619f47993b105ebbce077f637e2395af78"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/ender_crystal.json"
+hash = "58ba32fdc8d4ae5595a0927e99d8d6e99be53d56f2c160ab686c84d93561869e"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/ender_crystal_powder.json"
+hash = "fb8a985711fd9ccb4d94c5be61e6230612dd2e19229f95a3c01675db2e7c712b"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/energetic_alloy_ingot.json"
+hash = "19e4fc1e8c6648041e2faba2ced16e843dc4f630a1600767358ba0a65c7a5bdf"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/energetic_alloy_nugget.json"
+hash = "3e90ee1c4ac2f5f8b185661089d4c7f377ada32d36707a8335ef2906a5b58501"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/grains_of_infinity.json"
+hash = "4c816934536bc867a495aa0fd65ecbd357c510a74bd39186c7f6dc64a04f921b"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/powdered_quartz.json"
+hash = "4258c35df023913818c8a8def80c971af8f2be8d1aa9fc5a22aad5d19bd35c3f"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/prescient_crystal.json"
+hash = "ef849ff89da54d210dfef2c1fe626267d4fd9f2235269a7433986c584c7341a4"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/prescient_powder.json"
+hash = "c42cbbfa8d7133af9ce9406b0dd7ea93c6661091805fe84ac558bac00fe389c4"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/pulsating_alloy_ingot.json"
+hash = "78d1c5571a4c0c9083db6b9a644dd84edb9cc96056c37511b5fd78f986cc8a40"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/pulsating_alloy_nugget.json"
+hash = "e9d0411cd093c8dea1513d8cedaedb01601a3361e3de7253c40fc1bc9f4c41c6"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/pulsating_crystal.json"
+hash = "c489312a29ab4106784e686466f4e5c4a9ebad456d9aeb3071a0959baae7c5ab"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/pulsating_powder.json"
+hash = "354ef3c58a93b5bfe0aeaf3ed81c084dd826aff0e7c1e796bc315c5b00ea08b1"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/redstone_alloy_ingot.json"
+hash = "43b60be66c89f745de85c134595789941fd8debe1a9492bb25d47f3ef799de84"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/redstone_alloy_nugget.json"
+hash = "5c796a06b54e4095b1e4bae14d74a46270e4ee5f066c054838122674f552e649"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/silicon.json"
+hash = "e16530c2f434095ba9fced4a2512aa7ca72f9c1f56eacff01c7e2f7e49e61519"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/soularium_ingot.json"
+hash = "1b2a78f4099b67d0ec5db447a2a0eb5d6ad5bc3a23a7d6b99004e7f30cc05e03"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/soularium_nugget.json"
+hash = "d55fc88b8a7b2ca0d369933776856354f83d8b35cf82aee7b7103039c9e35fa7"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/vibrant_alloy_ingot.json"
+hash = "728a4465fcd6b89c4673c1f8ecdcedb336d006d7a3b8015bb19185af0fffb486"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/vibrant_alloy_nugget.json"
+hash = "fa621a45095a71897fbc04522f5ed8da1aa1ccb3e62546f8cd3f5c7ae62360c3"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/vibrant_crystal.json"
+hash = "1f83b82ae5acb8d7f4f8f0fd829752566e397420a46b2f57cdd1cc744019ec46"
+
+[[files]]
+file = "kubejs/assets/enderio/models/item/vibrant_powder.json"
+hash = "f6cf1347e5ef217393082ebaa59d0b1a389e214414de8891000bd331fe9e331f"
+
+[[files]]
 file = "kubejs/assets/ftbquests/ftb_quests_theme.txt"
 hash = "255ca36c88cb884fe9889ceee71463d045033972ff7e144f0eabe22420749768"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_aluminum.json"
+hash = "56b9342831fcfa9e90710507f8467902e5f346d343c43987e18bfd5bfe42ad6d"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_coke.json"
+hash = "a18c19d6fd688a5369b08ec8ed6b1e992d1aec5a46417359a18fed64751daa1a"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_constantan.json"
+hash = "5671073e4bdbb06d59cf5b87ad1a677a9bbd9978fa67efae58987a4e5f675d39"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_copper.json"
+hash = "73862ea0b52c2ad623d4047a70127c9745fdeed1715041793a3027ae77a36c08"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_electrum.json"
+hash = "d7bfcc8fbe718be253d20a1dc66bd1d736d6e0d187da90e24def31f445a8d26d"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_gold.json"
+hash = "5cf4851a172afd56182c1fe28b2a36e6aa531bb887305788563ef954e87528a4"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_hop_graphite.json"
+hash = "7996120d4aa909c1c4ce421397ee28fc3c0dbbcffe2adab5b737736f6def08c5"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_iron.json"
+hash = "2bad7a3bc45915f2a4a7e31a676bcc113c8c67e9a27dddeca1df1bc948d848ba"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_lead.json"
+hash = "5488053dff396b2441464823fb51a37a373c7f9c81027df6d6d8cafce28dcb57"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_nickel.json"
+hash = "032d67126c83c760989104c43bc8dc23f2ce9a22fcc15131a136086df74794ed"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_saltpeter.json"
+hash = "d85e2e0fe4a5778d00216378250b282c0a8cff0192eabfa5c352f9016eabc723"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_silver.json"
+hash = "2b5560b495af4965c11548ab4ae64c9ed9241e3ba9e2b1e2336e71b41c389090"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_steel.json"
+hash = "17f2ce16d44ae1cba6c9b95d3387a262f519685fa9986e62b92136a33c00cf2b"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_sulfur.json"
+hash = "7751bcf473522bce06d8923cfcc5da2c56e41f54c7cbe2d1af00593ea8e0dacf"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/dust_uranium.json"
+hash = "a323dd9395113603f90fb832d3e08755e6c29d3c555d3778a616542a8d066a0e"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/ingot_aluminum.json"
+hash = "285a9291f0253f3d5ba9213cc80196832b6adefe37d269cf7de540836eb6fdd4"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/ingot_constantan.json"
+hash = "8c89b6fec5e2f2f3229ed6194585c06f3a1774e9d8bf3a0a89e3db80f9b4433a"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/ingot_electrum.json"
+hash = "9697ea7c6c80a8585f3cd1ac3640ee045eac8e762f71ab1be8f1256c7eace44a"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/ingot_hop_graphite.json"
+hash = "ecd5a2f1ba240fdb267c3a7d241197e0eec4ddd3562fa14693225301808d7ffb"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/ingot_lead.json"
+hash = "3f2c4cc75ba5ed12a62afaa9323ebf08bebcd4dc3b96417ad4e65dbe0b6d2736"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/ingot_nickel.json"
+hash = "fbeeaed2eb1ab1186e5979b972d39317b33715e7cf255f265ab2f10dc31cde04"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/ingot_silver.json"
+hash = "04fd703a2585bd26067dbdf0eb6dcc0792ffe918c44f478ba88d0afeab3be686"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/ingot_steel.json"
+hash = "807d48eec89d71e1818fa50e2bab92d1bd231f3bdf70de187fc1d3a1fb50024a"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/ingot_uranium.json"
+hash = "4a8bd8d7ddabfe32f584de587dcc53fac669632ae69b0c190eda282620ff75d7"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/nugget_aluminum.json"
+hash = "6828cd521ed6bb86d7c7c510c2ed5cbb710e18f6008f53c0fb1114fb796f9430"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/nugget_constantan.json"
+hash = "b784f3b640f880c9fe1cdf7f8b8af5bb81a1f82aa2d1f4cea6208a2d0ee9d706"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/nugget_copper.json"
+hash = "23f83cd9d71e90f3d438280ab96368baacf4bcbd7ebda57cae356907fac83c50"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/nugget_electrum.json"
+hash = "e85bb2e521713e9a291c6dff63c69d2f8515f925cf39d573ca9d228510b67229"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/nugget_lead.json"
+hash = "20cb6c971ff1756af10f9442eeffa89ca5ccc084b7b2e3409022750d83348cab"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/nugget_netherite.json"
+hash = "a8a340c864e4cb692d79b5806ae4e4d523f046be76a283d1dc2d6aeb31c499b3"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/nugget_nickel.json"
+hash = "f40692b44baf9637c7f4393429b6272eb08403b49e02fab2d446e7842d7786ab"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/nugget_silver.json"
+hash = "4d15cb1192be9a6214b552ffac6237062920db58b755227851c713f4a34b5afc"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/nugget_steel.json"
+hash = "062bde14ccf5c4a8198e4cce25b5b979503c4d36c517ca7a54308c97a7afa942"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/nugget_uranium.json"
+hash = "dc5c33528bed998601f86de40a28456bdcfac6b10998b9d88913ed90fac320bf"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_aluminum.json"
+hash = "2bd08f705e5df250816f3547fac0730fa841d2cfca53cac3d7ca6ec997477feb"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_constantan.json"
+hash = "ddbe00173039af920b4409cdb444c4b94e10021f6f31c622b8739812947fe57a"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_copper.json"
+hash = "a8d1e0e8ff1f555b960df42aadbb91b478d0120e93dba9b55eb684499bfde779"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_electrum.json"
+hash = "f46cf76d6d4a0b65ebfabd689f65429ed30e919c0c188110ea48b2b01affcdec"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_gold.json"
+hash = "1f8852124d03556d40a829f5dc42fea6392a28aeab5e57b8ad07f6c8d31c1335"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_hop_graphite.json"
+hash = "67fc984234f848a60ca89a517751c919b676086903d002cff6501e847d1c02a7"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_iron.json"
+hash = "6f526c996f7611206adf928e906dfcf77630e2f095fe23568c71ba7c9eae8ee6"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_lead.json"
+hash = "99ce635660232c58b957235f0d8c3df6ffc4f5e768299a29c5b76266f4483ba8"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_nickel.json"
+hash = "019b7d1fb4d7cce90935a25f21666f5b33f1c554461179501c12644a5208bdfc"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_silver.json"
+hash = "428007892255dc73b680ed39b95f9296fff410014141a71816d8a655b124f73c"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_steel.json"
+hash = "b1c80782939c90879ac7d5da8628321915156ec30739e0305e228b13e6d47be8"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/plate_uranium.json"
+hash = "c26f29520c5cb12250e162ac923755da3db548914350e5d269c8f43eb1fd6318"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/raw_aluminum.json"
+hash = "74bc48ccdcae27c4f2879a19e74a5633bf13433f70807dca7211ebf132d784d5"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/raw_lead.json"
+hash = "30c2ea3acfa85c0fcadcda6ed6207e462600aa5242c4c60894fe3125a48e6b6f"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/raw_nickel.json"
+hash = "32ba0b1165e269210ced2658aab7097e45ddeb76a0da7a87a6e3524f1ea6847f"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/raw_silver.json"
+hash = "60b8ee04ab19ef0e4c3d1a1468c0545890fe23f0e27eb643712119cdfb68a5a7"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/raw_uranium.json"
+hash = "52c4c7b7eee6b9e82a8d1cedc0cd26d06987cd5f6b59b91cbad249061996a297"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/stick_aluminum.json"
+hash = "9b846aa235470c46dad32e26c5ae397bb4f8c758dbd98e5d8ddd363ce6ae6b49"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/stick_iron.json"
+hash = "5e97031c4c7e94b4f27db8a5c45db97c02db2aec8a9a85d5f5b9ebfed4b5ac2e"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/stick_netherite.json"
+hash = "c2580f3113d8d24291174370bbf6dbb214f043145c67ddb37ab992e2185d5f6f"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/stick_steel.json"
+hash = "887f99fe725935108b22741c886e3a486caa582e2d3b0958291ccb4479ac1cd3"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/wire_aluminum.json"
+hash = "7f19468cfc11b8534c897e7cc4e48d78f525b88351528d0b1c2057a4a2bd1edf"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/wire_copper.json"
+hash = "e47ab021c7a8c5a6eac2d01fb3165a93dac521a859761a41bc944986dd3ecc9a"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/wire_electrum.json"
+hash = "edde17389c1aa50f63492c3fdbd5d060dfccd766f55d584bb2ff163cd0a0f330"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/wire_lead.json"
+hash = "1c96be63396a7f6ada5d36dc87d4ab6ccd6f19a401fddfe6d4a94d1d8024c3cf"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/models/item/wire_steel.json"
+hash = "2854a1858297ef22f1fc5edad15394aadf4ade1dead0e32cf03f5efc35ad2454"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/example_block.png"
@@ -1819,6 +2167,294 @@ hash = "783d78bd1ee61d3b32273670dff9d82c34cd74c5ae899a10f104f473828d5bbc"
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/example_item.png"
 hash = "45a5f56eba6066ad05c70988a32b72c50cfeb6e35857739bd582007011ea002b"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/alloy_atomic.json"
+hash = "99d4c3e668ab631f66ad3506f11fc0d94b636cdd7a824750681c8a73822c12e1"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/alloy_infused.json"
+hash = "f24343168eb72c80c301349a7887e36695fcc6fb6bf51a1799993fc94987bf84"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/alloy_reinforced.json"
+hash = "da01f5512d83f538b6df1d1141482e22a3c8df50acde5634227350beef19571c"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/clump_copper.json"
+hash = "6e7a01c247b5f789ef3c7b67e2afdf39c5cb6f4b71695cf01957b271b32e651b"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/clump_gold.json"
+hash = "94c1e1cbe25968f9f97490a737649676690f79823f1405afe606987842e94a33"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/clump_iron.json"
+hash = "12b8979108175565de3f9693ee17ac6ed1ad702bf9f50ea31c9498acd3d6ebc3"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/clump_lead.json"
+hash = "010eb1b1d6e5d2763c62b484b64637f54e7a653660ed009720126c352331b80c"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/clump_osmium.json"
+hash = "e6f1c0a49aedc31d9511d8868fd638ce19c3dd2b34a4f2ea6d15d6772bd087d3"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/clump_tin.json"
+hash = "b755b1e5abc8caa122ffaf70accb7c74060b2767e175955044f6cd98601b25eb"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/clump_uranium.json"
+hash = "abaeffc5959f361ee7ba0ede38d1b1df2f6a915398a329f7f2772a101d1fd14b"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/crystal_copper.json"
+hash = "932953fc8c392fb04b20147bdcabed983663b69171b770a19d7debd500628c6b"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/crystal_gold.json"
+hash = "e95eac2cfda74c612509004d06dedd539b9ec5a724ed00943f1626247dca2e69"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/crystal_iron.json"
+hash = "08e246dc30287eab44b016696d291b1a75f6c94cf2d66b7b33b18a1305cbbd5b"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/crystal_lead.json"
+hash = "dca30056a5a7ea43c083466798cf3e4255c72ba166f17be7d11c3c256452ef8e"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/crystal_osmium.json"
+hash = "44636c580c01abf97ce88855b40f0d75651de72bb3d6da91fb3384b50f301d10"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/crystal_tin.json"
+hash = "98c2706f7c6d58e543ad3795bfddf3e57aceb004a03755c833ab418f507bfa67"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/crystal_uranium.json"
+hash = "74b53a80f361f88d271008789fc791fb80fcb08a1c2877662f0583a6b384773e"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dirty_dust_copper.json"
+hash = "ad196a0b5c2eaa667bcbc2195451656c83b2915f334f0b365a856d41d2dc8d94"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dirty_dust_gold.json"
+hash = "60a03505044c453f1bdb1da2f05c0d13cd6c9f669a76f517fa462a095bb767f5"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dirty_dust_iron.json"
+hash = "040dfe047cdddc6ce08cd924219fb89a7d9c36494630625cb649ab3685c5d8dd"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dirty_dust_lead.json"
+hash = "be6a9401989d20e7530e24a1fb3d0204f19c0f376aa2b986d368bc39c0cc58bb"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dirty_dust_osmium.json"
+hash = "7f15ac7b435c5625e35db0d2cac8a9463f7169d21ef5437ca3ab41c9623ac13e"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dirty_dust_tin.json"
+hash = "ba54cc6c3c335979a55eaa178fc8e75e74ec2bf2fdfaf8ae63e6544dce854855"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dirty_dust_uranium.json"
+hash = "c673cf10c2cba7c9dbc0c88abec4c242361ce75b5b03bef406ac2b96ea7a2281"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_bronze.json"
+hash = "74d32d3e738aa8eb986c574dc63d95eea66ad95fcaa8d648c239f83a741fa98a"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_coal.json"
+hash = "db984ba75bdd09db8539b49a8b6c6b62d8774fa25a825527baa7e18a7d54c90f"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_copper.json"
+hash = "73862ea0b52c2ad623d4047a70127c9745fdeed1715041793a3027ae77a36c08"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_diamond.json"
+hash = "47a1cb80dc5f697c23963193c5958fc8e6ca005f4fd5fb0c5c8a8a16dce9f91c"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_emerald.json"
+hash = "2120ca6e0961cfe3193ffd3d5e82f3b47673c290b3266f7506e61ab292750e9d"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_fluorite.json"
+hash = "5f66cb2508c31d5574d4d94e1d9455e0696b9a4bcbdf27bc93efc595ccb74cfd"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_gold.json"
+hash = "5cf4851a172afd56182c1fe28b2a36e6aa531bb887305788563ef954e87528a4"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_iron.json"
+hash = "2bad7a3bc45915f2a4a7e31a676bcc113c8c67e9a27dddeca1df1bc948d848ba"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_lapis_lazuli.json"
+hash = "0a2b50ddef3adf5e3d69e408920c5c9f53d35539deca673e8c57c77349410c74"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_lead.json"
+hash = "5488053dff396b2441464823fb51a37a373c7f9c81027df6d6d8cafce28dcb57"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_lithium.json"
+hash = "379ebd835e943ef79ce6bfcd9cdfccaeee22dbe3a01967c9909d712979381132"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_netherite.json"
+hash = "16e53f6364a18339d6c0c136a6244bdfebf4f7032e3bbf445f8e84d13dc97ca8"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_obsidian.json"
+hash = "af93a05359c1110fa00ce4c65b1a64ca2f24798469ead46627a83637beb36443"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_osmium.json"
+hash = "96e26195decdd4dbb19f087233b72742036b125e87be75de30d17e18b81cb5af"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_quartz.json"
+hash = "4258c35df023913818c8a8def80c971af8f2be8d1aa9fc5a22aad5d19bd35c3f"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_refined_obsidian.json"
+hash = "a49da2843ac7aa8683847b2fbb9362ccb8c01ad56df236b9f82b66c42cee72b7"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_steel.json"
+hash = "17f2ce16d44ae1cba6c9b95d3387a262f519685fa9986e62b92136a33c00cf2b"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_sulfur.json"
+hash = "7751bcf473522bce06d8923cfcc5da2c56e41f54c7cbe2d1af00593ea8e0dacf"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_tin.json"
+hash = "2030777f26a1d7c61321633da4cec7864ba46f67dab8bcefec00d2decab6864e"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/dust_uranium.json"
+hash = "a323dd9395113603f90fb832d3e08755e6c29d3c555d3778a616542a8d066a0e"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/fluorite_gem.json"
+hash = "78cc62ebb3627a26a5c7f4591afe1c04cd4538d7b90db7786a95102cbcd784cf"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/ingot_bronze.json"
+hash = "bac61bf7ee83baaf9f1022bdec6d966da7123f963b2de57160a9a69041f221f0"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/ingot_lead.json"
+hash = "3f2c4cc75ba5ed12a62afaa9323ebf08bebcd4dc3b96417ad4e65dbe0b6d2736"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/ingot_osmium.json"
+hash = "e28f8fe54a8fd0dca146c7a8a2b8480f5e5e85be39540bd34ba7f6e713518b29"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/ingot_refined_glowstone.json"
+hash = "90975a82645f65421f19d2e32cfdc3f637fd838649525793d8e4b09867354778"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/ingot_refined_obsidian.json"
+hash = "52e91dce83fe9398da03f209a3776c30c9fd8aadbfb066d140981631dafcc4df"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/ingot_steel.json"
+hash = "807d48eec89d71e1818fa50e2bab92d1bd231f3bdf70de187fc1d3a1fb50024a"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/ingot_tin.json"
+hash = "879fd6b064e5898ed9a921b28a6b5f17aef63634bfbe4d05d0befb43f403352c"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/ingot_uranium.json"
+hash = "4a8bd8d7ddabfe32f584de587dcc53fac669632ae69b0c190eda282620ff75d7"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/nugget_bronze.json"
+hash = "3b03916f20a3d59307bd1abda9fa676930b13b66896166e9ee17774d7389d8d2"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/nugget_lead.json"
+hash = "20cb6c971ff1756af10f9442eeffa89ca5ccc084b7b2e3409022750d83348cab"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/nugget_osmium.json"
+hash = "52147c945906129c23ef60ea4bb7f17ca2b4da50a4e7b300cd307559896db286"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/nugget_refined_glowstone.json"
+hash = "e24a08aa742ca2cf029ed5cd152c7d3e765f27e33d4420496bf22da455a3635c"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/nugget_refined_obsidian.json"
+hash = "1f711845849593c29e0a6995cdb50c4eaf5fba3e7755fdfa5b064b59fc2c5c83"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/nugget_steel.json"
+hash = "062bde14ccf5c4a8198e4cce25b5b979503c4d36c517ca7a54308c97a7afa942"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/nugget_tin.json"
+hash = "15882fed5a2daab842f0d8392d880aecf012e9232a6f13e44f66a1eb1d248156"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/nugget_uranium.json"
+hash = "dc5c33528bed998601f86de40a28456bdcfac6b10998b9d88913ed90fac320bf"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/raw_lead.json"
+hash = "30c2ea3acfa85c0fcadcda6ed6207e462600aa5242c4c60894fe3125a48e6b6f"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/raw_osmium.json"
+hash = "eb90c836f703a06ab68b6ef487d93db83fb5b604b971f7d4c373744152949fb5"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/raw_tin.json"
+hash = "1b86f48bc1f3d317fc833c7451771302a7fcd4aea6584afbfb265f94449adc02"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/raw_uranium.json"
+hash = "52c4c7b7eee6b9e82a8d1cedc0cd26d06987cd5f6b59b91cbad249061996a297"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/shard_copper.json"
+hash = "d26010c803e7c00c09d9e3355d88f5fdc1c4f9ba383a54afbb7604ba5f87baf6"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/shard_gold.json"
+hash = "e1955cd3aac37e4019f85188b5fb094856547a902ea52aa50f730410e1f7323e"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/shard_iron.json"
+hash = "81d5203eec71a3fb610f7287d4330f55eb6829ebbe85ec77c028051dc3abc9c0"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/shard_lead.json"
+hash = "a927f628206bca70f29dcada317fdb4b4d181d4905abab8ba99047a1eaeaa69c"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/shard_osmium.json"
+hash = "9efbcb4b9ff7c9adca3cb6612c82f5d9c6a41814d4ba82a2bca295396219f059"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/shard_tin.json"
+hash = "ae3a9c25c504f1a7e464fb2eb1769345660ad253c1c31bd58730eba9921d0a04"
+
+[[files]]
+file = "kubejs/assets/mekanism/models/item/shard_uranium.json"
+hash = "09c5da24011cbbe4ec7fc09d134487957a832f8dac1f9db3afc4e67da67ba26d"
 
 [[files]]
 file = "kubejs/assets/minecraft/texts/splashes.txt"
@@ -1863,6 +2499,126 @@ hash = "6844b3014d6f566c8515aeb160c75810258565bce208feef1152097c16cdb6a1"
 [[files]]
 file = "kubejs/assets/tconstruct/lang/zh_cn.json"
 hash = "bab00b7984672aabdcaf4bad5136c367dcc74d662a70098a926426ee6b23f116"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/amethyst_bronze_ingot.json"
+hash = "cf1ed4a62c993a0df4e625e42e4a524e7efca2f5ac97878c0a092213c0d8e579"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/amethyst_bronze_nugget.json"
+hash = "1d94b0504347a891a4f7a4d077a654222218409ae06fd60d2e9188c14c63f33a"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/cinderslime_ingot.json"
+hash = "fe88ba9fec58a190ce342e1c74984137579a23bc5504137ad3b44a0d0e24d05d"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/cinderslime_nugget.json"
+hash = "c7ac0a0947da1d1cb4274fdc7a7068a8f8c2b895f0b10c24dc7a370b03ad424a"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/cobalt_ingot.json"
+hash = "374151c2bfafd8116e66f6a7fae646ddfd6c00ee48fa582cdd2b73ae91ca0af0"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/cobalt_nugget.json"
+hash = "658f87a50fed09e04004aa4a4f79a0e226ed6a261a87a721d4c42e7d7f77693d"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/copper_nugget.json"
+hash = "b880810c83b49a42066d7c206b646f47b36b2bcdcc317663d9a292ade67c9808"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/debris_nugget.json"
+hash = "5cbb3d001fe8a5c43c5751301da1964ad08e14dc7ceab66f5a4a209e3ab9268a"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/hepatizon_ingot.json"
+hash = "c19cc50f49cc568ff96926dd0bbd95d83f34e77e7ba87159fce617be83386de5"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/hepatizon_nugget.json"
+hash = "541a314ce46267cf2f35969afece5749a5d0b1f3a92262c117539b0671685331"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/knightmetal_ingot.json"
+hash = "393ba38f7ddf358d8b1c262efd84033f7ce1bb33b044aa096a224380b3347610"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/knightmetal_nugget.json"
+hash = "59d12df07e6b4a9ffdc08edecd990f462db893ff1f6869cf9b14a5e5b055b88d"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/knightslime_ingot.json"
+hash = "5de16dc327443a550c9b38fc64c682bb53ec28b853830b6b02d314dc87c0a58a"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/knightslime_nugget.json"
+hash = "dc9e7b3126ae095043881170965b2d00fef4036faef46c4bdce254c73e708c96"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/manyullyn_ingot.json"
+hash = "79ac113892d833326c1df95d6fec65c8914e7f111229a2f18b0c0e3f90c2bfea"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/manyullyn_nugget.json"
+hash = "ce9c5e70070a40f6d0ec43b5765f96e76d280ddc8cda8bdf2f3690fe9ec21687"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/netherite_nugget.json"
+hash = "f42a0c77a16284b0ab3cdba5676c494cb2fd4401c87f2584713b3a59595ab26c"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/pig_iron_ingot.json"
+hash = "181e122415bf1a883c664e011af49c3bc8bffba68ea35ba69c48970db959a511"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/pig_iron_nugget.json"
+hash = "d02886c77a1b69e850ca2ba9cb17c37378ffbc96470cd2c9d2b156c4410c7576"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/queens_slime_ingot.json"
+hash = "d97798fbc2e282a6501345df67f70594924681c0fd93c8e626ed01c0aecaf7b2"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/queens_slime_nugget.json"
+hash = "a62ea1694ed00d45f453c781faa9ce81ae54c64d8642035ae5d3a035855ff9a6"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/raw_cobalt.json"
+hash = "1a7f50a36d87880b4adcca3642250e3c0577ffe3d41eb3d698166239a24483ee"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/rose_gold_ingot.json"
+hash = "806618781ba0c41eaa0f9f5dfaec1ad320861587a76960bf7d7e0fd37e26640c"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/rose_gold_nugget.json"
+hash = "d8ec2a94e0f3a740252a6c0af4891d84f865a5610bf2987c8d0761798682029b"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/slimesteel_ingot.json"
+hash = "b90241d06b0edfafd83f56a83de476328519453e2ad911b2ec25bb8193d03e13"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/slimesteel_nugget.json"
+hash = "f20cc919403f5dd43206a668ad8b16ac053dd0edf8e5a1bf71af86be2d5df703"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/soulsteel_ingot.json"
+hash = "43b3c50b78a4461211582eb22e6a785a2bf56d695a7cbddbc3d087a6d08941c6"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/soulsteel_nugget.json"
+hash = "fdca87236ab6ce8d5880ae8c2aedd042e7e738e876068060b8cb61e7f6c77f64"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/steel_ingot.json"
+hash = "00c5c791de7df132047714141177abad1866a012a976626c9f4778f4f3309470"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/steel_nugget.json"
+hash = "0a0e620c906cca354c5947e94c747107f7214bfdd28345c26e03c489aea841c7"
 
 [[files]]
 file = "kubejs/assets/tconstruct/tinkering/materials/atomic_alloy.json"
@@ -2003,6 +2759,686 @@ hash = "76a0e3fa4f9314bf0c6b5f08921f80a9c7dd9c14b3718899fb46b6088f8d2792"
 [[files]]
 file = "kubejs/assets/terra_ascension/textures/gui/modifiers/heat_insulation.png"
 hash = "0d141ac47f02326be1b4c62f9363ac09d11c0e3c57176a8fe9c28c892cd2a908"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/alloy/atomic.png"
+hash = "e9a01b52cc627666872e28a41c0bf83f4c5a3f989738816c9fd70d577760996c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/alloy/atomic.png.mcmeta"
+hash = "8e409b2b718b3c36a82e518cd47590552d6c42b66fe9d4bb9aa26ed4c66944ef"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/alloy/infused.png"
+hash = "1aaa74ff26d82412649e6b6edb7b0e887bff2a56e0081a36973b3d11236f108d"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/alloy/reinforced.png"
+hash = "f2df732e71190a2fdb056d1404c2b2f0f11703eeaf28aa2867b00dbbd94643ca"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/clump/copper.png"
+hash = "3916fdf50e2750ccf2cf90659ae00a375a3a486843a0cbbb60f55842a8527f92"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/clump/gold.png"
+hash = "cdd28f44f2e48dc10c7c1b94a56749dfee98b53bbbe28e0c7a0a3026f0be1209"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/clump/iron.png"
+hash = "423c8721eb898b3d0b46e888fdb95fe842e4a9f685f37367e79689aeffe9d449"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/clump/lead.png"
+hash = "bef264d1a120928b3d85462cb5784fbf9ee334479a542548117378544620fcee"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/clump/osmium.png"
+hash = "1f41a156d97d235fdc85d38358bc015a2fd8fff68bbec8dc2ad5fd2171f94736"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/clump/tin.png"
+hash = "27435007cf5346b72d0ce3dbc6a1f93b7da361e0a20155af759f65d7b1d16bda"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/clump/uranium.png"
+hash = "af733a26b3dd6d9ca549be584dfd19638b35aada07b865bde3e7625c91bc5898"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/crystal/copper.png"
+hash = "a81e076fa16874e4e352fd521e14269356ff0c9964b80467a6881a4d67af9959"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/crystal/gold.png"
+hash = "32d7544608323aeb5e331ef3fde3fdcf86097754cf444e713a71f650a0218457"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/crystal/iron.png"
+hash = "2eec2b2e9ac31b03e9eb83ecd8650d8c9075d0257347376cc4fee7d7d1ad5ecb"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/crystal/lead.png"
+hash = "5a85f682511d217d6eb0795fdb9f494f54334cf6e122657a470e5cb505882bf0"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/crystal/osmium.png"
+hash = "83724a38f77d880b9e6cb62f8f445e1f5a4ca0fb511cd60dd90488f616d2252c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/crystal/tin.png"
+hash = "f3fdef9ed4ab62515da1e2e02a6c1ac1c50527674e72f23d0f5e578178b4e610"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/crystal/uranium.png"
+hash = "2ccc9b84f369c390b6c96449686b5410e966fea86f296e80c35b9f47ca428190"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dirty_dust/copper.png"
+hash = "12ab06b2d67ff1070c53aed948ffb74ad96cac6a9a3c8ef89065581bb99f97fa"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dirty_dust/gold.png"
+hash = "2921de6f79f1ea65a2064e0d2ad7a32cd134fc2dc1ed0c84d16cc6466f5616b4"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dirty_dust/iron.png"
+hash = "2daa6f3ff5eabb4226412f07ea4e9501f74ecc7c4e43f60fc2ecb60274d37ca6"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dirty_dust/lead.png"
+hash = "b50e6206188bdae14f35725483b69e7dadeae0551d40f69f363ad0945b158a4c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dirty_dust/osmium.png"
+hash = "d05a76e5f81abf5ae67ee111fc44db22e23a8810e278445d300698269dbac1e3"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dirty_dust/tin.png"
+hash = "7227827bf29d120bf527775977b3d16a16be23f1319fc8b1ce1e143ec8ee2be3"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dirty_dust/uranium.png"
+hash = "7f1d6cb33e0cf0a1eb88c4fe71fa0a646361214c8538f5aca5189428ebc09ca0"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/aluminum.png"
+hash = "2ecf0a26971e9a4f9dca509d5837bd9978be6bc3c8c934cc50a6c9f0fcd3ca2a"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/bronze.png"
+hash = "74174f62fa56b4a3473401a77013daff3afd8ea2382119a5455ae44e2ea7f7ef"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/coal.png"
+hash = "8a41a1cb7e28a092c8a1ed72bb23e622100cf2c7107c3174670c393d0ede5262"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/coal_coke.png"
+hash = "2a5798d2410e197741924fea5179251c04aab300c64645308bc0e50be4c4b7d8"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/constantan.png"
+hash = "100e622e99873f1a6451bc91531ae98a5c45e19b674e8c6a2ff4d86c209d52ac"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/copper.png"
+hash = "8b6fcb1fcbaa97f2b5b50a13ff28fd4bfad01a458c6703b9385e5afd7408dd1f"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/diamond.png"
+hash = "d47243aed75ab15cefdffe6aa5dd04f35542b256732e9399673bfaa9a6628b67"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/electrum.png"
+hash = "c5e67c6179bc3b997fa0cd3607f076ba6e3d6024a38c08581ff37bd8ac451d7c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/emerald.png"
+hash = "97a97ed88823502eacb2cc5e384047836a94ebe03bc4de66cbb70522eb7074f9"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/ender_crystal.png"
+hash = "f7ef9b742395d07f71402ddb6dbc4e98a9ba4be867516381db46aae937badba3"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/fluorite.png"
+hash = "2076bda28b4fc321a344c168f67153ef4abb9eb0c24f4b8a6576130c6b34fb9d"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/gold.png"
+hash = "3a77f09212aef7ac401f25ee60e2e5a4e23ecb328f1279eefc679d0ee5cd90fb"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/grains_of_infinity.png"
+hash = "a3dfa24b14c8af73ba88b55b4fc06040e44a175f517ffb628695e32bffd0f339"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/hop_graphite.png"
+hash = "9d9c7938b2f10436a66edb0873dacfad0cb4ac477671e6d96b6865a192b28b46"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/iron.png"
+hash = "b3bcdbb230fa0faeaabe5995a4263d3d480fae968ff6cc826bd02a8bbc39d8b8"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/lapis.png"
+hash = "20034f543443039c8563a9c3b6fba92f198966a14fac0e14124df83f01fe532d"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/lead.png"
+hash = "3fda285c7786939b158d7f2e8ff32af16c8fa51b1595a1041d83d3197121ecab"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/lithium.png"
+hash = "6fb2f838106270d94dc8dd7ba4955ea976817be00e3c6871cd6bf93a9c56708b"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/netherite.png"
+hash = "99b1b8a862b9ba062e2f675c788abb546ecd8f3d666ee23111abc6bbe7cc84a5"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/nickel.png"
+hash = "2f9dcfa9a03af4e3e15bd8741ce3feebb88a8cf786c4b8b929b188f22f8b5ba5"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/obsidian.png"
+hash = "8be42a1b0130f5ca79c97daf1479aa3716fb50dbc99cc5ee151345451a693055"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/osmium.png"
+hash = "10242eadc140a8ab32d0cf478e34d58b0e8c9af89348ddaf10a5adb0f0e1cd6b"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/prescient_crystal.png"
+hash = "ed0547de83ffbe4fcdaf1e22c98002354e257444db5911dc4f0cf39f81938e37"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/pulsating_crystal.png"
+hash = "d22f9d83a1ef572f3f7e17841c0ec67449e056689fbd01f605c0e7be30f98345"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/quartz.png"
+hash = "8fcd8d2fdd4c9b5967492474330a075ef7b1a2b745238bdad98e51fa21cc26e1"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/refined_obsidian.png"
+hash = "9f838287c390180d171b49c6f781e0aaaab6d4b4d347420eaae20721e06f2fbf"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/saltpeter.png"
+hash = "e073eda55b967b96920669e7ba53de98c79e209df2662691550bc0d222418361"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/silver.png"
+hash = "8f8031c2405db1eb95d7aba153a8574f526ff9ca006ef75ad1721b216cd66570"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/steel.png"
+hash = "f1089530fe15a429076e1ea48742641caab0996128452aa452b2cd26296833df"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/sulfur.png"
+hash = "0b89db9e9a48825945b2fb99f2459b779d97903236df2efc96386c9c1c7ee1e3"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/tin.png"
+hash = "09311fc45027b3023e5a184efc741c379a198bb24d2d1c0d444470a51f3ec0ba"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/uranium.png"
+hash = "b6b5f65587b046e1ff521016d77c9c00c2baa407a70d3c4ffb9c5c6f4cdb11d8"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/dust/vibrant_crystal.png"
+hash = "b822ebf868d8a0b35a7b7cebeae71bbc534f4eb5c64c11604b79d153c534a888"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/gem/ender_crystal.png"
+hash = "bc260c3e24b2127f19d43e47c42546b70d61031dcf468b5ef23c7fa9375cf565"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/gem/fluorite.png"
+hash = "06093731f73f2187c88998e9cfab0af8ee88f29f71064b63e56edda27b53e8d3"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/gem/prescient_crystal.png"
+hash = "83db54ffadc70cfab433311b4d33c8557823b8724860f286c970c4a846cd339f"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/gem/pulsating_crystal.png"
+hash = "2babc33b593701352a1e16054c975f49e2e53a8e47ecc9678733d7d2ce5a930b"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/gem/silicon.png"
+hash = "6cc67efc41e50095c252874961bb5a4b4e34314c053feafa92c8e6cd03519d04"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/gem/vibrant_crystal.png"
+hash = "11774a8fcfd450cc961e3fc748786ffb9c00e698c4e04e5c1a12ba1987aef23c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/aluminum.png"
+hash = "a85204b6dbd81b2017c93ab98b17d2b2ae021c3690f9330fbda3ab58b9a0e38a"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/amethyst_bronze.png"
+hash = "092fedcfc01ed4075b89dd97073b1123d2bf2581aadc64645f8531b1427ca737"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/bronze.png"
+hash = "da8145b0fbd8eca7997047d664ac3cd5a1fcc7471c7269be708eb945fece5711"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/cinderslime.png"
+hash = "b47ceff5e8fc832d6f7e4264919f01cade39102f2f72bec8c76eea6a850ba938"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/cobalt.png"
+hash = "b4c16ee51e5cbfa8890d65d7c775f983b1523eb050a157afe001d7ad6692105a"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/conductive_alloy.png"
+hash = "0611636f4ac4c229a6b86def04fe3f78aa10b6d3ddf0581671a3c12c285231c9"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/constantan.png"
+hash = "f872a27670a231474dae8409e67dcd7e33fce4ad32664a58111bc2f1f97daf9e"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/dark_steel.png"
+hash = "75de0763003722e9ace1e58ad7126c7476ff616be6cd196f4875b002ddae5205"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/electrum.png"
+hash = "28aed38e9629502816be050c4cdbe7679d8afe71fbdd443341170298b2de6530"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/end_steel.png"
+hash = "24069cc36a371fedd1dd24c098cac09aabbaa5a8d3c837312ba6e4736aca5717"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/energetic_alloy.png"
+hash = "65ed22ae0dbed19c64c7542b527f05b44937180335b720568e1e8164c21a038c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/hepatizon.png"
+hash = "c415e159ab49a05797e86f98a98e3232099f0c6fcf07a9d24978f16fe1920a5a"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/hop_graphite.png"
+hash = "1fe1f5f42310134bee034bdf7ca94ac462240ed0236c8330f107c014c4840b45"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/knightmetal.png"
+hash = "8f5fc22ecce96b5ecfb41aabf431e6bba8474f06b9609a0b6775344e9319a2cf"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/knightslime.png"
+hash = "987ca1016020fa9d2b7371fb3ba8b40b3059d6299da78d94b3f82b8cf4e0387e"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/lead.png"
+hash = "99f16eefaf1d70ab681e7e542007e7bd8a5599428bbef58ba3e7937801ec390d"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/manyullyn.png"
+hash = "21dcbc7f90d64216515914129101115fc7cbb6ebf4f7611f1061f4a53d7323a3"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/nickel.png"
+hash = "c102da0a60a9237c8ee6306be9bf5b05d2eafa574e3721277b681456008ebaf2"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/osmium.png"
+hash = "21961137e58c059a6bb1bc7224cc9349388dade6ffc5c674e9c073500c4b3f41"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/pig_iron.png"
+hash = "23e670eff5c03ae894c1d9defd78d224ff2e3f70788d74df7a7f4aaf542849a2"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/pulsating_alloy.png"
+hash = "7e2a89f5d559b31e67b16c377cf512f0229e517705b5ec120842e0c53edd4075"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/queens_slime.png"
+hash = "202edf95e1f50f68c26b6830c935539011cbd86b43920ea45d11aac1bc35d37f"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/redstone_alloy.png"
+hash = "72ae8ecb62ce548ba25ce281755c63207dceeb0919f8efb9cc87ca5702ff0fa1"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/refined_glowstone.png"
+hash = "b1afcda0e83bd3c610f09154cecab563e59cc388e2df257d30a2db8e7cd44bbc"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/refined_obsidian.png"
+hash = "f8926567e244c21cb877c20d21259724eec57711d4a34f545e9aaa3fe3ad2ad7"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/rose_gold.png"
+hash = "e52e9798fc1609ff441ab329b3dadeb298021d08967ba8e40d02c1e82d5024f2"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/silver.png"
+hash = "16403d7a8ed0fd9858e1b9d1f3899a0db5a9bf2425b7183f7f542953acc1a403"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/slimesteel.png"
+hash = "ba45f81964b301cb5daff43101269c1f7931d6cd10896b2cc5ecbbc52fa9b5a8"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/soularium.png"
+hash = "b39df3502dab93b8b7cf480ec0ca5cd306fdbc841d6ad51b74e41ab8c593fb70"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/soulsteel.png"
+hash = "76ce14c0c8626eeec70792d4c06aa91d49b1e4c279443ab62c827f77328e61e6"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/steel.png"
+hash = "bc09b3f7e9923a170364f32c3137edd410fdc36159fb2504b4335a991e4d4e8d"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/tin.png"
+hash = "864aaadace948f151bc7b38c22f03c0fa55cf56b28fea7d940f3f00731f9d865"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/uranium.png"
+hash = "82c760b7ef877767f20b020a8ee988496075b603077b6d019e560d02a5824717"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/ingot/vibrant_alloy.png"
+hash = "f28dc446d9078a0318e6bed9236a2bb0aa427329d062227b29119de5fbab8e12"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/aluminum.png"
+hash = "b30bcc9aad3c0456cb94fb8ea794c2c32bfadedc8d5927ebf6e1ee6d6fdb57ce"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/amethyst_bronze.png"
+hash = "9ef27fef63afdedbdcc8c78740fa655e067bd962fd14ae18161f478e4e5bbda2"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/bronze.png"
+hash = "2bc3a02eb67a6fc95d2a53f6906d4c90b1e1ec418c3e608fb5d878dc6e4faeb0"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/cinderslime.png"
+hash = "9c8fb08f4fc90245b9b7ec967c8e1cfa28296341b2fadb85ac9d4c2ababb5d7a"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/cobalt.png"
+hash = "853a639b6e4c51061e8d13d783b9e8319c85f41f5196ce69852c7916d5e0feb2"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/conductive_alloy.png"
+hash = "c12aed4b213a5285d5c80cdf557053e93dda4c2e38499feed4d2f1576b8f7aac"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/constantan.png"
+hash = "1a271c5dd6f2cba81457187ffdecb6e0d96b806083b2925d8c35740bbe2218ba"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/copper.png"
+hash = "da6135edc3bce81f9b2a679d760f049b473e0474d68d8404fc32ec55718cf5c6"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/dark_steel.png"
+hash = "7dd59a30adf83819be9c87e613b96c42e456636329e5dea0308f2aec094d815e"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/electrum.png"
+hash = "a2f2fb00dfa530c0cd4a14c72898f7502da32439585537cb443aa2a04fb1165e"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/end_steel.png"
+hash = "09222545c1acfd7d7c974eb23456c7d0e32921406d657d7578d849c8670351a0"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/energetic_alloy.png"
+hash = "74802ade6531ef9e32b0a781c64ed018092cbc74c55dc16286cb151634189771"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/hepatizon.png"
+hash = "378bd7839d5e0723234271d119b1b8984060e4bf7de95f297a76e8778d0df5a4"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/knightmetal.png"
+hash = "e620894e3462fa0daddfb426f6c67adff8b3394272158763c06e4cff435c81d0"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/knightslime.png"
+hash = "a69ec920bd2316040cd1bb90696a48297f9ddce76d17dc70961c1f76babc67e4"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/lead.png"
+hash = "a5fce50732dc99fbcc02b434a4bd40cce0cc93b045506c0171a6e67cc60e5c42"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/manyullyn.png"
+hash = "9b3e64dd83316b1b4a2a3c1e442cdc26e8c00da60bb1f959def70b28bc97ed2a"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/netherite.png"
+hash = "d76a77ecd356d59000676a26e244fb0a454825c24318aecfb30d01192ca4c31a"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/nickel.png"
+hash = "87b2c8fa00e081ec640a6f44744f964dbddf9c8e4f246722f255fc483b324716"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/osmium.png"
+hash = "36683906a979be6f2ebe3cbbef70a610ad9433543454b8391db2629ffb1d5854"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/pig_iron.png"
+hash = "de8958e4b32b76027723291086bf1b77944eb3b88a56f24bf2d97042e55cba08"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/pulsating_alloy.png"
+hash = "627912c20e63a4f98c78de2c291befc5544ad00ca7f54ea05765982199b1838f"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/queens_slime.png"
+hash = "f9bf01188ef307d649540ddad1ab0eef75a3762c569edec9e5a4aeb3dc54ce1b"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/redstone_alloy.png"
+hash = "e0504f2fdc27cd63216b4c9964584d92694baf825afb00a4b5590f5063941c95"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/refined_glowstone.png"
+hash = "a54b212e3cf329681fa209836aab18acb65af9394bb6ba74ded8bf5e52b4e776"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/refined_obsidian.png"
+hash = "6990cb035fb538a98ce84197486f896bff909cceb2c6eb1601a30a2070cf6ec4"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/rose_gold.png"
+hash = "c7a84133a49f30e8c2593d1baea50f6d83006070bcb2e0d88c855b301ee9d061"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/silver.png"
+hash = "6ebc326d22149bb49f71192265fd2a2461234c576ace22532c9bc89e55561baa"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/slimesteel.png"
+hash = "885e665266bfe34eb5f5e4145ab79d6ec6bb0ce2b1aa4bb3280dbcc50b4401d5"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/soularium.png"
+hash = "3d9cd74afd6c5cd02da9ff40fa08c43a926eb435dee31a9d5b0324da2f2bd274"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/soulsteel.png"
+hash = "55ffb5c36c55a122ed52873ada30eae3218e184e632db93ad485fc4fcb2148e9"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/steel.png"
+hash = "8d16170be4786803989a3e45ed6d9d879c6b087d8ec8309e2d930f3bc48ed004"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/tin.png"
+hash = "62a138b7ae3ab7ded605c74975a960c411ceaa8ddb4fe25f1c507cf8e931789f"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/uranium.png"
+hash = "5b0fbe66543c53eda789ce91b5fa4443d4b6dd2a835963ba039b819b5a2c86b4"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/nugget/vibrant_alloy.png"
+hash = "2f6b7521336170247a827a032b5211aa59a01c82f196dfc44f4bfc6444d175a6"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/aluminum.png"
+hash = "46e52404dbf97e8f8f1b35532886edd74c80f6b223eb2227e7da1b44abdb7fc3"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/constantan.png"
+hash = "ff80baa091615e7e5e2ba3598ba277eac4af64c5e18c1d7383a540c986c60d60"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/copper.png"
+hash = "32f0bdedb267cedc94e08467172f5749a08fa288e81ad8776907b7052fd45347"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/electrum.png"
+hash = "7d7ebe9df9bb3a808c734375b15fe0768e5b6087f291aa90653767558b93273c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/gold.png"
+hash = "41b11fb186142b673945a6dbb6cf666e56afb941c3f7bc9dc6626b663b09f6fe"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/hop_graphite.png"
+hash = "1833bcb829b747d83c1c6316ad7cf7e2bf6d0e7f0dbcf9edf522fc422fa0dc6c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/iron.png"
+hash = "70cdba75a9f3622bd21cccd26442daadbe5accd6c17d37dc0a1757f91ec70ccf"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/lead.png"
+hash = "ddc454d8453525842563922099f30a9856b00e8bfcaab75b58480eaf0034d26d"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/nickel.png"
+hash = "b20448a9ef1a3b13fcda2c7ecb52395600c41c218c0deba75aeac2258f3a0a94"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/silver.png"
+hash = "bf5853ae39b6b59984cad3dfd7512a4f665ae765309a06e28465665645ac46f7"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/steel.png"
+hash = "cbda02327e55b37ade67b3532640c2ac14abceb9134f623d0263e9663b5993e6"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/plate/uranium.png"
+hash = "17bab04e88705e5fb88b874bc23b69d274d9f0fa473ef7b83ca9fb2ab86d7458"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/raw/aluminum.png"
+hash = "6067d706192613bae341aff399c079f2b0c88be0957de42ec177d984f6711d83"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/raw/cobalt.png"
+hash = "d318fef68ec8a7f953b8374808dd8e4069135eff478afe2ca3b66086a849b067"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/raw/lead.png"
+hash = "47d95ca7aa53dc066c904935e6e33c4572d96d5f58cf64abd9bab062c96a9e00"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/raw/nickel.png"
+hash = "690001858126c272efbc594bf3f87707420da398e46bde00150a943c8e862f80"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/raw/osmium.png"
+hash = "26a9ec7fd8bb0f1357986efbd945346e71b3eeb6273d146998282536b4e54a10"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/raw/silver.png"
+hash = "62544ac25f5570f07ced6388c948d87f9aba2322d4184797c60b94268a64637c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/raw/tin.png"
+hash = "74eb7d679c20245d18b05920b1b7b9ea5836abb276824bfdc241029ed0faeae2"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/raw/uranium.png"
+hash = "d18c6479b014d7c718016cd7ab613cfebf49da17c2d5ee601f000103648f00bd"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/rod/aluminum.png"
+hash = "e4b1b7a66e6677792b4063f2f559f92f15a9794e3c77dcfe01f46403769e543b"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/rod/iron.png"
+hash = "36298898f0e5ac96e763db8f5e7e23ea4a47f8551607791fb520bf8b2ddecf4c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/rod/netherite.png"
+hash = "94b21e20029acf31d38b1eea87a63dfddee838ce6d37023d36d1a388c5fdb41b"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/rod/steel.png"
+hash = "d1f6d337c4797417fc46cb33167aa7a55b3838622b6322e927cde1d1e5cde0a5"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/shard/copper.png"
+hash = "63e50c49c2bf8f18e6671f587c7cfca531aac1ab7353697d463b498ef27492f8"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/shard/gold.png"
+hash = "7c8840876e32788956d241f19a8d9f88ac1e33ebad0684d1457983db91c50a0e"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/shard/iron.png"
+hash = "8782d699636507a3dd080c6bb9fb8fd49f714c4e715b2a480b3eb3be40789c54"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/shard/lead.png"
+hash = "4e92ad2ee0cf7820466d87e894069d16f7eb7db83e0b29b2ae942878e4c01be3"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/shard/netherite_scrap.png"
+hash = "ffc8eaf4831d47d5c31b2fdbc741cc2042a69a78c07799295d345dbeb177dae9"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/shard/osmium.png"
+hash = "fcfd61cbd58fcb18bf965eac69e477fcddd7049c726dd60b47bd9a99c87feac0"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/shard/tin.png"
+hash = "dcd52c21dc6344627ce9c6e2a98504cd956bf15b311d4ae187b9c9354c268347"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/shard/uranium.png"
+hash = "3b950388c065bdaf854b846d010289969ce8edf3b5e68f70fc067d5e5bfc5dc2"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/wire/aluminum.png"
+hash = "5687e9f2717890559faf169a4d9d0c25f0043323a6b3f2dfa37407e8f0fe016a"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/wire/copper.png"
+hash = "6a1376bb6a4a994f182ea3aee140b1b667042df76a5708a68e1540835e762284"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/wire/electrum.png"
+hash = "4a899982b58bee6aba303461f7ef40b346e5d99f6e30cdd497f73617f949bf7c"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/wire/lead.png"
+hash = "ff28100ee1cb423afd88da9bd4b77883557af51205f263210bc84abb4165c55d"
+
+[[files]]
+file = "kubejs/assets/terra_ascension/textures/item/materials/wire/steel.png"
+hash = "bbb77c68685e555cf0afce4829f16f7ae5df5cea2b95b834965c2c445d4bd09c"
 
 [[files]]
 file = "kubejs/assets/terra_ascension/textures/quests/badges/t0.png"
