@@ -21,6 +21,8 @@ class ItemStack {
   getCount() { return this.count }
   setCount(count) { this.count = count }
   isEmpty() { return this.count === 0 }
+  get(component) { return this.components[component] }
+  set(component, value) { this.components[component] = value }
 }
 
 class MerchantOffer {
@@ -46,11 +48,15 @@ function list(items) {
   return {
     size: () => items.length,
     get: index => items[index],
-    set: (index, item) => { items[index] = item }
+    set: (index, item) => { items[index] = item },
+    iterator: () => {
+      let index = 0
+      return { hasNext: () => index < items.length, next: () => items[index++] }
+    }
   }
 }
 
-function loadEquipment({ lootJs = true, tinkers = true } = {}) {
+function loadEquipment({ lootJs = true, tinkers = true, disabledEquipmentIds } = {}) {
   const nativeEvents = new Map()
   const tickEvents = []
   const spawnEvents = []
@@ -58,22 +64,40 @@ function loadEquipment({ lootJs = true, tinkers = true } = {}) {
   const modifiers = []
   const warnings = []
   const sword = { getToolDefinition: () => 'sword definition' }
-  const items = new Map(tinkers ? [[tinkersSword, sword]] : [])
+  const items = new Map(tinkers ? [
+    [tinkersSword, sword],
+    ['tconstruct:longbow', { getToolDefinition: () => 'longbow definition' }],
+    ['tconstruct:crossbow', { getToolDefinition: () => 'crossbow definition' }],
+    ['tconstruct:sledge_hammer', { getToolDefinition: () => 'hammer definition' }],
+    ['tconstruct:javelin', { getToolDefinition: () => 'javelin definition' }],
+    ...['plate_helmet', 'plate_chestplate', 'plate_leggings', 'plate_boots',
+      'hand_axe', 'pickaxe', 'mattock', 'kama'].map(name =>
+      [`tconstruct:${name}`, { getToolDefinition: () => `${name} definition` }])
+  ] : [])
   const classes = new Map([
     ['net.minecraft.core.registries.BuiltInRegistries', {
       ITEM: { containsKey: id => items.has(id), get: id => items.get(id) }
     }],
     ['net.minecraft.resources.ResourceLocation', { tryParse: value => value }],
+    ['net.minecraft.core.component.DataComponents', Object.fromEntries([
+      'CUSTOM_NAME', 'ITEM_NAME', 'LORE', 'ENCHANTMENTS', 'STORED_ENCHANTMENTS', 'REPAIR_COST'
+    ].map(name => [name, name.toLowerCase()]))],
     ['net.minecraft.world.entity.EquipmentSlot', slots],
     ['net.minecraft.world.InteractionHand', { MAIN_HAND: 'main_hand' }],
     ['net.minecraft.world.item.ItemStack', { EMPTY: new ItemStack('minecraft:air', 0) }],
     ['net.neoforged.neoforge.common.util.TriState', { FALSE: false }],
     ['net.minecraft.world.item.trading.MerchantOffer', MerchantOffer],
+    ['net.minecraft.network.protocol.game.ClientboundMerchantOffersPacket', class {
+      constructor(containerId, offers, level, xp, showProgress, canRestock) {
+        Object.assign(this, { containerId, offers, level, xp, showProgress, canRestock })
+      }
+    }],
     ['slimeknights.tconstruct.library.tools.nbt.ToolStack', {
       createTool: (item, definition, materials) => {
-        assert.equal(item, sword)
-        assert.equal(definition, 'sword definition')
-        return { createStack: () => new ItemStack(tinkersSword, 1, { materials }) }
+        const toolId = [...items].find(([, value]) => value === item)?.[0]
+        assert.ok(toolId)
+        assert.equal(definition, item.getToolDefinition())
+        return { createStack: () => new ItemStack(toolId, 1, { materials }) }
       }
     }],
     ['java.util.Collections', { nCopies: (count, id) => Array(count).fill(id) }],
@@ -86,7 +110,8 @@ function loadEquipment({ lootJs = true, tinkers = true } = {}) {
       }
     }],
     ['slimeknights.tconstruct.library.materials.MaterialRegistry', {
-      getMaterial: id => ({ getIdentifier: () => id === 'tconstruct:iron' ? id : 'tconstruct:unknown' })
+      getMaterial: id => ({ getIdentifier: () =>
+        ['tconstruct:iron', 'tconstruct:wood', 'tconstruct:rose_gold', 'tconstruct:slimesteel', 'tconstruct:manyullyn'].includes(id) ? id : 'tconstruct:unknown' })
     }],
     ['slimeknights.tconstruct.library.materials.definition.MaterialId', { tryParse: id => id }],
     ['slimeknights.tconstruct.library.materials.definition.MaterialVariant', { of: id => id }]
@@ -108,8 +133,10 @@ function loadEquipment({ lootJs = true, tinkers = true } = {}) {
   // script and invoke the callbacks it actually registers.
   const sandbox = {
     global: {
-      taDisabledEquipmentIds: [ironSword, 'minecraft:trident', 'avaritia:infinity_sword'],
-      taRestoredEquipmentIds: ['minecraft:trident']
+      taDisabledEquipmentIds: disabledEquipmentIds ?? [ironSword, 'minecraft:golden_sword', 'minecraft:diamond_sword',
+        'minecraft:netherite_sword', 'minecraft:bow', 'minecraft:crossbow',
+        'minecraft:trident', 'minecraft:mace', 'avaritia:infinity_sword'],
+      taRestoredEquipmentIds: ['minecraft:elytra']
     },
     Java: {
       loadClass(name) {
@@ -189,7 +216,8 @@ function storage(initial = new ItemStack('minecraft:air', 0)) {
   let writes = 0
   const container = {
     getItem: () => stack,
-    setItem: (_index, item) => { stack = item; writes++ }
+    setItem: (_index, item) => { stack = item; writes++ },
+    getClass: () => ({ getName: () => 'test.StorageContainer', getSuperclass: () => null })
   }
   const slot = { container, getItem: container.getItem, set: item => container.setItem(0, item) }
   return {
@@ -206,29 +234,33 @@ function assertStored(chest, original) {
   assert.equal(chest.writes(), 0)
 }
 
-test('opening an existing chest preserves a named, worn, enchanted sword', () => {
+test('opening an existing chest converts its sword and keeps name and enchantments', () => {
   const game = loadEquipment()
   const original = storedSword()
   const chest = storage(original)
   game.open({}, chest.menu)
-  assertStored(chest, original)
+  assert.equal(chest.contents().id, tinkersSword)
+  assert.equal(chest.contents().components.custom_name, '旧剑')
+  assert.deepEqual(chest.contents().components.enchantments, { sharpness: 3 })
+  assert.equal(chest.writes(), 1)
   assert.deepEqual(game.warnings, [])
 })
 
-test('missing LootJS preserves stored gear and leaves newly generated loot alone', () => {
+test('missing LootJS still converts a stored chest weapon', () => {
   const game = loadEquipment({ lootJs: false })
   const original = storedSword()
   const chest = storage(original)
   const player = {}
   game.open(player, chest.menu)
   game.tick([player], 10)
-  assertStored(chest, original)
+  assert.equal(chest.contents().id, tinkersSword)
+  assert.equal(chest.writes(), 1)
   const fresh = new ItemStack(ironSword)
   assert.equal(game.generateLoot(fresh), fresh)
   assert.match(game.warnings.join('\n'), /LootJS is missing/)
 })
 
-test('equipment deposited before the next tick stays in the open chest', () => {
+test('late chest fill is converted on the next server tick', () => {
   const game = loadEquipment()
   const player = {}
   const chest = storage()
@@ -236,50 +268,22 @@ test('equipment deposited before the next tick stays in the open chest', () => {
   const original = storedSword()
   chest.put(original)
   game.tick([player])
-  assertStored(chest, original)
+  assert.equal(chest.contents().id, tinkersSword)
+  assert.equal(chest.writes(), 1)
 })
 
-test('closing the menu before the next tick does not expose the stored equipment', () => {
-  const game = loadEquipment()
-  const player = {}
-  const chest = storage()
-  game.open(player, chest.menu)
-  const original = storedSword()
-  chest.put(original)
-  player.containerMenu = storage().menu
-  game.tick([player])
-  assertStored(chest, original)
-})
-
-test('equipment deposited after the first tick survives later tick scans', () => {
-  const game = loadEquipment()
-  const player = {}
-  const chest = storage()
-  game.open(player, chest.menu)
-  game.tick([player], 6)
-  const original = storedSword()
-  chest.put(original)
-  game.tick([player], 10)
-  assertStored(chest, original)
-})
-
-test('the second online player can keep a menu open without an Open callback', () => {
+test('opening a chest does not convert the player inventory slot', () => {
   const game = loadEquipment()
   const original = storedSword()
   const chest = storage(original)
-  game.tick([{ containerMenu: storage().menu }, { containerMenu: chest.menu }], 10)
-  assertStored(chest, original)
-})
-
-test('another player can reopen the same saved contents after a script restart', () => {
-  const original = storedSword()
-  const chest = storage(original)
-  loadEquipment().open({ name: 'first player' }, chest.menu)
-  const restarted = loadEquipment()
-  const player = { name: 'second player' }
-  restarted.open(player, chest.menu)
-  restarted.tick([player], 10)
-  assertStored(chest, original)
+  const inventory = storage(original)
+  inventory.menu.slots.get(0).container.getClass = () => ({
+    getName: () => 'net.minecraft.world.entity.player.Inventory', getSuperclass: () => null
+  })
+  const menu = { slots: list([chest.menu.slots.get(0), inventory.menu.slots.get(0)]) }
+  game.open({}, menu)
+  assert.equal(chest.contents().id, tinkersSword)
+  assertStored(inventory, original)
 })
 
 test('new chest loot converts with count and iron parts, and the result is idempotent', () => {
@@ -296,9 +300,75 @@ test('new chest loot converts with count and iron parts, and the result is idemp
   assert.deepEqual(game.warnings, [])
 })
 
+test('vanilla ranged and rare weapons use their corresponding tools and material tiers', () => {
+  const game = loadEquipment()
+  for (const [source, tool, material, parts] of [
+    ['minecraft:bow', 'tconstruct:longbow', 'tconstruct:wood', 4],
+    ['minecraft:crossbow', 'tconstruct:crossbow', 'tconstruct:wood', 3],
+    ['minecraft:golden_sword', 'tconstruct:sword', 'tconstruct:rose_gold', 3],
+    ['minecraft:diamond_sword', 'tconstruct:sword', 'tconstruct:slimesteel', 3],
+    ['minecraft:netherite_sword', 'tconstruct:sword', 'tconstruct:manyullyn', 3],
+    ['minecraft:trident', 'tconstruct:javelin', 'tconstruct:slimesteel', 4],
+    ['minecraft:mace', 'tconstruct:sledge_hammer', 'tconstruct:manyullyn', 4]
+  ]) {
+    const converted = game.generateLoot(new ItemStack(source))
+    assert.equal(converted.id, tool, source)
+    assert.deepEqual(converted.components.materials, Array(parts).fill(material), source)
+  }
+})
+
+test('all iron, gold, diamond and netherite suit pieces convert even when the startup scan is empty', () => {
+  const game = loadEquipment({ disabledEquipmentIds: [] })
+  for (const [sourceMaterial, tinkersMaterial] of [
+    ['iron', 'iron'], ['golden', 'rose_gold'],
+    ['diamond', 'slimesteel'], ['netherite', 'manyullyn']
+  ]) {
+    for (const piece of ['helmet', 'chestplate', 'leggings', 'boots']) {
+      const source = `minecraft:${sourceMaterial}_${piece}`
+      const converted = game.generateLoot(new ItemStack(source))
+      assert.equal(converted.id, `tconstruct:plate_${piece}`, source)
+      assert.deepEqual(converted.components.materials, Array(2).fill(`tconstruct:${tinkersMaterial}`), source)
+    }
+  }
+})
+
+test('vanilla diamond tools and gold armor in trades convert with the original price', () => {
+  const game = loadEquipment({ disabledEquipmentIds: [] })
+  const offers = list([
+    new MerchantOffer({ emeralds: 13 }, null, new ItemStack('minecraft:diamond_pickaxe'), 3, 15, 0.2),
+    new MerchantOffer({ emeralds: 8 }, null, new ItemStack('minecraft:golden_chestplate'), 5, 10, 0.1)
+  ])
+  game.interact({ type: 'minecraft:villager', getOffers: () => offers })
+  assert.equal(offers.get(0).getResult().id, 'tconstruct:pickaxe')
+  assert.equal(offers.get(0).getResult().components.materials[0], 'tconstruct:slimesteel')
+  assert.deepEqual(offers.get(0).getItemCostA(), { emeralds: 13 })
+  assert.equal(offers.get(1).getResult().id, 'tconstruct:plate_chestplate')
+  assert.equal(offers.get(1).getResult().components.materials[0], 'tconstruct:rose_gold')
+  assert.deepEqual(offers.get(1).getItemCostA(), { emeralds: 8 })
+})
+
+test('Mekanism suits and Mekanism Tools armor are kept in chests and trades', () => {
+  const game = loadEquipment({ disabledEquipmentIds: [
+    'mekanism:mekasuit_helmet', 'mekanism:mekasuit_bodyarmor',
+    'mekanism:mekasuit_pants', 'mekanism:mekasuit_boots',
+    'mekanismtools:refined_obsidian_chestplate'
+  ] })
+  for (const id of [
+    'mekanism:mekasuit_helmet', 'mekanism:mekasuit_bodyarmor',
+    'mekanism:mekasuit_pants', 'mekanism:mekasuit_boots',
+    'mekanismtools:refined_obsidian_chestplate'
+  ]) {
+    const stack = new ItemStack(id)
+    assert.equal(game.generateLoot(stack), stack)
+    const offers = list([new MerchantOffer({ emeralds: 1 }, null, stack, 1, 1, 0.1)])
+    game.interact({ type: 'minecraft:villager', getOffers: () => offers })
+    assert.equal(offers.get(0).getResult(), stack)
+  }
+})
+
 test('new loot retains Avaritia, restored equipment, and a sword with no replacement', () => {
   const game = loadEquipment()
-  for (const id of ['avaritia:infinity_sword', 'minecraft:trident']) {
+  for (const id of ['avaritia:infinity_sword', 'minecraft:elytra']) {
     const item = new ItemStack(id)
     assert.equal(game.generateLoot(item), item)
   }
@@ -369,11 +439,35 @@ test('opening a trading menu converts its offer and preserves its slot contents'
   const original = swordOffer()
   const stored = storedSword()
   const chest = storage(stored)
+  chest.menu.slots.get(0).container.getClass = () => ({
+    getName: () => 'net.minecraft.world.inventory.MerchantContainer', getSuperclass: () => null
+  })
   const offers = list([original])
   game.open({}, { ...chest.menu, getOffers: () => offers })
   assertConvertedOffer(offers.get(0), original)
   assertStored(chest, stored)
   assert.deepEqual(game.warnings, [])
+})
+
+test('a new offer appearing during an open trade cycle is converted', () => {
+  const game = loadEquipment()
+  const offers = list([new MerchantOffer({}, null, new ItemStack('minecraft:bread'), 8, 1, 0.1)])
+  const sent = []
+  const player = { connection: { send: packet => sent.push(packet) } }
+  game.open(player, {
+    containerId: 42, getOffers: () => offers, getTraderLevel: () => 3,
+    getTraderXp: () => 65, showProgressBar: () => true, canRestock: () => true
+  })
+  const original = swordOffer()
+  offers.set(0, original)
+  game.tick([player], 20)
+  assertConvertedOffer(offers.get(0), original)
+  assert.equal(sent.length, 1)
+  assert.equal(sent[0].containerId, 42)
+  assert.equal(sent[0].offers, offers)
+  assert.equal(sent[0].level, 3)
+  game.tick([player], 20)
+  assert.equal(sent.length, 1)
 })
 
 test('client-side interaction and an unavailable replacement preserve the offer', () => {

@@ -191,15 +191,37 @@ function taIsAvaritiaId(itemId) {
   return /^(?:avaritia|reavaritia|ultimate_avaritia|ultimateavaritia|ultimateavaritiaadditions):/i.test(itemId)
 }
 
+function taIsProtectedMekanismArmor(itemId) {
+  return /^mekanism:(?:mekasuit_(?:helmet|bodyarmor|pants|boots)|hazmat_(?:mask|gown|pants|boots)|scuba_(?:mask|tank)|free_runners|(?:armored_)?jetpack)$/.test(itemId) ||
+    /^mekanismtools:[a-z0-9_]+_(?:helmet|chestplate|leggings|boots)$/.test(itemId)
+}
+
+// Explicit vanilla IDs remain eligible even if a startup registry scan or an
+// item tag omits them. Villagers and loot tables can roll any equipment tier.
+var TA_VANILLA_EQUIPMENT = Object.create(null)
+;['wooden', 'stone', 'iron', 'golden', 'diamond', 'netherite'].forEach(material => {
+  ;['sword', 'axe', 'pickaxe', 'shovel', 'hoe'].forEach(tool => {
+    TA_VANILLA_EQUIPMENT[`minecraft:${material}_${tool}`] = true
+  })
+})
+;['leather', 'chainmail', 'iron', 'golden', 'diamond', 'netherite'].forEach(material => {
+  ;['helmet', 'chestplate', 'leggings', 'boots'].forEach(piece => {
+    TA_VANILLA_EQUIPMENT[`minecraft:${material}_${piece}`] = true
+  })
+})
+;['bow', 'crossbow', 'shield', 'trident', 'mace'].forEach(name => {
+  TA_VANILLA_EQUIPMENT[`minecraft:${name}`] = true
+})
+
 function taIsOriginalEquipmentId(itemId) {
-  if (typeof itemId !== 'string' || itemId.indexOf(':') === -1 || taIsAvaritiaId(itemId)) return false
+  if (typeof itemId !== 'string' || itemId.indexOf(':') === -1 || taIsAvaritiaId(itemId) || taIsProtectedMekanismArmor(itemId)) return false
   if (TA_RESTORED_EQUIPMENT[itemId] === true) return false
   if (/^(?:tconstruct|terra_ascension):/i.test(itemId)) return false
-  return TA_TAGGED_EQUIPMENT[itemId] === true || TA_DISABLED_EQUIPMENT[itemId] === true
+  return TA_VANILLA_EQUIPMENT[itemId] === true || TA_TAGGED_EQUIPMENT[itemId] === true || TA_DISABLED_EQUIPMENT[itemId] === true
 }
 
 function taIsRestoredEquipmentId(itemId) {
-  return typeof itemId === 'string' && TA_RESTORED_EQUIPMENT[itemId] === true
+  return typeof itemId === 'string' && (TA_RESTORED_EQUIPMENT[itemId] === true || taIsProtectedMekanismArmor(itemId))
 }
 
 function taTinkersApi() {
@@ -222,6 +244,13 @@ function taTinkersApi() {
 }
 
 function taMaterialToken(itemId) {
+  // Diamond and netherite are modifiers rather than ordinary Tinkers part
+  // materials. Use materials of the same progression tier instead of silently
+  // falling back to iron parts.
+  if (itemId === 'minecraft:bow' || itemId === 'minecraft:crossbow') return 'wood'
+  if (itemId.indexOf('minecraft:golden_') === 0) return 'rose_gold'
+  if (itemId === 'minecraft:trident' || itemId.indexOf('minecraft:diamond_') === 0) return 'slimesteel'
+  if (itemId === 'minecraft:mace' || itemId.indexOf('minecraft:netherite_') === 0) return 'manyullyn'
   var path = itemId.substring(itemId.indexOf(':') + 1).toLowerCase()
   for (var i = 0; i < TA_MATERIAL_ALIASES.length; i++) {
     if (path.indexOf(TA_MATERIAL_ALIASES[i][0]) !== -1) return TA_MATERIAL_ALIASES[i][1]
@@ -253,6 +282,7 @@ function taMaterialNBT(api, material, count) {
 
 function taToolSpec(itemId) {
   var path = itemId.substring(itemId.indexOf(':') + 1).toLowerCase()
+  if (itemId === 'minecraft:mace') return ['sledge_hammer', 'SLEDGE_HAMMER', 4]
   if (TA_TINKERS_DAGGER_SOURCE_IDS[itemId] === true) return ['dagger', 'DAGGER', 2]
   if (/(helmet|headgear|mask)$/.test(path) || path.indexOf('_helmet') !== -1) return ['plate_helmet', 'PLATE_HELMET', 2]
   if (/(chestplate|cuirass|chest_armor|chest_armour)$/.test(path) || path.indexOf('_chestplate') !== -1) return ['plate_chestplate', 'PLATE_CHESTPLATE', 2]
@@ -523,6 +553,25 @@ function taStackId(stack) {
   }
 }
 
+// Keep non-tool identity and rolled enchantments when a loot table or trade
+// supplies a decorated vanilla stack. Tinkers' own material/tool components
+// remain those of the replacement, so its stats still follow the chosen parts.
+var TA_TRANSFER_COMPONENTS = Java.loadClass('net.minecraft.core.component.DataComponents')
+function taCopyEquipmentDetails(original, replacement) {
+  if (original === null || replacement === null) return replacement
+  ;['CUSTOM_NAME', 'ITEM_NAME', 'LORE', 'ENCHANTMENTS', 'STORED_ENCHANTMENTS', 'REPAIR_COST'].forEach(name => {
+    try {
+      var component = TA_TRANSFER_COMPONENTS[name]
+      if (component === null || component === undefined) return
+      var value = original.get(component)
+      if (value !== null && value !== undefined) replacement.set(component, value)
+    } catch (ignored) {
+      // LootJS wrappers do not expose every native component accessor.
+    }
+  })
+  return replacement
+}
+
 // Recipes alone cannot prevent old items, command-created items or loot
 // from being used. Keep the original stacks intact and cancel their use.
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.AttackEntityEvent', event => {
@@ -642,6 +691,7 @@ if (typeof LootJS !== 'undefined') {
       var replacement = taCreateTinkerEquipment(itemId)
       if (replacement === null) return item
       replacement.setCount(item.getCount())
+      taCopyEquipmentDetails(item, replacement)
       if (TA_DEBUG_LOOT_LOGGED[itemId] !== true) {
         TA_DEBUG_LOOT_LOGGED[itemId] = true
         taDebugInfo(`LootJS chest loot: ${itemId} -> ${taStackId(replacement)} (count=${replacement.getCount()})`)
@@ -651,6 +701,61 @@ if (typeof LootJS !== 'undefined') {
   })
 } else {
   console.warn('[Terra Ascension] LootJS is missing; new chest loot equipment will remain unchanged. Install lootjs-neoforge-1.21.1-3.7.0.jar and restart.')
+}
+
+// A few mods fill inventories after the loot table modifier, and old unopened
+// chests may already contain vanilla gear. Inspect only storage-backed slots;
+// player inventory, crafting slots and merchant inputs must not be rewritten.
+var TA_NON_STORAGE_CONTAINERS = [
+  'net.minecraft.world.entity.player.Inventory',
+  'net.minecraft.world.SimpleContainer',
+  'net.minecraft.world.inventory.TransientCraftingContainer',
+  'net.minecraft.world.inventory.ResultContainer',
+  'net.minecraft.world.inventory.MerchantContainer'
+]
+var TA_CONTAINER_WARNED = false
+var TA_PENDING_CONTAINERS = []
+
+function taIsStorageContainer(container) {
+  if (container === null || container === undefined) return false
+  try {
+    var type = container.getClass()
+    while (type !== null && type !== undefined) {
+      if (TA_NON_STORAGE_CONTAINERS.indexOf(String(type.getName())) !== -1) return false
+      type = type.getSuperclass()
+    }
+    return true
+  } catch (ignored) {
+    return false
+  }
+}
+
+function taConvertStorageSlots(menu) {
+  if (menu === null || menu === undefined || menu.slots === null || menu.slots === undefined) return 0
+  var changed = 0
+  for (var i = 0; i < menu.slots.size(); i++) {
+    try {
+      var slot = menu.slots.get(i)
+      if (slot === null || !taIsStorageContainer(slot.container)) continue
+      var stack = slot.getItem()
+      var itemId = taStackId(stack)
+      if (!taIsOriginalEquipmentId(itemId)) continue
+      var replacement = taCreateTinkerEquipment(itemId)
+      if (replacement === null) continue
+      replacement.setCount(stack.getCount())
+      taCopyEquipmentDetails(stack, replacement)
+      slot.set(replacement)
+      changed++
+      taDebugInfo(`Container: ${itemId} -> ${taStackId(replacement)}`)
+    } catch (error) {
+      if (!TA_CONTAINER_WARNED) {
+        TA_CONTAINER_WARNED = true
+        console.warn('[Terra Ascension] Container slot conversion failed safely: ' + taErrorText(error))
+      }
+    }
+  }
+  if (changed > 0) console.info(`[Terra Ascension] Replaced ${changed} original equipment stack(s) in an opened container.`)
+  return changed
 }
 
 // Villager and wandering trader offers are MerchantOffer objects stored on
@@ -705,6 +810,7 @@ function taConvertOfferList(offers, source, logNoop) {
       continue
     }
     replacement.setCount(stack.getCount())
+    taCopyEquipmentDetails(stack, replacement)
     try {
       // MerchantOffer.result is final in 1.21.1, so rebuild the offer with the
       // same costs and limits instead of mutating it in place.
@@ -776,6 +882,25 @@ function taConvertMerchantMenu(menu) {
   return taConvertOfferList(offers, `merchant menu ${taObjectClassName(menu)}`)
 }
 
+var TA_MERCHANT_PACKET_CLASS = undefined
+function taSyncMerchantMenu(player, menu, changed) {
+  if (changed === 0 || player === null || player === undefined || !player.connection) return
+  try {
+    if (TA_MERCHANT_PACKET_CLASS === undefined) {
+      TA_MERCHANT_PACKET_CLASS = Java.loadClass('net.minecraft.network.protocol.game.ClientboundMerchantOffersPacket')
+    }
+    player.connection.send(new TA_MERCHANT_PACKET_CLASS(
+      menu.containerId, menu.getOffers(), menu.getTraderLevel(), menu.getTraderXp(),
+      menu.showProgressBar(), menu.canRestock()
+    ))
+  } catch (error) {
+    if (!TA_TRADE_CONVERSION_WARNED) {
+      TA_TRADE_CONVERSION_WARNED = true
+      console.warn('[Terra Ascension] Could not sync converted villager offers: ' + taErrorText(error))
+    }
+  }
+}
+
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$EntityInteract', event => {
   try {
     var level = event.getLevel()
@@ -792,13 +917,50 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractE
 // Menu opening can refresh merchant offers without modifying storage slots.
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainerEvent$Open', event => {
   try {
-    taConvertMerchantMenu(event.getContainer())
+    var menu = event.getContainer()
+    taConvertStorageSlots(menu)
+    var player = event.getEntity()
+    taSyncMerchantMenu(player, menu, taConvertMerchantMenu(menu))
+    TA_PENDING_CONTAINERS.push({ player: player, menu: menu })
   } catch (error) {
-    if (!TA_TRADE_CONVERSION_WARNED) {
-      TA_TRADE_CONVERSION_WARNED = true
-      console.warn('[Terra Ascension] Villager trade conversion failed safely on menu open: ' + taErrorText(error))
+    if (!TA_CONTAINER_WARNED) {
+      TA_CONTAINER_WARNED = true
+      console.warn('[Terra Ascension] Container conversion failed safely on menu open: ' + taErrorText(error))
     }
   }
 })
 
-taDebugInfo(`Script loaded: revision=2026-12-31-mob-loot, LootJS=${typeof LootJS !== 'undefined'}, disabledEquipment=${Object.keys(TA_DISABLED_EQUIPMENT).length}, debug=${TA_DEBUG}`)
+var TA_TRADE_TICK = 0
+ServerEvents.tick(event => {
+  // Some loot inventories and merchant offers are populated after Open.
+  var pending = TA_PENDING_CONTAINERS
+  TA_PENDING_CONTAINERS = []
+  pending.forEach(entry => {
+    if (entry.player.containerMenu !== entry.menu) return
+    try {
+      taConvertStorageSlots(entry.menu)
+      taSyncMerchantMenu(entry.player, entry.menu, taConvertMerchantMenu(entry.menu))
+    } catch (error) {
+      if (!TA_CONTAINER_WARNED) {
+        TA_CONTAINER_WARNED = true
+        console.warn('[Terra Ascension] Deferred container conversion failed safely: ' + taErrorText(error))
+      }
+    }
+  })
+  if (++TA_TRADE_TICK < 20) return
+  TA_TRADE_TICK = 0
+  var players = event.server.getPlayerList().getPlayers().iterator()
+  while (players.hasNext()) {
+    var player = players.next()
+    try {
+      taSyncMerchantMenu(player, player.containerMenu, taConvertMerchantMenu(player.containerMenu))
+    } catch (error) {
+      if (!TA_TRADE_CONVERSION_WARNED) {
+        TA_TRADE_CONVERSION_WARNED = true
+        console.warn('[Terra Ascension] Villager trade cycle conversion failed safely: ' + taErrorText(error))
+      }
+    }
+  }
+})
+
+taDebugInfo(`Script loaded: revision=2027-01-01-chest-trade, LootJS=${typeof LootJS !== 'undefined'}, disabledEquipment=${Object.keys(TA_DISABLED_EQUIPMENT).length}, debug=${TA_DEBUG}`)
